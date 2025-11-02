@@ -1,5 +1,5 @@
 import { Link, Outlet } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 
 export default function Layout() {
   const { user, logout } = useAuth();
@@ -19,12 +19,14 @@ export default function Layout() {
 
         {/* Información del usuario */}
         {user && (
-          <div style={{
-            padding: "1rem",
-            marginBottom: "1rem",
-            borderBottom: "1px solid #333",
-            fontSize: "0.9rem"
-          }}>
+          <div
+            style={{
+              padding: "1rem",
+              marginBottom: "1rem",
+              borderBottom: "1px solid #333",
+              fontSize: "0.9rem",
+            }}
+          >
             <div style={{ marginBottom: "0.5rem" }}>
               <strong>{user.name}</strong>
             </div>
@@ -63,10 +65,10 @@ export default function Layout() {
               borderRadius: "8px",
               cursor: "pointer",
               fontSize: "1rem",
-              transition: "background-color 0.2s"
+              transition: "background-color 0.2s",
             }}
-            onMouseOver={(e) => e.currentTarget.style.background = "#c82333"}
-            onMouseOut={(e) => e.currentTarget.style.background = "#dc3545"}
+            onMouseOver={(e) => (e.currentTarget.style.background = "#c82333")}
+            onMouseOut={(e) => (e.currentTarget.style.background = "#dc3545")}
           >
             Cerrar sesión
           </button>
