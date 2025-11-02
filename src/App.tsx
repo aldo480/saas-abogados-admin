@@ -1,13 +1,55 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
-import Clients from "./pages/Clients";
-import Cases from "./pages/Cases";
+import Blog from "./pages/Blog";
+import Appointments from "./pages/Appointments";
+import Analytics from "./pages/Analytics";
 import NotFound from "./pages/NotFound";
-import HomePage from "./pages/Home";
 import Login from "./pages/Login";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
-import Layout from "./components/Layout";
+import DashboardLayout from "./components/DashboardLayout";
+import type { NavItem } from "./components/DashboardLayout";
 import "./App.css";
+
+/**
+ * Definición de items de navegación para el dashboard
+ */
+const navItems: NavItem[] = [
+  {
+    path: "/dashboard",
+    label: "Dashboard",
+    icon: "🏠",
+  },
+  {
+    path: "/dashboard/blog",
+    label: "Blog",
+    icon: "📝",
+  },
+  {
+    path: "/dashboard/appointments",
+    label: "Citas",
+    icon: "📅",
+  },
+  {
+    path: "/dashboard/analytics",
+    label: "Analíticas",
+    icon: "📊",
+  },
+];
+
+/**
+ * Componente wrapper que envuelve todas las rutas del dashboard con el DashboardLayout
+ */
+function DashboardWrapper() {
+  return (
+    <DashboardLayout
+      navItems={navItems}
+      brandName="Admin Abogados"
+      showUserInfo={true}
+    >
+      <Outlet />
+    </DashboardLayout>
+  );
+}
 
 function App() {
   return (
@@ -16,19 +58,22 @@ function App() {
         {/* Ruta pública de login */}
         <Route path="/login" element={<Login />} />
 
-        {/* Rutas protegidas con Layout */}
+        {/* Redireccionar raíz a dashboard */}
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+        {/* Rutas protegidas del dashboard */}
         <Route
-          path="/"
+          path="/dashboard"
           element={
             <ProtectedRoute>
-              <Layout />
+              <DashboardWrapper />
             </ProtectedRoute>
           }
         >
           <Route index element={<Dashboard />} />
-          <Route path="clients" element={<Clients />} />
-          <Route path="cases" element={<Cases />} />
-          <Route path="home" element={<HomePage />} />
+          <Route path="blog" element={<Blog />} />
+          <Route path="appointments" element={<Appointments />} />
+          <Route path="analytics" element={<Analytics />} />
         </Route>
 
         {/* Rutas de error */}
