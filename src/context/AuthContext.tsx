@@ -1,13 +1,20 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { api, User, AuthResponse } from '../services/api';
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  type ReactNode,
+} from "react";
+
+import { api, type User, type AuthResponse } from "../services/api";
 
 interface AuthContextType {
-  user: User | null;
-  loading: boolean;
-  isAuthenticated: boolean;
-  login: () => void;
-  logout: () => Promise<void>;
-  checkAuth: () => Promise<void>;
+  user: User | null; // Usuario actual o null
+  loading: boolean; // Si está verificando autenticación
+  isAuthenticated: boolean; // Si hay usuario autenticado
+  login: () => void; // Función para iniciar login
+  logout: () => Promise<void>; // Función para cerrar sesión
+  checkAuth: () => Promise<void>; // Función para verificar sesión
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -32,7 +39,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
         setUser(null);
       }
     } catch (error) {
-      console.error('Error verificando autenticación:', error);
+      console.error("Error verificando autenticación:", error);
       setUser(null);
     } finally {
       setLoading(false);
@@ -55,7 +62,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       await api.logout();
       setUser(null);
     } catch (error) {
-      console.error('Error al cerrar sesión:', error);
+      console.error("Error al cerrar sesión:", error);
     }
   };
 
@@ -78,7 +85,7 @@ export function useAuth() {
   const context = useContext(AuthContext);
 
   if (context === undefined) {
-    throw new Error('useAuth debe ser usado dentro de un AuthProvider');
+    throw new Error("useAuth debe ser usado dentro de un AuthProvider");
   }
 
   return context;

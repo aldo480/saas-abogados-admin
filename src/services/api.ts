@@ -1,14 +1,14 @@
-import axios from 'axios';
+import axios from "axios";
 
 // Configuración de la API
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
 // Crear instancia de axios configurada
 export const axiosInstance = axios.create({
   baseURL: API_URL,
   withCredentials: true, // ← IMPORTANTE: permite enviar/recibir cookies
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
@@ -18,7 +18,7 @@ axiosInstance.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       // Usuario no autenticado - redirigir al login
-      window.location.href = '/login';
+      window.location.href = "/login";
     }
     return Promise.reject(error);
   }
@@ -28,9 +28,10 @@ axiosInstance.interceptors.response.use(
 export interface User {
   id: string;
   email: string;
+  emailVerified: boolean;
   name: string;
-  picture?: string;
-  role?: string;
+  avatarUrl?: string;
+  // role?: string;
 }
 
 export interface AuthResponse {
@@ -51,18 +52,20 @@ export const api = {
   // Verificar si el usuario está autenticado
   // El navegador envía la cookie automáticamente gracias a withCredentials: true
   async checkAuth(): Promise<AuthResponse> {
+    console.log("activando checkAuth");
+
     try {
-      const { data } = await axiosInstance.get<AuthResponse>('/auth/me');
+      const { data } = await axiosInstance.get<AuthResponse>("/auth/me");
       return data;
     } catch (error) {
-      console.error('Error checking auth:', error);
+      console.error("Error checking auth:", error);
       return { success: false, authenticated: false };
     }
   },
 
   // Logout - El backend eliminará la cookie
   async logout(): Promise<void> {
-    await axiosInstance.post('/auth/logout');
+    await axiosInstance.post("/auth/logout");
   },
 
   // Ejemplo de llamada GET protegida
