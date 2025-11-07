@@ -1,6 +1,13 @@
-import styles from './Blog.module.css';
+import { useNavigate } from "react-router-dom";
+import styles from "./Blog.module.css";
 
 export default function Blog() {
+  const navigate = useNavigate();
+
+  const handleNewArticle = () => {
+    navigate("editor");
+  };
+
   return (
     <div className={styles.container}>
       <header className={styles.header}>
@@ -10,7 +17,7 @@ export default function Blog() {
             Crea y gestiona artículos para tu sitio web profesional
           </p>
         </div>
-        <button className={styles.primaryButton}>
+        <button className={styles.primaryButton} onClick={handleNewArticle}>
           <span className={styles.buttonIcon}>✍️</span>
           Nuevo Artículo
         </button>
@@ -21,7 +28,9 @@ export default function Blog() {
           <div className={styles.emptyIcon}>📝</div>
           <h2>Aún no tienes artículos</h2>
           <p>Comienza a compartir tu conocimiento legal con tus clientes</p>
-          <button className={styles.secondaryButton}>Crear tu primer artículo</button>
+          <button className={styles.secondaryButton} onClick={handleNewArticle}>
+            Crear tu primer artículo
+          </button>
         </div>
       </div>
     </div>

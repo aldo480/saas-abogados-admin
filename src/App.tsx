@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import Blog from "./pages/Blog";
+import BlogEditor from "./pages/Blog/Editor";
 import Appointments from "./pages/Appointments";
 import Analytics from "./pages/Analytics";
 import NotFound from "./pages/NotFound";
@@ -72,6 +73,7 @@ function App() {
         >
           <Route index element={<Dashboard />} />
           <Route path="blog" element={<Blog />} />
+          <Route path="blog/editor" element={<BlogEditor />} />
           <Route path="appointments" element={<Appointments />} />
           <Route path="analytics" element={<Analytics />} />
         </Route>
