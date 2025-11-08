@@ -1,4 +1,5 @@
 import { useEditor, EditorContent } from '@tiptap/react';
+import { useEffect } from 'react';
 import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
 import Underline from '@tiptap/extension-underline';
@@ -25,7 +26,7 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
         types: ['heading', 'paragraph'],
       }),
     ],
-    content,
+    content: '',
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML());
     },
@@ -35,6 +36,13 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
       },
     },
   });
+
+  // Sincronizar el contenido del editor solo cuando cambie externamente
+  useEffect(() => {
+    if (editor && content !== editor.getHTML()) {
+      editor.commands.setContent(content);
+    }
+  }, [content, editor]);
 
   const setLink = () => {
     if (!editor) return;

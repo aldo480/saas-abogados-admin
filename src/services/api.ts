@@ -40,7 +40,11 @@ export interface AuthResponse {
   message?: string;
   user?: User;
 }
-
+export interface BlogPost {
+  title: string;
+  url: string; // slug para la URL amigable
+  content: string; // HTML o JSON stringificado
+}
 // Servicio de API con autenticación OAuth de Google
 export const api = {
   // Iniciar el flujo de autenticación con Google
@@ -89,6 +93,13 @@ export const api = {
   // Ejemplo de DELETE protegido
   async delete<T>(endpoint: string): Promise<T> {
     const { data } = await axiosInstance.delete<T>(endpoint);
+    return data;
+  },
+  async createBlogPost<T>(endpoint: string, body: BlogPost): Promise<T> {
+    console.log("endpoint", endpoint);
+    console.log("body", body);
+
+    const { data } = await axiosInstance.post<T>(endpoint, body);
     return data;
   },
 };

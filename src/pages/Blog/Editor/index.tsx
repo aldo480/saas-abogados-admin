@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import RichTextEditor from "./components/RichTextEditor";
+import type { BlogPost } from "../../../services/api";
+import { api } from "../../../services/api";
 import styles from "./index.module.css";
 
 export default function BlogEditor() {
@@ -62,7 +64,7 @@ export default function BlogEditor() {
     return !newErrors.url && !newErrors.title && !newErrors.content;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!validateForm()) {
@@ -70,12 +72,13 @@ export default function BlogEditor() {
     }
 
     // TODO: Aquí integrarás la llamada a la API para guardar en la base de datos
-    console.log("Datos a guardar:", formData);
+    // console.log("Datos a guardar:", formData);
+    try {
+      await api.createBlogPost("/blog/create", formData);
+    } catch (error) {
+      console.error("error al crear blog", error);
+    }
 
-    // Por ahora solo mostramos un mensaje
-    alert("Artículo guardado correctamente (mock)");
-
-    // Regresar a la lista de artículos (navegación relativa)
     navigate("/dashboard/blog");
   };
 
