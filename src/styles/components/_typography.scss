@@ -1,0 +1,94 @@
+/**
+ * Typography Mixins
+ * Reusable text styles for consistent typography
+ */
+
+// Page title
+@mixin page-title() {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+// Page subtitle
+@mixin page-subtitle() {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+// Section title
+@mixin section-title() {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-lg) 0;
+}
+
+// Section title with border
+@mixin section-title-bordered() {
+  @include section-title();
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--border-color);
+}
+
+// Card title
+@mixin card-title() {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-lg) 0;
+}
+
+// Stat value (large numbers)
+@mixin stat-value() {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+// Stat label
+@mixin stat-label() {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+// Body text
+@mixin body-text() {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+// Small text
+@mixin small-text() {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+// Muted text
+@mixin muted-text() {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}
+
+// Text truncate (ellipsis)
+@mixin text-truncate() {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Link style
+@mixin link-base() {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+
+  &:hover {
+    color: var(--color-primary-dark);
+  }
+}

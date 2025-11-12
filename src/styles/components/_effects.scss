@@ -1,0 +1,87 @@
+/**
+ * Effects Mixins
+ * Reusable visual effects for enhanced UI
+ */
+
+// Hover elevation effect
+@mixin hover-elevation($translate: -2px) {
+  transition: all var(--transition-fast);
+
+  &:hover {
+    transform: translateY($translate);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+// Glassmorphism effect
+@mixin glassmorphism($opacity: 0.1, $blur: 10px) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur($blur);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+// Gradient background
+@mixin gradient-bg($color1, $color2, $angle: 135deg) {
+  background: linear-gradient($angle, $color1, $color2);
+}
+
+// Text gradient effect
+@mixin text-gradient($color1, $color2) {
+  background: linear-gradient(to right, $color1, $color2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Icon container (circle with optional gradient)
+@mixin icon-container($size: 70px, $gradient: true) {
+  font-size: 3rem;
+  width: $size;
+  height: $size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-lg);
+
+  @if $gradient {
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  } @else {
+    background-color: var(--bg-secondary);
+  }
+}
+
+// Focus ring for accessibility
+@mixin focus-ring($color: var(--color-primary)) {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+// Smooth fade-in animation
+@mixin fade-in($duration: var(--transition-normal)) {
+  animation: fadeIn $duration ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Slide in from bottom
+@mixin slide-in-bottom($duration: var(--transition-normal)) {
+  animation: slideInBottom $duration ease-out;
+}
+
+@keyframes slideInBottom {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,220 @@
+@use "../../../styles/mixins" as *;
+
+.container {
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.header {
+  @include page-header();
+  margin-bottom: 32px;
+  gap: 24px;
+}
+
+.backButton {
+  @include button-back();
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.cancelButton,
+.saveButton {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.cancelButton {
+  background: white;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+
+  &:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+}
+
+.saveButton {
+  background: #3b82f6;
+  color: white;
+
+  &:hover {
+    background: #2563eb;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.formSection {
+  @include form-section-card();
+}
+
+.formGroup {
+  @include form-group(24px);
+}
+
+.label {
+  @include label-base();
+  font-weight: 600;
+  color: #334155;
+}
+
+.required {
+  color: var(--color-error);
+}
+
+.input {
+  @include input-base();
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+}
+
+.inputError {
+  @include input-error();
+}
+
+.urlInputWrapper {
+  @include url-input-wrapper();
+}
+
+.urlPrefix {
+  @include url-prefix();
+}
+
+.urlInput {
+  @include input-base();
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  flex: 1;
+
+  &:focus {
+    box-shadow: none;
+    border: none;
+  }
+}
+
+.hint {
+  @include hint-text();
+  font-size: 12px;
+  color: #64748b;
+  margin: 6px 0 0;
+}
+
+.errorMessage {
+  @include error-message();
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.formFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.cancelButtonFooter,
+.saveButtonFooter {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.cancelButtonFooter {
+  background: white;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+
+  &:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+}
+
+.saveButtonFooter {
+  background: #3b82f6;
+  color: white;
+
+  &:hover {
+    background: #2563eb;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .urlInputWrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .urlPrefix {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 16px;
+  }
+
+  .formFooter {
+    flex-direction: column-reverse;
+  }
+
+  .cancelButtonFooter,
+  .saveButtonFooter {
+    width: 100%;
+  }
+}

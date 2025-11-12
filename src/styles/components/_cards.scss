@@ -1,0 +1,59 @@
+/**
+ * Cards Mixins
+ * Reusable card styles for consistent UI
+ */
+
+// Base card mixin
+@mixin card-base($padding: var(--spacing-xl), $radius: var(--border-radius-lg)) {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: $radius;
+  padding: $padding;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+// Card with hover elevation effect
+@mixin card-elevated() {
+  @include card-base();
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+// Stat card (icon + content)
+@mixin stat-card() {
+  @include card-elevated();
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+// Section card (with title border)
+@mixin section-card() {
+  @include card-base(var(--spacing-xl), var(--border-radius-xl));
+}
+
+// Metric card (for analytics)
+@mixin metric-card() {
+  @include card-elevated();
+}
+
+// Content card (main content wrapper)
+@mixin content-card() {
+  background-color: var(--bg-primary);
+  border-radius: var(--border-radius-xl);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+// Form section card
+@mixin form-section-card() {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}

@@ -1,0 +1,98 @@
+@use "../../styles/mixins" as *;
+
+.container {
+  @include page-container();
+}
+
+.header {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.title {
+  @include page-title();
+}
+
+.subtitle {
+  @include page-subtitle();
+}
+
+.quickStats {
+  @include responsive-grid(240px);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.statCard {
+  @include stat-card();
+}
+
+.statIcon {
+  @include icon-container(70px, true);
+}
+
+.statContent {
+  flex: 1;
+}
+
+.statValue {
+  @include stat-value();
+}
+
+.statLabel {
+  @include stat-label();
+}
+
+.sectionsGrid {
+  @include responsive-grid(300px);
+}
+
+.section {
+  @include section-card();
+}
+
+.sectionTitle {
+  @include section-title-bordered();
+}
+
+.emptySection {
+  @include empty-state();
+  padding: var(--spacing-2xl) var(--spacing-lg);
+
+  p {
+    margin: 0;
+  }
+}
+
+.quickActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.actionButton {
+  @include button-action();
+}
+
+.actionIcon {
+  font-size: var(--font-size-xl);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .quickStats {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .statCard {
+    padding: var(--spacing-lg);
+  }
+
+  .statIcon {
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
+  }
+}

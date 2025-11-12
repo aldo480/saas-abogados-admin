@@ -1,0 +1,117 @@
+@use "../../styles/mixins" as *;
+
+.container {
+  min-height: 100vh;
+  @include flex-center();
+  @include gradient-bg(#667eea, #764ba2, 135deg);
+  padding: var(--spacing-lg);
+}
+
+.content {
+  max-width: 1200px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+  align-items: center;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  color: white;
+}
+
+.badge {
+  @include badge(rgba(255, 255, 255, 0.15));
+  margin-bottom: var(--spacing-xl);
+}
+
+.badgeIcon {
+  font-size: var(--font-size-lg);
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--spacing-lg);
+  color: white;
+}
+
+.highlight {
+  @include text-gradient(#fbbf24, #f59e0b);
+}
+
+.subtitle {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 600px;
+  margin: 0 auto var(--spacing-2xl);
+}
+
+.ctaButton {
+  @include button-cta();
+}
+
+.googleIcon {
+  flex-shrink: 0;
+}
+
+.disclaimer {
+  margin-top: var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Features Section */
+.features {
+  @include responsive-grid(250px);
+  margin-top: var(--spacing-2xl);
+}
+
+.feature {
+  @include glassmorphism(0.1, 10px);
+  border-radius: var(--border-radius-xl);
+  padding: var(--spacing-xl);
+  text-align: center;
+  transition: all var(--transition-normal);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-4px);
+  }
+}
+
+.featureIcon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.feature h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: white;
+  margin-bottom: var(--spacing-sm);
+}
+
+.feature p {
+  font-size: var(--font-size-base);
+  color: rgba(255, 255, 255, 0.85);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
