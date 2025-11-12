@@ -36,7 +36,7 @@ export const useWebConfig = () => {
   const loadConfig = async () => {
     try {
       setLoading(true);
-      const response = await api.get<WebConfig>("/web-config");
+      const response = await api.get<WebConfigResponse>("/web-config");
       if (response.data) {
         setConfig(response.data);
       }
