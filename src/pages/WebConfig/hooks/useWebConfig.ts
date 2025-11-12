@@ -150,6 +150,9 @@ export const useWebConfig = () => {
       );
       return false;
     }
+
+    // all ok
+    return true;
   };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -157,6 +160,8 @@ export const useWebConfig = () => {
     setSuccess(null);
 
     const verify = verifySubmit();
+    console.log("verify", verify);
+
     if (!verify) return;
 
     try {

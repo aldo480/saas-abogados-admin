@@ -8,11 +8,11 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 // En producción o desarrollo local, usar URL completa
 const getBaseURL = () => {
   const isProduction = import.meta.env.PROD;
-  const isDevelopmentWithProxy = !isProduction && API_URL.startsWith('https');
+  const isDevelopmentWithProxy = !isProduction && API_URL.startsWith("https");
 
   // Si estamos en desarrollo y el API_URL es HTTPS, usar proxy relativo
   if (isDevelopmentWithProxy) {
-    return '/api';
+    return "/api";
   }
 
   return API_URL;
@@ -62,10 +62,12 @@ export const api = {
   // Redirige al backend que maneja OAuth
   initiateGoogleLogin(): void {
     const isProduction = import.meta.env.PROD;
-    const isDevelopmentWithProxy = !isProduction && API_URL.startsWith('https');
+    const isDevelopmentWithProxy = !isProduction && API_URL.startsWith("https");
 
     // Si estamos usando proxy, usar ruta relativa
-    const authUrl = isDevelopmentWithProxy ? '/api/auth/google' : `${API_URL}/auth/google`;
+    const authUrl = isDevelopmentWithProxy
+      ? "/api/auth/google"
+      : `${API_URL}/auth/google`;
 
     console.log("URL", authUrl);
     window.location.href = authUrl;
@@ -98,6 +100,8 @@ export const api = {
 
   // Ejemplo de POST protegido
   async post<T>(endpoint: string, body: unknown): Promise<T> {
+    console.log("body", body);
+
     const { data } = await axiosInstance.post<T>(endpoint, body);
     return data;
   },
