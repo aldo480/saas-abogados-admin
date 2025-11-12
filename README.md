@@ -16,19 +16,22 @@ Panel de administración para abogados profesionales. Gestiona tu sitio web, blo
 1. **[📖 Guía de Variables de Entorno](./ENV_README.md)**
    Configuración de variables para desarrollo y producción
 
-2. **[🎨 Guía de Mixins SCSS](./SCSS_MIXINS_GUIDE.md)**
+2. **[🎨 Patrones de Componentes SCSS](./SCSS_COMPONENT_PATTERNS.md)** ⭐ **¡NUEVO!**
+   Ejemplos visuales con estructura HTML + SCSS para cada componente
+
+3. **[📘 Guía de Mixins SCSS](./SCSS_MIXINS_GUIDE.md)**
    Referencia completa de todos los mixins disponibles con ejemplos
 
-3. **[⚡ Quick Start SCSS](./SCSS_QUICK_START.md)**
+4. **[⚡ Quick Start SCSS](./SCSS_QUICK_START.md)**
    Guía rápida para usar el sistema de mixins
 
-4. **[📊 Resumen de Migración SCSS](./SCSS_MIGRATION_SUMMARY.md)**
+5. **[📊 Resumen de Migración SCSS](./SCSS_MIGRATION_SUMMARY.md)**
    Detalles de la migración de CSS a SCSS y mejoras
 
-5. **[🔐 Guía de Autenticación OAuth](./AUTH_FLOW_GUIDE.md)**
+6. **[🔐 Guía de Autenticación OAuth](./AUTH_FLOW_GUIDE.md)**
    Flujo completo de autenticación con Google OAuth
 
-6. **[🌐 Configuración CORS Backend](./BACKEND_CORS_CONFIG.md)**
+7. **[🌐 Configuración CORS Backend](./BACKEND_CORS_CONFIG.md)**
    Requisitos y configuración del backend para cookies y CORS
 
 ---
@@ -97,6 +100,7 @@ Este proyecto usa un sistema de mixins SCSS para mantener consistencia y reducir
 
 ### Documentación de Estilos
 
+- 🎨 **[Patrones de Componentes](./SCSS_COMPONENT_PATTERNS.md)** ⭐ **¡Empieza aquí!** - Ejemplos visuales con HTML + SCSS
 - 📘 **[Guía Completa de Mixins](./SCSS_MIXINS_GUIDE.md)** - Todos los mixins con ejemplos detallados
 - ⚡ **[Quick Start](./SCSS_QUICK_START.md)** - Para empezar rápidamente
 - 📊 **[Resumen de Migración](./SCSS_MIGRATION_SUMMARY.md)** - Detalles técnicos de la migración
@@ -377,7 +381,8 @@ Si necesitas ayuda:
 ## 🎯 Links Rápidos
 
 ### Documentación Esencial
-- [🎨 Mixins SCSS](./SCSS_MIXINS_GUIDE.md)
+- [🎨 Patrones SCSS](./SCSS_COMPONENT_PATTERNS.md) ⭐ **Nuevo**
+- [📘 Mixins SCSS](./SCSS_MIXINS_GUIDE.md)
 - [🔐 Autenticación](./AUTH_FLOW_GUIDE.md)
 - [📖 Variables ENV](./ENV_README.md)
 

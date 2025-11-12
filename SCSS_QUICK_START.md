@@ -2,6 +2,18 @@
 
 Quick reference for using the new SCSS mixin system.
 
+## ❓ ¿No sabes qué estructura HTML usar?
+
+👉 **Ve a [SCSS_COMPONENT_PATTERNS.md](./SCSS_COMPONENT_PATTERNS.md)**
+
+Allí encontrarás:
+- ✅ Ejemplos visuales de cada componente
+- ✅ Estructura HTML necesaria
+- ✅ Código completo listo para copiar
+- ✅ Cuándo usar cada patrón
+
+---
+
 ## 🚀 Quick Start
 
 ### 1. Import mixins in your component SCSS file
@@ -322,8 +334,9 @@ Check these files for real usage examples:
 ## 🆘 Need More Help?
 
 See the full documentation:
-- **SCSS_MIXINS_GUIDE.md** - Complete reference with detailed examples
-- **SCSS_MIGRATION_SUMMARY.md** - Migration details and results
+- **[SCSS_COMPONENT_PATTERNS.md](./SCSS_COMPONENT_PATTERNS.md)** - Patrones visuales con HTML + SCSS
+- **[SCSS_MIXINS_GUIDE.md](./SCSS_MIXINS_GUIDE.md)** - Complete reference with detailed examples
+- **[SCSS_MIGRATION_SUMMARY.md](./SCSS_MIGRATION_SUMMARY.md)** - Migration details and results
 
 ---
 
