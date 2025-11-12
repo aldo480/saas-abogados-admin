@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import RichTextEditor from "./components/RichTextEditor";
-import type { BlogPost } from "../../../services/api";
+//import type { BlogPost } from "../../../services/api";
 import { api } from "../../../services/api";
 import styles from "./index.module.css";
 

@@ -49,6 +49,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   // Verificar autenticación al montar el componente
   useEffect(() => {
     checkAuth();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Iniciar el flujo de login con Google

@@ -1,11 +1,26 @@
 import axios from "axios";
+import type { BlogPost } from "../types/BlogPost/Blogpost.model";
 
 // Configuración de la API
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
+// En desarrollo con proxy, usar ruta relativa
+// En producción o desarrollo local, usar URL completa
+const getBaseURL = () => {
+  const isProduction = import.meta.env.PROD;
+  const isDevelopmentWithProxy = !isProduction && API_URL.startsWith('https');
+
+  // Si estamos en desarrollo y el API_URL es HTTPS, usar proxy relativo
+  if (isDevelopmentWithProxy) {
+    return '/api';
+  }
+
+  return API_URL;
+};
+
 // Crear instancia de axios configurada
 export const axiosInstance = axios.create({
-  baseURL: API_URL,
+  baseURL: getBaseURL(),
   withCredentials: true, // ← IMPORTANTE: permite enviar/recibir cookies
   headers: {
     "Content-Type": "application/json",
@@ -13,12 +28,13 @@ export const axiosInstance = axios.create({
 });
 
 // Interceptor para manejar errores de autenticación
+// Nota: No redirigimos aquí porque ProtectedRoute ya maneja la redirección
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
+    // Solo logueamos el error, la redirección la maneja ProtectedRoute
     if (error.response?.status === 401) {
-      // Usuario no autenticado - redirigir al login
-      window.location.href = "/login";
+      console.log("Error 401: Usuario no autenticado");
     }
     return Promise.reject(error);
   }
@@ -40,17 +56,19 @@ export interface AuthResponse {
   message?: string;
   user?: User;
 }
-export interface BlogPost {
-  title: string;
-  url: string; // slug para la URL amigable
-  content: string; // HTML o JSON stringificado
-}
 // Servicio de API con autenticación OAuth de Google
 export const api = {
   // Iniciar el flujo de autenticación con Google
   // Redirige al backend que maneja OAuth
   initiateGoogleLogin(): void {
-    window.location.href = `${API_URL}/auth/google`;
+    const isProduction = import.meta.env.PROD;
+    const isDevelopmentWithProxy = !isProduction && API_URL.startsWith('https');
+
+    // Si estamos usando proxy, usar ruta relativa
+    const authUrl = isDevelopmentWithProxy ? '/api/auth/google' : `${API_URL}/auth/google`;
+
+    console.log("URL", authUrl);
+    window.location.href = authUrl;
   },
 
   // Verificar si el usuario está autenticado
@@ -96,10 +114,11 @@ export const api = {
     return data;
   },
   async createBlogPost<T>(endpoint: string, body: BlogPost): Promise<T> {
-    console.log("endpoint", endpoint);
-    console.log("body", body);
-
     const { data } = await axiosInstance.post<T>(endpoint, body);
     return data;
   },
+  // async createAppointment<T>(endpoint: string, body: BlogPost): Promise<T> {
+  //   const { data } = await axiosInstance.post<T>(endpoint, body);
+  //   return data;
+  // },
 };
