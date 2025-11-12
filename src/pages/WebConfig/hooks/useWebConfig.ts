@@ -1,0 +1,215 @@
+import { useState, useEffect } from "react";
+import { api } from "../../../services/api";
+import type {
+  WebConfig,
+  CreateWebConfigDTO,
+} from "../../../types/WebConfig/WebConfig.model";
+
+export const useWebConfig = () => {
+  const [config, setConfig] = useState<WebConfig>({
+    subdomain: "",
+    whatsapp: "",
+    email: "",
+    isPublished: false,
+    permissions: {
+      enableWhatsapp: true,
+      enableEmail: false,
+      enableAppointments: false,
+      enableConsultations: false,
+    },
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
+  const [subdomainAvailable, setSubdomainAvailable] = useState<boolean | null>(
+    null
+  );
+  const [checkingSubdomain, setCheckingSubdomain] = useState(false);
+
+  // Cargar configuración existente
+  useEffect(() => {
+    loadConfig();
+  }, []);
+
+  const loadConfig = async () => {
+    try {
+      setLoading(true);
+      const response = await api.get<WebConfig>("/web-config");
+      if (response.data) {
+        setConfig(response.data);
+      }
+    } catch (err: any) {
+      // Si no existe configuración, no es un error
+      if (err.response?.status !== 404) {
+        console.error("Error cargando configuración:", err);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Validar disponibilidad del subdominio
+  const checkSubdomainAvailability = async (subdomain: string) => {
+    if (!subdomain || subdomain.length < 3) {
+      setSubdomainAvailable(null);
+      return;
+    }
+
+    try {
+      setCheckingSubdomain(true);
+      const response = await api.get(
+        `/web-config/check-subdomain/${subdomain}`
+      );
+      setSubdomainAvailable(response.data.available);
+    } catch (err) {
+      console.error("Error verificando subdominio:", err);
+      setSubdomainAvailable(null);
+    } finally {
+      setCheckingSubdomain(false);
+    }
+  };
+
+  // Debounce para verificar subdominio
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (config.subdomain && !config.id) {
+        checkSubdomainAvailability(config.subdomain);
+      }
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [config.subdomain, config.id]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setConfig((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    setError(null);
+  };
+
+  const handlePermissionChange = (
+    permission: keyof WebConfig["permissions"]
+  ) => {
+    setConfig((prev) => ({
+      ...prev,
+      permissions: {
+        ...prev.permissions,
+        [permission]: !prev.permissions[permission],
+      },
+    }));
+  };
+
+  const handlePublishToggle = () => {
+    setConfig((prev) => ({
+      ...prev,
+      isPublished: !prev.isPublished,
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setSuccess(null);
+
+    // Validaciones
+    if (!config.subdomain) {
+      setError("El subdominio es requerido");
+      return;
+    }
+
+    if (config.subdomain.length < 3) {
+      setError("El subdominio debe tener al menos 3 caracteres");
+      return;
+    }
+
+    // Validar formato del subdominio (solo letras, números y guiones)
+    const subdomainRegex = /^[a-z0-9-]+$/;
+    if (!subdomainRegex.test(config.subdomain)) {
+      setError(
+        "El subdominio solo puede contener letras minúsculas, números y guiones"
+      );
+      return;
+    }
+
+    if (!config.id && subdomainAvailable === false) {
+      setError("Este subdominio no está disponible");
+      return;
+    }
+
+    // Validar WhatsApp si está habilitado
+    if (config.permissions.enableWhatsapp && !config.whatsapp) {
+      setError(
+        "Debes proporcionar un número de WhatsApp si lo habilitas como método de contacto"
+      );
+      return;
+    }
+
+    // Validar Email si está habilitado
+    if (config.permissions.enableEmail && !config.email) {
+      setError(
+        "Debes proporcionar un email si lo habilitas como método de contacto"
+      );
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const payload: CreateWebConfigDTO = {
+        subdomain: config.subdomain.toLowerCase(),
+        whatsapp: config.whatsapp || undefined,
+        email: config.email || undefined,
+        isPublished: config.isPublished,
+        permissions: config.permissions,
+      };
+
+      let response;
+      if (config.id) {
+        // Actualizar configuración existente
+        response = await api.put<WebConfig>(
+          `/web-config/${config.id}`,
+          payload
+        );
+      } else {
+        // Crear nueva configuración
+        response = await api.post<WebConfig>("/web-config", payload);
+      }
+
+      setConfig(response.data);
+      setSuccess("¡Configuración guardada exitosamente!");
+
+      // Limpiar mensaje de éxito después de 3 segundos
+      setTimeout(() => setSuccess(null), 3000);
+    } catch (err: any) {
+      console.error("Error guardando configuración:", err);
+      setError(
+        err.response?.data?.message || "Error al guardar la configuración"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getWebUrl = () => {
+    if (!config.subdomain) return null;
+    // TODO: Reemplazar con la URL real de producción
+    return `https://${config.subdomain}.abogadoprime.com`;
+  };
+
+  return {
+    config,
+    loading,
+    error,
+    success,
+    subdomainAvailable,
+    checkingSubdomain,
+    handleInputChange,
+    handlePermissionChange,
+    handlePublishToggle,
+    handleSubmit,
+    getWebUrl,
+  };
+};

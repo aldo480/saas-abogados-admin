@@ -1,0 +1,332 @@
+import { useWebConfig } from "./hooks/useWebConfig";
+import styles from "./WebConfig.module.scss";
+
+const WebConfigPage = () => {
+  const {
+    config,
+    loading,
+    error,
+    success,
+    subdomainAvailable,
+    checkingSubdomain,
+    handleInputChange,
+    handlePermissionChange,
+    handlePublishToggle,
+    handleSubmit,
+    getWebUrl,
+  } = useWebConfig();
+
+  return (
+    <div className={styles.webConfigContainer}>
+      <div className={styles.header}>
+        <h1 className={styles.title}>Configuración de tu Web</h1>
+        <p className={styles.subtitle}>
+          Crea y personaliza tu página web gratuita para que tus clientes puedan
+          contactarte
+        </p>
+      </div>
+
+      <div className={styles.mainContent}>
+        {/* Panel de configuración a la izquierda */}
+        <div className={styles.configPanel}>
+          <form onSubmit={handleSubmit} className={styles.form}>
+            {/* Información del subdominio */}
+            <div className={styles.section}>
+              <h2 className={styles.sectionTitle}>Información de tu Web</h2>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="subdomain" className={styles.label}>
+                  Subdominio de tu web *
+                </label>
+                <p className={styles.helpText}>
+                  Elige un nombre único para tu web. Tus clientes podrán
+                  encontrarte en:{" "}
+                  <strong>
+                    {config.subdomain || "tu-nombre"}.abogadoprime.com
+                  </strong>
+                </p>
+                <div className={styles.inputWithStatus}>
+                  <input
+                    type="text"
+                    id="subdomain"
+                    name="subdomain"
+                    value={config.subdomain}
+                    onChange={handleInputChange}
+                    placeholder="juan-perez"
+                    className={styles.input}
+                    disabled={!!config.id}
+                    required
+                  />
+                  {checkingSubdomain && (
+                    <span className={styles.statusIndicator}>
+                      Verificando...
+                    </span>
+                  )}
+                  {!config.id && subdomainAvailable === true && (
+                    <span
+                      className={`${styles.statusIndicator} ${styles.available}`}
+                    >
+                      ✓ Disponible
+                    </span>
+                  )}
+                  {!config.id && subdomainAvailable === false && (
+                    <span
+                      className={`${styles.statusIndicator} ${styles.unavailable}`}
+                    >
+                      ✗ No disponible
+                    </span>
+                  )}
+                </div>
+                {config.id && (
+                  <p className={styles.infoText}>
+                    No puedes cambiar el subdominio una vez creado
+                  </p>
+                )}
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="whatsapp" className={styles.label}>
+                  WhatsApp
+                </label>
+                <p className={styles.helpText}>
+                  Número de WhatsApp donde tus clientes podrán contactarte
+                  (formato internacional: +34612345678)
+                </p>
+                <input
+                  type="tel"
+                  id="whatsapp"
+                  name="whatsapp"
+                  value={config.whatsapp || ""}
+                  onChange={handleInputChange}
+                  placeholder="+34612345678"
+                  className={styles.input}
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="email" className={styles.label}>
+                  Email de contacto
+                </label>
+                <p className={styles.helpText}>
+                  Email donde recibirás las consultas de tus clientes
+                </p>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={config.email || ""}
+                  onChange={handleInputChange}
+                  placeholder="tu-email@ejemplo.com"
+                  className={styles.input}
+                />
+              </div>
+            </div>
+
+            {/* Permisos de contacto */}
+            <div className={styles.section}>
+              <h2 className={styles.sectionTitle}>Métodos de Contacto</h2>
+              <p className={styles.sectionDescription}>
+                Selecciona cómo quieres que tus clientes puedan contactarte a
+                través de tu web
+              </p>
+
+              <div className={styles.permissionsGrid}>
+                <div className={styles.permissionCard}>
+                  <div className={styles.permissionHeader}>
+                    <div className={styles.permissionInfo}>
+                      <h3 className={styles.permissionTitle}>WhatsApp</h3>
+                      <p className={styles.permissionDescription}>
+                        Permite que tus clientes te escriban directamente por
+                        WhatsApp
+                      </p>
+                    </div>
+                    <label className={styles.toggle}>
+                      <input
+                        type="checkbox"
+                        checked={config.permissions.enableWhatsapp}
+                        onChange={() =>
+                          handlePermissionChange("enableWhatsapp")
+                        }
+                      />
+                      <span className={styles.toggleSlider}></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div className={styles.permissionCard}>
+                  <div className={styles.permissionHeader}>
+                    <div className={styles.permissionInfo}>
+                      <h3 className={styles.permissionTitle}>Email</h3>
+                      <p className={styles.permissionDescription}>
+                        Permite que tus clientes te contacten por correo
+                        electrónico (próximamente)
+                      </p>
+                    </div>
+                    <label className={styles.toggle}>
+                      <input
+                        type="checkbox"
+                        checked={config.permissions.enableEmail}
+                        onChange={() => handlePermissionChange("enableEmail")}
+                        disabled
+                      />
+                      <span className={styles.toggleSlider}></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div className={styles.permissionCard}>
+                  <div className={styles.permissionHeader}>
+                    <div className={styles.permissionInfo}>
+                      <h3 className={styles.permissionTitle}>
+                        Solicitud de Citas
+                      </h3>
+                      <p className={styles.permissionDescription}>
+                        Permite que tus clientes soliciten citas online
+                        (próximamente)
+                      </p>
+                    </div>
+                    <label className={styles.toggle}>
+                      <input
+                        type="checkbox"
+                        checked={config.permissions.enableAppointments}
+                        onChange={() =>
+                          handlePermissionChange("enableAppointments")
+                        }
+                        disabled
+                      />
+                      <span className={styles.toggleSlider}></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div className={styles.permissionCard}>
+                  <div className={styles.permissionHeader}>
+                    <div className={styles.permissionInfo}>
+                      <h3 className={styles.permissionTitle}>
+                        Consultas Online
+                      </h3>
+                      <p className={styles.permissionDescription}>
+                        Permite consultas virtuales con tus clientes
+                        (próximamente)
+                      </p>
+                    </div>
+                    <label className={styles.toggle}>
+                      <input
+                        type="checkbox"
+                        checked={config.permissions.enableConsultations}
+                        onChange={() =>
+                          handlePermissionChange("enableConsultations")
+                        }
+                        disabled
+                      />
+                      <span className={styles.toggleSlider}></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Mensajes de error y éxito */}
+            {error && <div className={styles.errorMessage}>{error}</div>}
+
+            {success && <div className={styles.successMessage}>{success}</div>}
+
+            {/* Botón de guardar */}
+            <div className={styles.formActions}>
+              <button
+                type="submit"
+                className={styles.submitButton}
+                disabled={loading}
+              >
+                {loading
+                  ? "Guardando..."
+                  : config.id
+                  ? "Actualizar Configuración"
+                  : "Crear mi Web"}
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {/* Panel de preview y acciones a la derecha */}
+        <div className={styles.previewPanel}>
+          {config.subdomain && (
+            <>
+              <div className={styles.previewCard}>
+                <h3 className={styles.previewTitle}>Vista Previa</h3>
+
+                {/* URL de la web */}
+                <div className={styles.webUrlSection}>
+                  <label className={styles.urlLabel}>URL de tu web:</label>
+                  <div className={styles.urlDisplay}>
+                    <code className={styles.url}>{getWebUrl()}</code>
+                    {config.id && (
+                      <a
+                        href={getWebUrl() || "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.visitButton}
+                      >
+                        Visitar
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                {/* Toggle de visibilidad */}
+                <div className={styles.publishSection}>
+                  <div className={styles.publishHeader}>
+                    <div>
+                      <h4 className={styles.publishTitle}>Estado de tu web</h4>
+                      <p className={styles.publishDescription}>
+                        {config.isPublished
+                          ? "Tu web está visible para todos"
+                          : "Tu web está oculta, solo tú puedes verla"}
+                      </p>
+                    </div>
+                    <label className={styles.toggle}>
+                      <input
+                        type="checkbox"
+                        checked={config.isPublished}
+                        onChange={handlePublishToggle}
+                      />
+                      <span className={styles.toggleSlider}></span>
+                    </label>
+                  </div>
+                  <div
+                    className={`${styles.statusBadge} ${
+                      config.isPublished ? styles.published : styles.draft
+                    }`}
+                  >
+                    {config.isPublished ? "🌐 Publicada" : "📝 Borrador"}
+                  </div>
+                </div>
+              </div>
+
+              {/* Información adicional */}
+              <div className={styles.infoCard}>
+                <h4 className={styles.infoCardTitle}>💡 Consejos</h4>
+                <ul className={styles.tipsList}>
+                  <li>Elige un subdominio fácil de recordar</li>
+                  <li>Asegúrate de activar al menos un método de contacto</li>
+                  <li>Puedes cambiar la configuración cuando quieras</li>
+                  <li>La web se actualiza automáticamente al guardar</li>
+                </ul>
+              </div>
+            </>
+          )}
+
+          {!config.subdomain && (
+            <div className={styles.emptyState}>
+              <p className={styles.emptyStateText}>
+                Completa el formulario para ver la vista previa de tu web
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default WebConfigPage;

@@ -4,6 +4,7 @@ import Blog from "./pages/Blog";
 import BlogEditor from "./pages/Blog/Editor";
 import Appointments from "./pages/Appointments";
 import Analytics from "./pages/Analytics";
+import WebConfig from "./pages/WebConfig";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -34,6 +35,11 @@ const navItems: NavItem[] = [
     path: "/dashboard/analytics",
     label: "Analíticas",
     icon: "📊",
+  },
+  {
+    path: "/dashboard/web-config",
+    label: "Mi Web",
+    icon: "🌐",
   },
 ];
 
@@ -76,6 +82,7 @@ function App() {
           <Route path="blog/editor" element={<BlogEditor />} />
           <Route path="appointments" element={<Appointments />} />
           <Route path="analytics" element={<Analytics />} />
+          <Route path="web-config" element={<WebConfig />} />
         </Route>
 
         {/* Rutas de error */}

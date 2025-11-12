@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import styles from './DashboardLayout.module.css';
+import type { ReactNode } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import styles from "./DashboardLayout.module.css";
 
 /**
  * Interfaz para definir los items del menú de navegación
@@ -39,18 +39,19 @@ export default function DashboardLayout({
   children,
   navItems,
   logo,
-  brandName = 'Admin Panel',
+  brandName = "Admin Panel",
   showUserInfo = true,
 }: DashboardLayoutProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  console.log("navItems", navItems);
 
   const handleLogout = async () => {
     try {
       await logout();
-      navigate('/login', { replace: true });
+      navigate("/login", { replace: true });
     } catch (error) {
-      console.error('Error al cerrar sesión:', error);
+      console.error("Error al cerrar sesión:", error);
     }
   };
 
@@ -76,7 +77,7 @@ export default function DashboardLayout({
                 <NavLink
                   to={item.path}
                   className={({ isActive }) =>
-                    `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                    `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
                   }
                 >
                   <span className={styles.navIcon}>{item.icon}</span>
@@ -94,7 +95,7 @@ export default function DashboardLayout({
               {user.avatarUrl && (
                 <img
                   src={user.avatarUrl}
-                  alt={user.name || 'Usuario'}
+                  alt={user.name || "Usuario"}
                   className={styles.userAvatar}
                 />
               )}
