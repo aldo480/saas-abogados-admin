@@ -1,6 +1,7 @@
 /**
  * Modelo de configuración de la web personalizada del abogado
  */
+import type { AxiosResponse } from "axios";
 export interface WebConfig {
   id?: string;
   subdomain: string; // Subdominio único (ej: "juan-perez")
@@ -32,7 +33,10 @@ export interface CreateWebConfigDTO {
   isPublished?: boolean;
   permissions?: Partial<WebPermissions>;
 }
-
+/**
+ * Respuesta de gestion con api
+ */
+export interface WebConfigResponse extends AxiosResponse, WebConfig {}
 /**
  * Respuesta de validación del subdominio
  */

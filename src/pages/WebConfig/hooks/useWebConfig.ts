@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { api } from "../../../services/api";
 import type {
   WebConfig,
+  WebConfigResponse,
   CreateWebConfigDTO,
 } from "../../../types/WebConfig/WebConfig.model";
 
@@ -108,21 +109,16 @@ export const useWebConfig = () => {
       isPublished: !prev.isPublished,
     }));
   };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setSuccess(null);
-
+  const verifySubmit = () => {
     // Validaciones
     if (!config.subdomain) {
       setError("El subdominio es requerido");
-      return;
+      return false;
     }
 
     if (config.subdomain.length < 3) {
       setError("El subdominio debe tener al menos 3 caracteres");
-      return;
+      return false;
     }
 
     // Validar formato del subdominio (solo letras, números y guiones)
@@ -131,12 +127,12 @@ export const useWebConfig = () => {
       setError(
         "El subdominio solo puede contener letras minúsculas, números y guiones"
       );
-      return;
+      return false;
     }
 
     if (!config.id && subdomainAvailable === false) {
       setError("Este subdominio no está disponible");
-      return;
+      return false;
     }
 
     // Validar WhatsApp si está habilitado
@@ -144,7 +140,7 @@ export const useWebConfig = () => {
       setError(
         "Debes proporcionar un número de WhatsApp si lo habilitas como método de contacto"
       );
-      return;
+      return false;
     }
 
     // Validar Email si está habilitado
@@ -152,8 +148,16 @@ export const useWebConfig = () => {
       setError(
         "Debes proporcionar un email si lo habilitas como método de contacto"
       );
-      return;
+      return false;
     }
+  };
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setSuccess(null);
+
+    const verify = verifySubmit();
+    if (!verify) return;
 
     try {
       setLoading(true);
@@ -169,13 +173,13 @@ export const useWebConfig = () => {
       let response;
       if (config.id) {
         // Actualizar configuración existente
-        response = await api.put<WebConfig>(
+        response = await api.put<WebConfigResponse>(
           `/web-config/${config.id}`,
           payload
         );
       } else {
         // Crear nueva configuración
-        response = await api.post<WebConfig>("/web-config", payload);
+        response = await api.post<WebConfigResponse>("/web-config", payload);
       }
 
       setConfig(response.data);
