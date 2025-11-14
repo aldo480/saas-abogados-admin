@@ -45,3 +45,12 @@ export interface SubdomainValidation {
   subdomain: string;
   message?: string;
 }
+
+/**
+ * Respuesta del endpoint de verificación de subdominio
+ */
+export interface CheckSubdomainResponse {
+  success: boolean;
+  available: boolean;
+  subdomain: string;
+}

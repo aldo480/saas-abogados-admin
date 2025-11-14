@@ -4,6 +4,7 @@ import type {
   WebConfig,
   WebConfigResponse,
   CreateWebConfigDTO,
+  CheckSubdomainResponse,
 } from "../../../types/WebConfig/WebConfig.model";
 
 export const useWebConfig = () => {
@@ -31,12 +32,14 @@ export const useWebConfig = () => {
   // Cargar configuración existente
   useEffect(() => {
     loadConfig();
+    console.log("config", config);
   }, []);
 
   const loadConfig = async () => {
     try {
       setLoading(true);
       const response = await api.get<WebConfigResponse>("/web-config");
+      console.log("response.data", response.data);
       if (response.data) {
         setConfig(response.data);
       }
@@ -59,10 +62,10 @@ export const useWebConfig = () => {
 
     try {
       setCheckingSubdomain(true);
-      const response = await api.get(
-        `/web-config/check-subdomain/${subdomain}`
+      const response = await api.get<CheckSubdomainResponse>(
+        `/web-config/check/${subdomain}`
       );
-      setSubdomainAvailable(response.data.available);
+      setSubdomainAvailable(response.available);
     } catch (err) {
       console.error("Error verificando subdominio:", err);
       setSubdomainAvailable(null);

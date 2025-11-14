@@ -15,6 +15,7 @@ const WebConfigPage = () => {
     handleSubmit,
     getWebUrl,
   } = useWebConfig();
+  console.log("config WebConfigPage", config);
 
   return (
     <div className={styles.webConfigContainer}>
