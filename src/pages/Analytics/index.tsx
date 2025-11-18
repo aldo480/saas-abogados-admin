@@ -1,6 +1,8 @@
 import styles from './Analytics.module.css';
+import { svg } from '../../hooks/useSvg';
 
 export default function Analytics() {
+  const icon = svg();
   return (
     <div className={styles.container}>
       <header className={styles.header}>
@@ -20,7 +22,7 @@ export default function Analytics() {
       <div className={styles.metricsGrid}>
         <div className={styles.metricCard}>
           <div className={styles.metricHeader}>
-            <span className={styles.metricIcon}>👥</span>
+            <span className={styles.metricIcon}><icon.client /></span>
             <span className={styles.metricLabel}>Visitantes</span>
           </div>
           <p className={styles.metricValue}>0</p>
@@ -29,7 +31,7 @@ export default function Analytics() {
 
         <div className={styles.metricCard}>
           <div className={styles.metricHeader}>
-            <span className={styles.metricIcon}>📄</span>
+            <span className={styles.metricIcon}><icon.pagina /></span>
             <span className={styles.metricLabel}>Vistas de página</span>
           </div>
           <p className={styles.metricValue}>0</p>
@@ -38,7 +40,7 @@ export default function Analytics() {
 
         <div className={styles.metricCard}>
           <div className={styles.metricHeader}>
-            <span className={styles.metricIcon}>⏱️</span>
+            <span className={styles.metricIcon}><icon.reloj2 /></span>
             <span className={styles.metricLabel}>Tiempo promedio</span>
           </div>
           <p className={styles.metricValue}>0:00</p>
@@ -47,7 +49,7 @@ export default function Analytics() {
 
         <div className={styles.metricCard}>
           <div className={styles.metricHeader}>
-            <span className={styles.metricIcon}>📞</span>
+            <span className={styles.metricIcon}><icon.consulta /></span>
             <span className={styles.metricLabel}>Consultas</span>
           </div>
           <p className={styles.metricValue}>0</p>

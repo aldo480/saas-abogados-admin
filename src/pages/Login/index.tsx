@@ -2,10 +2,12 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import styles from './Login.module.css';
+import { svg } from '../../hooks/useSvg';
 
 export default function Login() {
   const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const icon = svg();
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -67,19 +69,19 @@ export default function Login() {
 
         <div className={styles.features}>
           <div className={styles.feature}>
-            <div className={styles.featureIcon}>📝</div>
+            <div className={styles.featureIcon}><icon.articulos width={"5rem"} height={"5rem"} fill='#fff'/></div>
             <h3>Blog Profesional</h3>
             <p>Publica artículos y comparte tu expertise con clientes potenciales</p>
           </div>
 
           <div className={styles.feature}>
-            <div className={styles.featureIcon}>📅</div>
+            <div className={styles.featureIcon}><icon.calendario2 width={"5rem"} height={"5rem"} fill='#fff'/></div>
             <h3>Gestión de Citas</h3>
             <p>Controla tu agenda y las reuniones con tus clientes de forma eficiente</p>
           </div>
 
           <div className={styles.feature}>
-            <div className={styles.featureIcon}>📊</div>
+            <div className={styles.featureIcon}><icon.analiticas width={"5rem"} height={"5rem"} fill='#fff'/></div>
             <h3>Analíticas</h3>
             <p>Monitorea el rendimiento de tu sitio web y toma decisiones informadas</p>
           </div>

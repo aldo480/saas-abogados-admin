@@ -11,35 +11,39 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
 import type { NavItem } from "./components/DashboardLayout";
 import "./App.css";
+import { svg } from "./hooks/useSvg";
+
+const icon = svg();
 
 /**
  * Definición de items de navegación para el dashboard
  */
+
 const navItems: NavItem[] = [
   {
     path: "/dashboard",
     label: "Dashboard",
-    icon: "🏠",
+    icon: icon.dashboard,
   },
   {
     path: "/dashboard/blog",
     label: "Blog",
-    icon: "📝",
+    icon: icon.escribir,
   },
   {
     path: "/dashboard/appointments",
     label: "Citas",
-    icon: "📅",
+    icon: icon.calendario,
   },
   {
     path: "/dashboard/analytics",
     label: "Analíticas",
-    icon: "📊",
+    icon: icon.analiticas,
   },
   {
     path: "/dashboard/web-config",
     label: "Mi Web",
-    icon: "🌐",
+    icon: icon.web,
   },
 ];
 

@@ -1,9 +1,11 @@
 import { useAuth } from '../../context/AuthContext';
 import styles from './Dashboard.module.css';
+import { svgUrls, svg } from '../../hooks/useSvg';
 
 export default function Dashboard() {
   const { user } = useAuth();
-
+  const url = svgUrls();
+  const Icon = svg();
   return (
     <div className={styles.container}>
       <header className={styles.header}>
@@ -19,7 +21,7 @@ export default function Dashboard() {
 
       <div className={styles.quickStats}>
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>📝</div>
+          <div className={styles.statIcon}><img src={url.articulos} alt="Artículos" /></div>
           <div className={styles.statContent}>
             <p className={styles.statValue}>0</p>
             <p className={styles.statLabel}>Artículos publicados</p>
@@ -27,7 +29,7 @@ export default function Dashboard() {
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>📅</div>
+          <div className={styles.statIcon}><img src={url.calendario} alt="Calendario" /></div>
           <div className={styles.statContent}>
             <p className={styles.statValue}>0</p>
             <p className={styles.statLabel}>Citas esta semana</p>
@@ -35,7 +37,7 @@ export default function Dashboard() {
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>👥</div>
+          <div className={styles.statIcon}><img src={url.visitas} alt="Visitantes" /></div>
           <div className={styles.statContent}>
             <p className={styles.statValue}>0</p>
             <p className={styles.statLabel}>Visitantes del mes</p>
@@ -62,15 +64,15 @@ export default function Dashboard() {
           <h2 className={styles.sectionTitle}>Acciones rápidas</h2>
           <div className={styles.quickActions}>
             <button className={styles.actionButton}>
-              <span className={styles.actionIcon}>✍️</span>
+              <span className={styles.actionIcon}><Icon.escribir /></span>
               <span>Escribir artículo</span>
             </button>
             <button className={styles.actionButton}>
-              <span className={styles.actionIcon}>📅</span>
+              <span className={styles.actionIcon}><Icon.calendario /></span>
               <span>Agendar cita</span>
             </button>
             <button className={styles.actionButton}>
-              <span className={styles.actionIcon}>📊</span>
+              <span className={styles.actionIcon}><Icon.analiticas /></span>
               <span>Ver analíticas</span>
             </button>
           </div>
