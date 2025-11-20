@@ -18,6 +18,8 @@ import consultaIcon from '../assets/svg/analytics/consulta.svg';
 import dashboardIcon from '../assets/svg/login/dashboard.svg'; 
 import webIcon from '../assets/svg/login/web.svg'; 
 
+import balanzaIcon from '../assets/svg/home/balanza.svg';
+
 // Import como URL (string) - usa ?url
 import articulosBUrl from '../assets/svg/dashboard/articuloBlanco.svg?url';
 import calendarioBUrl from '../assets/svg/dashboard/calendarioBlanco.svg?url';
@@ -43,6 +45,7 @@ export function svg() {
     consulta: consultaIcon,
     dashboard: dashboardIcon,
     web: webIcon,
+    balanza: balanzaIcon
   };
 }
 

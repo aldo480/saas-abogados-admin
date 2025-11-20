@@ -7,6 +7,7 @@ import Analytics from "./pages/Analytics";
 import WebConfig from "./pages/WebConfig";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
+import Home from "./pages/home";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
 import type { NavItem } from "./components/DashboardLayout";
@@ -71,7 +72,7 @@ function App() {
 
         {/* Redireccionar raíz a dashboard */}
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
-
+        <Route path="/home" element={<Home />} />
         {/* Rutas protegidas del dashboard */}
         <Route
           path="/dashboard"
