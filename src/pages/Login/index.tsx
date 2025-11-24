@@ -52,7 +52,7 @@ export default function Login() {
             aria-label="Iniciar sesión con Google"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 , delay: 0.4 }}
+            transition={{ duration: 0.6 , delay: 0.4   }}
           >
             <svg className={styles.googleIcon} viewBox="0 0 24 24" width="20" height="20">
               <path
