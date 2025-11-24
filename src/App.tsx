@@ -7,39 +7,44 @@ import Analytics from "./pages/Analytics";
 import WebConfig from "./pages/WebConfig";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
+import Home from "./pages/home";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
 import type { NavItem } from "./components/DashboardLayout";
 import "./App.css";
+import { svg } from "./hooks/useSvg";
+
+const icon = svg();
 
 /**
  * Definición de items de navegación para el dashboard
  */
+
 const navItems: NavItem[] = [
   {
     path: "/dashboard",
     label: "Dashboard",
-    icon: "🏠",
+    icon: icon.dashboard,
   },
   {
     path: "/dashboard/blog",
     label: "Blog",
-    icon: "📝",
+    icon: icon.escribir,
   },
   {
     path: "/dashboard/appointments",
     label: "Citas",
-    icon: "📅",
+    icon: icon.calendario,
   },
   {
     path: "/dashboard/analytics",
     label: "Analíticas",
-    icon: "📊",
+    icon: icon.analiticas,
   },
   {
     path: "/dashboard/web-config",
     label: "Mi Web",
-    icon: "🌐",
+    icon: icon.web,
   },
 ];
 
@@ -67,7 +72,7 @@ function App() {
 
         {/* Redireccionar raíz a dashboard */}
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
-
+        <Route path="/home" element={<Home />} />
         {/* Rutas protegidas del dashboard */}
         <Route
           path="/dashboard"

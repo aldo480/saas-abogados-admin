@@ -11,10 +11,10 @@ export interface AppointmentModel {
   lawyerId: string;
 }
 export enum AppointmentStatus {
-  PENDING = "pending",
-  CONFIRMED = "confirmed",
-  IN_PROGRESS = "in_progress",
-  COMPLETED = "completed",
-  CANCELLED = "cancelled",
-  NO_SHOW = "no_show",
+  PENDING = "PENDING",
+  CONFIRMED = "CONFIRMED",
+  IN_PROGRESS = "IN_PROGRESS",
+  COMPLETED = "COMPLETED",
+  CANCELLED = "CANCELLED",
+  NO_SHOW = "NO_SHOW",
 }

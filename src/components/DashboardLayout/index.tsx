@@ -9,7 +9,7 @@ import styles from "./DashboardLayout.module.css";
 export interface NavItem {
   path: string;
   label: string;
-  icon: string;
+  icon: React.FunctionComponent<React.SVGProps<SVGSVGElement>>;
 }
 
 /**
@@ -80,7 +80,7 @@ export default function DashboardLayout({
                     `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
                   }
                 >
-                  <span className={styles.navIcon}>{item.icon}</span>
+                  <span className={styles.navIcon}><item.icon fill="#fff" /></span>
                   <span className={styles.navLabel}>{item.label}</span>
                 </NavLink>
               </li>
