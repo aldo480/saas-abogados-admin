@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { useState } from "react";
 import styles from "./DashboardLayout.module.css";
 
 /**
@@ -25,15 +26,6 @@ interface DashboardLayoutProps {
 
 /**
  * DashboardLayout - Componente reutilizable para layouts de dashboard
- *
- * Este componente está diseñado para ser exportado a una librería y usado
- * en cualquier proyecto que necesite un layout de admin con sidebar.
- *
- * @param children - Contenido a renderizar en el área principal
- * @param navItems - Array de items de navegación
- * @param logo - Logo personalizado (opcional)
- * @param brandName - Nombre de la marca (opcional)
- * @param showUserInfo - Mostrar información del usuario (default: true)
  */
 export default function DashboardLayout({
   children,
@@ -44,6 +36,8 @@ export default function DashboardLayout({
 }: DashboardLayoutProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   console.log("navItems", navItems);
 
   const handleLogout = async () => {
@@ -55,10 +49,35 @@ export default function DashboardLayout({
     }
   };
 
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
+  const handleNavClick = () => {
+    closeMobileMenu();
+  };
+
   return (
     <div className={styles.layoutContainer}>
+      {/* Botón hamburguesa solo para móvil */}
+      <button 
+        className={styles.menuToggle}
+        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        aria-label="Abrir menú de navegación"
+      >
+        ☰
+      </button>
+
+      {/* Overlay para móvil */}
+      {isMobileMenuOpen && (
+        <div 
+          className={styles.mobileOverlay}
+          onClick={closeMobileMenu}
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className={styles.sidebar}>
+      <aside className={`${styles.sidebar} ${isMobileMenuOpen ? styles.mobileOpen : ''}`}>
         {/* Header del Sidebar */}
         <div className={styles.sidebarHeader}>
           {logo || (
@@ -79,6 +98,7 @@ export default function DashboardLayout({
                   className={({ isActive }) =>
                     `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
                   }
+                  onClick={handleNavClick}
                 >
                   <span className={styles.navIcon}><item.icon fill="#fff" /></span>
                   <span className={styles.navLabel}>{item.label}</span>

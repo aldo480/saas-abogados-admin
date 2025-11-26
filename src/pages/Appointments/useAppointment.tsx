@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
-export const useCreateAppointment = () => {
+export const useCreateAppointment = (onSuccess?: () => void) => {
     const [formData, setFormData] = useState({
         title: '',
         description: '',
         date: '',
         duration: 60,
-        gmail: '' // ← CORREGIDO: 'gmai' a 'gmail'
+        gmail: ''
     });
 
     const [loading, setLoading] = useState(false);
@@ -20,11 +20,8 @@ export const useCreateAppointment = () => {
             ...prev,
             [name]: value
         }));
-        // Limpiar mensajes cuando el usuario empiece a escribir
-        if (error || success) {
-            setError('');
-            setSuccess('');
-        }
+        setError('');
+        setSuccess('');
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -33,24 +30,14 @@ export const useCreateAppointment = () => {
         setError('');
         setSuccess('');
 
-        // Validación básica
-        if (!formData.title.trim() || !formData.date || !formData.gmail.trim()) {
-            setError('❌ Title, date and email are required');
-            setLoading(false);
-            return;
-        }
-
         try {
             const response = await axios.post(
-                `${import.meta.env.VITE_API_URL}/appointment/create`, // ← Usando variable de entorno
+                `${import.meta.env.VITE_API_URL}/appointment/create`,
                 formData,
-                {
-                    withCredentials: true // ← Agregado para autenticación
-                }
+                { withCredentials: true }
             );
 
             setSuccess('✅ Cita creada exitosamente');
-            // Resetear formulario
             setFormData({
                 title: '',
                 description: '',
@@ -59,10 +46,14 @@ export const useCreateAppointment = () => {
                 gmail: ''
             });
 
+            // ✅ LLAMAR AL CALLBACK PARA REFRESCAR LAS CITAS
+            if (onSuccess) {
+                onSuccess();
+            }
+
             console.log('Cita creada:', response.data);
         } catch (error: any) {
             setError(error.response?.data?.message || 'Error al crear la cita');
-            console.error('Error creating appointment:', error);
         } finally {
             setLoading(false);
         }

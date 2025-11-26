@@ -2,50 +2,62 @@ import styles from './Appointments.module.css';
 import { svg } from '../../hooks/useSvg';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import type { AppointmentModel, AppointmentStatus } from '../../types/Appointment/Appointment.model';
+import { AppointmentStatus } from '../../types/Appointment/Appointment.model';
+import type { AppointmentModel } from '../../types/Appointment/Appointment.model';
 import { useCreateAppointment } from './useAppointment';
 
 export default function Appointments() {
-  const Icon = svg();
+    const Icon = svg();
   const [appointments, setAppointments] = useState<AppointmentModel[]>([]);
   const [showForm, setShowForm] = useState(false);
-  const { error, success, loading, formData, handleChange, handleSubmit } = useCreateAppointment();
+
+  // Función para refrescar las citas
+  const refreshAppointments = async () => {
+    try {
+      const response = await axios.get(`${import.meta.env.VITE_API_URL}/appointment/getAll`, {
+        withCredentials: true
+      });
+      console.log('appointment data:', response.data.data);
+      if (response.data.data) {
+        setAppointments(response.data.data);
+      }
+    } catch (error) {
+      console.error('Error fetching appointments:', error);
+    }
+  };
 
   useEffect(() => {
-    console.log('Fetching appointments...');
-    const fetchAppointments = async () => {
-      try {
-        const response = await axios.get(`${import.meta.env.VITE_API_URL}/appointment/getAll`, {
-          withCredentials: true
-        });
-        console.log('appointment data:', response.data.data);
-        if (response.data.data) {
-          setAppointments(response.data.data);
-        }
-      } catch (error) {
-        console.error('Error fetching appointments:', error);
-      }
-    }
-    fetchAppointments();
+    refreshAppointments();
   }, []);
 
-  const getPending = (): number => {
-  return appointments.filter(appointment => 
-    appointment.status !== 'COMPLETED' && 
-    appointment.status !== 'CONFIRMED' && 
-    appointment.status !== 'CANCELLED'  
-  ).length;
-};
-const getCompleted = (): number => {
-  return appointments.filter(appointment => 
-    appointment.status === 'COMPLETED'
-  ).length;
-};
+  // ✅ Pasar la función de refresh al hook
+  const { error, success, loading, formData, handleChange, handleSubmit } = useCreateAppointment(() => {
+    refreshAppointments(); // ← Esto se ejecutará después de crear la cita
+    setShowForm(false); // ← Cerrar el formulario
+  });
 
-  const statusAppointment = async (status: AppointmentStatus, id: AppointmentModel['id']) => {
+  const getPending = (): number => {
+    return appointments.filter(appointment => 
+      appointment.status !== 'COMPLETED' && 
+      appointment.status !== 'CONFIRMED' && 
+      appointment.status !== 'CANCELLED'  
+    ).length;
+  };
+
+  const getCompleted = (): number => {
+    return appointments.filter(appointment => 
+      appointment.status === 'COMPLETED'
+    ).length;
+  };
+
+
+  const statusAppointment = async (status: AppointmentModel['status'], id: AppointmentModel['id']) => {
     try {
       console.log(status, id);
-      const response = await axios.put(`${import.meta.env.VITE_API_URL}/appointment/updateStatus/${id}`, { status });
+      const response = await axios.put(`${import.meta.env.VITE_API_URL}/appointment/updateStatus/${id}`, 
+        { status },
+        { withCredentials: true }
+      );
       console.log('Estado de cita actualizado:', response.data);
       
       // ACTUALIZAR EL ESTADO LOCAL SIN RECARGAR
@@ -130,14 +142,14 @@ const getCompleted = (): number => {
                         <div className={styles.buttonContainer}>
                           <button 
                             className={`${styles.btnConfirm} ${styles.btn}`}
-                            onClick={() => statusAppointment('CONFIRMED', appointment.id)}
+                            onClick={() => statusAppointment(AppointmentStatus.CONFIRMED, appointment.id)}
                           >
                             <span className={styles.icon}>✓</span>
                             Confirmar
                           </button>
                           <button 
                             className={`${styles.btnReject} ${styles.btn}`}
-                            onClick={() => statusAppointment('CANCELLED', appointment.id)}
+                            onClick={() => statusAppointment(AppointmentStatus.CANCELLED, appointment.id)}
                           >
                             <span className={styles.icon}>✕</span>
                             Rechazar
@@ -188,34 +200,65 @@ const getCompleted = (): number => {
               {/* Campos del formulario */}
               <div className={styles.formGroup}>
                 <label>Título</label>
-                <input type="text" name="title" value={formData.title} onChange={handleChange} />
+                <input 
+                  type="text" 
+                  name="title" 
+                  value={formData.title} 
+                  onChange={handleChange} 
+                  required 
+                />
               </div>
               
               <div className={styles.formGroup}>
                 <label>Descripción</label>
-                <textarea name="description" value={formData.description} onChange={handleChange}  />
+                <textarea 
+                  name="description" 
+                  value={formData.description} 
+                  onChange={handleChange} 
+                />
               </div>
               
               <div className={styles.formGroup}>
                 <label>Gmail del Cliente</label>
-                <input type="email" name="gmail" value={formData.gmail} onChange={handleChange} />
+                <input 
+                  type="email" 
+                  name="gmail" 
+                  value={formData.gmail} 
+                  onChange={handleChange} 
+                  required 
+                />
               </div>
 
               <div className={styles.formGroup}>
                 <label>Fecha y Hora</label>
-                <input type="datetime-local" name="date" value={formData.date} onChange={handleChange} />
+                <input 
+                  type="datetime-local" 
+                  name="date" 
+                  value={formData.date} 
+                  onChange={handleChange} 
+                  required 
+                />
               </div>
+
+              {/* ✅ Mostrar mensajes de error/éxito */}
+              {error && <div className={styles.errorMessage}>{error}</div>}
+              {success && <div className={styles.successMessage}>{success}</div>}
               
               <div className={styles.formActions}>
                 <button 
                   type="button" 
                   className={styles.cancelButton}
                   onClick={() => setShowForm(false)}
+                  disabled={loading}
                 >
                   Cancelar
                 </button>
-                <button type="submit" className={styles.submitButton}>
-                  Crear Cita
+                <button 
+                  type="submit" 
+                  className={styles.submitButton}
+                  disabled={loading}
+                >
+                  {loading ? 'Creando...' : 'Crear Cita'}
                 </button>
               </div>
             </form>
