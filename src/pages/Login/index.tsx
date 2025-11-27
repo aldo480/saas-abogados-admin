@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import styles from './Login.module.css';
-import { svg } from '../../hooks/useSvg';
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import styles from "./Login.module.css";
+import { svg } from "../../hooks/useSvg";
 import { motion } from "framer-motion";
 
 export default function Login() {
@@ -11,7 +11,7 @@ export default function Login() {
   const icon = svg();
   useEffect(() => {
     if (isAuthenticated) {
-      navigate('/dashboard', { replace: true });
+      navigate("/dashboard", { replace: true });
     }
   }, [isAuthenticated, navigate]);
 
@@ -28,22 +28,25 @@ export default function Login() {
             <span>Para Abogados Profesionales</span>
           </div>
 
-          <motion.h1 
-          className={styles.title}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          <motion.h1
+            className={styles.title}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
           >
-            Deja de perder clientes por tener herramientas desconectadas <span className={styles.highlight}>desconectadas</span>
+            Deja de perder clientes por tener herramientas{" "}
+            <span className={styles.highlight}>desconectadas</span>
           </motion.h1>
 
-          <motion.p 
-          className={styles.subtitle}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 , delay: 0.2 }}
+          <motion.p
+            className={styles.subtitle}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Sitio web + Gestión de citas + Analíticas. Todo sincronizado, todo en un lugar. Para profesionales independientes que toman en serio su práctica.
+            Sitio web + Gestión de citas + Analíticas. Todo sincronizado en un
+            solo lugar. Para profesionales independientes que toman en serio su
+            práctica.
           </motion.p>
 
           <motion.button
@@ -52,9 +55,14 @@ export default function Login() {
             aria-label="Iniciar sesión con Google"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 , delay: 0.4   }}
+            transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <svg className={styles.googleIcon} viewBox="0 0 24 24" width="20" height="20">
+            <svg
+              className={styles.googleIcon}
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+            >
               <path
                 fill="#4285F4"
                 d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -76,45 +84,60 @@ export default function Login() {
           </motion.button>
 
           <p className={styles.disclaimer}>
-            Gratis durante los primeros 30 días. Sin tarjeta de crédito requerida.
+            Gratis durante los primeros 30 días. Sin tarjeta de crédito
+            requerida.
           </p>
         </div>
 
         <div className={styles.features}>
-          <motion.div 
-          className={styles.feature}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          <motion.div
+            className={styles.feature}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
           >
-            <div className={styles.featureIcon}><icon.articulos width={"5rem"} height={"5rem"} fill='#fff'/></div>
+            <div className={styles.featureIcon}>
+              <icon.articulos width={"5rem"} height={"5rem"} fill="#fff" />
+            </div>
             <h3>Blog Profesional</h3>
-            <p>Publica artículos y comparte tu expertise con clientes potenciales</p>
+            <p>
+              Publica artículos y comparte tu expertise con clientes potenciales
+            </p>
           </motion.div>
 
-          <motion.div 
-          className={styles.feature}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          <motion.div
+            className={styles.feature}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <div className={styles.featureIcon}><icon.calendario2 width={"5rem"} height={"5rem"} fill='#fff'/></div>
+            <div className={styles.featureIcon}>
+              <icon.calendario2 width={"5rem"} height={"5rem"} fill="#fff" />
+            </div>
             <h3>Gestión de Citas</h3>
-            <p>Controla tu agenda y las reuniones con tus clientes de forma eficiente</p>
+            <p>
+              Controla tu agenda y las reuniones con tus clientes de forma
+              eficiente
+            </p>
           </motion.div>
 
-          <motion.div 
-          className={styles.feature}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          <motion.div
+            className={styles.feature}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <div className={styles.featureIcon}><icon.analiticas width={"5rem"} height={"5rem"} fill='#fff'/></div>
+            <div className={styles.featureIcon}>
+              <icon.analiticas width={"5rem"} height={"5rem"} fill="#fff" />
+            </div>
             <h3>Analíticas</h3>
-            <p>Monitorea el rendimiento de tu sitio web y toma decisiones informadas</p>
+            <p>
+              Monitorea el rendimiento de tu sitio web y toma decisiones
+              informadas
+            </p>
           </motion.div>
         </div>
       </div>
