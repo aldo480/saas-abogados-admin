@@ -22,6 +22,7 @@ const getBaseURL = () => {
 export const axiosInstance = axios.create({
   baseURL: getBaseURL(),
   withCredentials: true, // ← IMPORTANTE: permite enviar/recibir cookies
+  timeout: 10000, // 10 segundos - evita carga indefinida si el backend está caído
   headers: {
     "Content-Type": "application/json",
   },

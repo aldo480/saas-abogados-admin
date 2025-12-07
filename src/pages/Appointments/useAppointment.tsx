@@ -34,7 +34,10 @@ export const useCreateAppointment = (onSuccess?: () => void) => {
             const response = await axios.post(
                 `${import.meta.env.VITE_API_URL}/appointment/create`,
                 formData,
-                { withCredentials: true }
+                {
+                    withCredentials: true,
+                    timeout: 10000 // 10 segundos - evita carga indefinida
+                }
             );
 
             setSuccess('✅ Cita creada exitosamente');
@@ -53,7 +56,14 @@ export const useCreateAppointment = (onSuccess?: () => void) => {
 
             console.log('Cita creada:', response.data);
         } catch (error: any) {
-            setError(error.response?.data?.message || 'Error al crear la cita');
+            // Mejorar mensaje de error para problemas de conexión
+            if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+                setError('⏱️ Tiempo de espera agotado. Verifica tu conexión o intenta más tarde.');
+            } else if (error.code === 'ERR_NETWORK' || !error.response) {
+                setError('🔌 No se pudo conectar con el servidor. Verifica tu conexión a internet.');
+            } else {
+                setError(error.response?.data?.message || 'Error al crear la cita');
+            }
         } finally {
             setLoading(false);
         }
