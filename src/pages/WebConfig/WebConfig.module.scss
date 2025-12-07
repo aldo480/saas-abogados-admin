@@ -32,8 +32,7 @@
 
 // Panel de configuración (izquierda)
 .configPanel {
-  @include card-base();
-  padding: var(--spacing-xl);
+  @include card-base(var(--spacing-xl), var(--border-radius-lg));
 }
 
 .form {
@@ -126,8 +125,7 @@
 }
 
 .permissionCard {
-  @include card-elevated();
-  padding: var(--spacing-lg);
+  @include card-elevated(var(--spacing-lg), var(--border-radius-lg));
 }
 
 .permissionHeader {
@@ -257,8 +255,7 @@
 }
 
 .previewCard {
-  @include card-elevated();
-  padding: var(--spacing-xl);
+  @include card-elevated(var(--spacing-xl), var(--border-radius-lg));
   display: flex;
   flex-direction: column;
   gap: var(--spacing-lg);
@@ -357,8 +354,7 @@
 
 // Tarjeta de información
 .infoCard {
-  @include card-base();
-  padding: var(--spacing-lg);
+  @include card-base(var(--spacing-lg), var(--border-radius-lg));
 }
 
 .infoCardTitle {
@@ -394,8 +390,7 @@
 
 // Estado vacío
 .emptyState {
-  @include card-base();
-  padding: var(--spacing-xl);
+  @include card-base(var(--spacing-xl), var(--border-radius-lg));
   text-align: center;
 }
 

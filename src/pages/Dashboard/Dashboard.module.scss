@@ -63,9 +63,7 @@
 }
 
 .quickActions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
+  @include flex-column-gap(var(--spacing-md));
 }
 
 .actionButton {

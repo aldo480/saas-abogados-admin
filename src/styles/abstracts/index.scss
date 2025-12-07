@@ -1,0 +1,16 @@
+/**
+ * Abstracts Index
+ * Exporta todas las variables y mixins abstractos
+ *
+ * Uso en otros archivos SCSS:
+ * @use '../styles/abstracts' as *;
+ *
+ * O con alias personalizado:
+ * @use '../styles/abstracts' as abs;
+ */
+
+// Forward variables
+@forward './variables';
+
+// Forward mixins
+@forward './mixins';

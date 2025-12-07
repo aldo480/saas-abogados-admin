@@ -1,4 +1,4 @@
-import styles from './Analytics.module.css';
+import styles from './Analytics.module.scss';
 import { svg } from '../../hooks/useSvg';
 
 export default function Analytics() {

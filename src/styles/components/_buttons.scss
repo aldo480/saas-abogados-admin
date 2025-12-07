@@ -1,32 +1,25 @@
 /**
- * Buttons Mixins
- * Reusable button styles for consistent UI
+ * Button Components
+ * Todos los tipos de botones usados en el proyecto
+ * Usan los mixins base de abstracts
  */
 
-// Base button mixin
-@mixin button-base() {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-md) var(--spacing-xl);
-  border-radius: var(--border-radius-md);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  border: none;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
+@use "../abstracts" as *;
 
-// Primary button (blue background)
-@mixin button-primary() {
+// ============================================
+// BOTONES PRINCIPALES
+// ============================================
+
+// Botón primario - Acción principal (usado en Blog, Appointments, Analytics)
+@mixin button-primary {
   @include button-base();
-  background-color: var(--color-primary);
-  color: white;
-  box-shadow: var(--shadow-sm);
+  background-color: $color-primary;
+  color: $text-inverse;
+  box-shadow: $shadow-sm;
 
   &:hover {
-    background-color: var(--color-primary-dark);
-    box-shadow: var(--shadow-md);
+    background-color: $color-primary-dark;
+    box-shadow: $shadow-md;
     transform: translateY(-1px);
   }
 
@@ -35,37 +28,42 @@
   }
 }
 
-// Secondary button (outline style)
-@mixin button-secondary() {
+// Botón secundario - Outline style (usado en Blog, Appointments)
+@mixin button-secondary {
   @include button-base();
   background-color: transparent;
-  color: var(--color-primary);
-  border: 2px solid var(--color-primary);
+  color: $color-primary;
+  border: 2px solid $color-primary;
 
   &:hover {
-    background-color: var(--color-primary);
-    color: white;
+    background-color: $color-primary;
+    color: $text-inverse;
   }
 }
 
-// Action button (gray with hover effect)
-@mixin button-action() {
+// Botón de acción - Quick actions en Dashboard
+@mixin button-action {
   @include button-base();
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
+  background-color: $bg-secondary;
+  color: $text-primary;
+  border: 1px solid $border-color;
   text-align: left;
+  justify-content: flex-start;
 
   &:hover {
-    background-color: var(--color-primary);
-    color: white;
-    border-color: var(--color-primary);
+    background-color: $color-primary;
+    color: $text-inverse;
+    border-color: $color-primary;
     transform: translateX(4px);
   }
 }
 
-// Danger button (for logout, delete actions)
-@mixin button-danger() {
+// ============================================
+// BOTONES DE ESTADO
+// ============================================
+
+// Botón de peligro/logout - Rojo translúcido
+@mixin button-danger {
   @include button-base();
   background-color: rgba(239, 68, 68, 0.1);
   color: #fca5a5;
@@ -77,14 +75,75 @@
   }
 }
 
-// CTA button (call to action - for login, signup)
-@mixin button-cta() {
+// Botón de éxito/confirmar - Verde (Appointments)
+@mixin button-success {
   @include button-base();
-  background: white;
-  color: var(--text-primary);
-  padding: var(--spacing-md) var(--spacing-2xl);
-  font-size: var(--font-size-lg);
-  box-shadow: var(--shadow-xl);
+  background-color: #4CAF50;
+  color: $text-inverse;
+
+  &:hover {
+    background-color: #45a049;
+    box-shadow: 0 6px 8px rgba(76, 175, 80, 0.3);
+  }
+}
+
+// Botón de rechazo - Rojo sólido (Appointments)
+@mixin button-reject {
+  @include button-base(0.5rem, v.$font-size-base, v.$font-weight-semibold, 8px);
+  background-color: #f44336;
+  color: v.$text-inverse;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    background-color: #e53935;
+    box-shadow: 0 6px 8px rgba(244, 67, 54, 0.3);
+  }
+}
+
+// ============================================
+// BOTONES DE FORMULARIO
+// ============================================
+
+// Botón cancelar - Neutral (Editor, Appointments)
+@mixin button-cancel {
+  @include button-base();
+  background-color: $bg-primary;
+  color: $text-secondary;
+  border: 1px solid $border-color;
+
+  &:hover {
+    background-color: $bg-secondary;
+    border-color: $border-color-dark;
+  }
+}
+
+// Botón submit - Para enviar formularios (Appointments)
+@mixin button-submit {
+  @include button-base(0.75rem 1.5rem, v.$font-size-base, v.$font-weight-semibold, 6px);
+  background: #4CAF50;
+  color: v.$text-inverse;
+  border: none;
+
+  &:hover {
+    background: #45a049;
+  }
+}
+
+// ============================================
+// BOTONES ESPECIALES
+// ============================================
+
+// Botón CTA - Call to action grande (Login)
+@mixin button-cta {
+  @include button-base(
+    v.$spacing-md v.$spacing-2xl,
+    v.$font-size-lg,
+    v.$font-weight-semibold,
+    v.$border-radius-lg
+  );
+  background: v.$bg-primary;
+  color: v.$text-primary;
+  box-shadow: v.$shadow-xl;
 
   &:hover {
     transform: translateY(-2px);
@@ -96,39 +155,98 @@
   }
 }
 
-// Date button (for date selectors)
-@mixin button-date() {
-  padding: var(--spacing-sm) var(--spacing-lg);
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-md);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all var(--transition-fast);
+// Botón de fecha - Selector de fechas (Analytics)
+@mixin button-date {
+  @include button-base(
+    $spacing-sm $spacing-lg,
+    $font-size-sm,
+    $font-weight-medium,
+    $border-radius-md
+  );
+  background-color: $bg-primary;
+  color: $text-secondary;
+  border: 1px solid $border-color;
 
   &:hover {
-    background-color: var(--bg-secondary);
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+    background-color: $bg-secondary;
+    border-color: $color-primary;
+    color: $color-primary;
   }
 }
 
-// Back button (minimal style)
-@mixin button-back() {
+// Botón back - Volver atrás minimalista (Editor)
+@mixin button-back {
   background: none;
   border: none;
   color: #64748b;
-  font-size: 14px;
+  font-size: v.$font-size-sm;
   cursor: pointer;
   padding: 0;
-  display: flex;
-  align-items: center;
+  @include display-row-flex-start;
   gap: 4px;
   transition: color 0.2s;
 
   &:hover {
-    color: #3b82f6;
+    color: v.$color-primary-light;
   }
+}
+
+// Botón retry - Con gradiente (ConnectionError)
+@mixin button-retry {
+  @include display-flex(row, center, center, nowrap, 0.5rem);
+  padding: 0.875rem 2rem;
+  @include gradient-bg(#667eea, #764ba2, 135deg);
+  color: v.$text-inverse;
+  border: none;
+  border-radius: 8px;
+  font-size: v.$font-size-base;
+  font-weight: v.$font-weight-semibold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+// Botón close - Cerrar modal/formulario
+@mixin button-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+// ============================================
+// EFECTOS DE BOTÓN
+// ============================================
+
+// Efecto de presión en active
+@mixin button-press-effect {
+  &:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Contenedor de botones horizontal
+@mixin button-container {
+  @include display-flex(row, center, center, wrap, 1rem);
 }

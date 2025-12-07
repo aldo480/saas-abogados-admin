@@ -1,4 +1,4 @@
-import styles from './Appointments.module.css';
+import styles from './Appointments.module.scss';
 import { svg } from '../../hooks/useSvg';
 import { useEffect, useState } from 'react';
 import axios from 'axios';

@@ -1,5 +1,5 @@
 import { useAuth } from '../../context/AuthContext';
-import styles from './Dashboard.module.css';
+import styles from './Dashboard.module.scss';
 import { svgUrls, svg } from '../../hooks/useSvg';
 
 export default function Dashboard() {

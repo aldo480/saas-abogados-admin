@@ -17,9 +17,7 @@
 }
 
 .dateSelector {
-  display: flex;
-  gap: var(--spacing-sm);
-  flex-wrap: wrap;
+  @include flex-row-gap(var(--spacing-sm), wrap);
 }
 
 .dateButton {
@@ -36,9 +34,8 @@
 }
 
 .metricHeader {
-  display: flex;
+  @include flex-row-gap(var(--spacing-sm), nowrap);
   align-items: center;
-  gap: var(--spacing-sm);
   margin-bottom: var(--spacing-md);
 }
 
@@ -69,7 +66,7 @@
 }
 
 .chartCard {
-  @include card-base(var(--spacing-xl), var(--border-radius-xl));
+  @include chart-card();
 }
 
 .chartTitle {

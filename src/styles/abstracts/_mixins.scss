@@ -1,0 +1,289 @@
+/**
+ * Base Mixins - Admin Panel for Lawyers
+ * Mixins fundamentales basados en el diseño actual del proyecto
+ */
+
+@use "sass:map";
+@use "./variables" as v;
+
+// ============================================
+// RESPONSIVE MIXINS
+// ============================================
+
+/**
+ * Mixin responsive mobile-first
+ * Breakpoints: mobile (320px), mobile-md (375px), mobile-lg (425px),
+ *              tablet (768px), laptop (1024px), laptop-lg (1440px), desktop (1920px)
+ */
+@mixin responsive($breakpoint) {
+  @if map.has-key(v.$breakpoints, $breakpoint) {
+    $breakpoint-value: map.get(v.$breakpoints, $breakpoint);
+
+    @if $breakpoint-value == 0 {
+      @content;
+    } @else {
+      @media (min-width: $breakpoint-value) {
+        @content;
+      }
+    }
+  } @else {
+    @warn "El breakpoint '#{$breakpoint}' no existe. Breakpoints disponibles: #{map.keys(v.$breakpoints)}";
+  }
+}
+
+@mixin responsive-max($breakpoint) {
+  @if map.has-key(v.$breakpoints, $breakpoint) {
+    $breakpoint-value: map.get(v.$breakpoints, $breakpoint);
+
+    @if $breakpoint-value > 0 {
+      @media (max-width: calc(#{$breakpoint-value} - 1px)) {
+        @content;
+      }
+    } @else {
+      @warn "No se puede usar max-width con el breakpoint '#{$breakpoint}'";
+    }
+  } @else {
+    @warn "El breakpoint '#{$breakpoint}' no existe. Breakpoints disponibles: #{map.keys(v.$breakpoints)}";
+  }
+}
+
+@mixin responsive-between($breakpoint-min, $breakpoint-max) {
+  @if map.has-key(v.$breakpoints, $breakpoint-min) and map.has-key(v.$breakpoints, $breakpoint-max) {
+    $min-value: map.get(v.$breakpoints, $breakpoint-min);
+    $max-value: map.get(v.$breakpoints, $breakpoint-max);
+
+    @media (min-width: $min-value) and (max-width: calc(#{$max-value} - 1px)) {
+      @content;
+    }
+  } @else {
+    @warn "Uno o ambos breakpoints no existen. Breakpoints disponibles: #{map.keys(v.$breakpoints)}";
+  }
+}
+
+// ============================================
+// DISPLAY / FLEXBOX MIXINS
+// ============================================
+
+/**
+ * Mixin central de display con parámetros personalizables
+ */
+@mixin display-flex(
+  $direction: row,
+  $justify: flex-start,
+  $align: stretch,
+  $wrap: nowrap,
+  $gap: null
+) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
+
+  @if $gap {
+    gap: $gap;
+  }
+}
+
+// Variante: Display flex centrado (horizontal y vertical)
+@mixin display-center {
+  @include display-flex(row, center, center, nowrap);
+}
+
+// Variante: Display flex en columna centrado
+@mixin display-column-center {
+  @include display-flex(column, center, center, nowrap);
+}
+
+// Variante: Display flex en columna con flex-start
+@mixin display-column-flex-start {
+  @include display-flex(column, flex-start, center, nowrap);
+}
+
+// Variante: Display flex en row con flex-start
+@mixin display-row-flex-start {
+  @include display-flex(row, flex-start, center, nowrap);
+}
+
+// Variante: Display flex entre (space-between)
+@mixin display-space-between($align: center) {
+  @include display-flex(row, space-between, $align, nowrap);
+}
+
+// ============================================
+// GRID MIXINS
+// ============================================
+
+/**
+ * Grid responsive con auto-fit
+ */
+@mixin grid-responsive($min-width: 240px, $gap: v.$spacing-lg) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+/**
+ * Grid con columnas fijas
+ */
+@mixin grid-columns($columns: 2, $gap: v.$spacing-lg) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+}
+
+// ============================================
+// TEXT MIXINS
+// ============================================
+
+/**
+ * Mixin central de texto con parámetros personalizables
+ */
+@mixin text-base(
+  $font-family: v.$font-family-base,
+  $font-size: v.$font-size-base,
+  $font-weight: v.$font-weight-normal,
+  $line-height: v.$line-height-normal,
+  $color: v.$text-primary,
+  $letter-spacing: normal
+) {
+  font-family: $font-family;
+  font-size: $font-size;
+  font-weight: $font-weight;
+  line-height: $line-height;
+  color: $color;
+  letter-spacing: $letter-spacing;
+}
+
+// Variante: Título principal (Page Title / H1)
+@mixin text-title {
+  @include text-base(
+    $font-size: v.$font-size-3xl,
+    $font-weight: v.$font-weight-bold,
+    $line-height: v.$line-height-tight,
+    $color: v.$text-primary
+  );
+  margin: 0 0 v.$spacing-xs 0;
+}
+
+// Variante: Título secundario (H2)
+@mixin text-title-secondary {
+  @include text-base(
+    $font-size: v.$font-size-2xl,
+    $font-weight: v.$font-weight-bold,
+    $line-height: v.$line-height-tight
+  );
+}
+
+// Variante: Subtítulo (H3/Section Title)
+@mixin text-subtitle {
+  @include text-base(
+    $font-size: v.$font-size-xl,
+    $font-weight: v.$font-weight-semibold,
+    $line-height: v.$line-height-normal,
+    $color: v.$text-primary
+  );
+}
+
+// Variante: Subtítulo pequeño (H4)
+@mixin text-subtitle-small {
+  @include text-base(
+    $font-size: v.$font-size-lg,
+    $font-weight: v.$font-weight-semibold,
+    $line-height: v.$line-height-normal
+  );
+}
+
+// Variante: Texto de página (subtitle)
+@mixin text-page-subtitle {
+  @include text-base(
+    $font-size: v.$font-size-base,
+    $font-weight: v.$font-weight-normal,
+    $color: v.$text-secondary
+  );
+  margin: 0;
+}
+
+// Variante: Párrafo normal (body text)
+@mixin text-body {
+  @include text-base(
+    $font-size: v.$font-size-base,
+    $font-weight: v.$font-weight-normal,
+    $line-height: v.$line-height-relaxed,
+    $color: v.$text-secondary
+  );
+}
+
+// Variante: Texto pequeño
+@mixin text-small {
+  @include text-base(
+    $font-size: v.$font-size-sm,
+    $font-weight: v.$font-weight-normal,
+    $color: v.$text-secondary
+  );
+}
+
+// Variante: Texto muted/terciario
+@mixin text-muted {
+  @include text-base(
+    $font-size: v.$font-size-sm,
+    $font-weight: v.$font-weight-normal,
+    $color: v.$text-tertiary
+  );
+}
+
+// Variante: Label de formulario
+@mixin text-label {
+  @include text-base(
+    $font-size: v.$font-size-sm,
+    $font-weight: v.$font-weight-semibold,
+    $color: v.$text-primary
+  );
+}
+
+// Text effects (truncate, gradient) → src/styles/components/_typography.scss and _effects.scss
+
+// ============================================
+// BUTTON MIXINS BASE - Moved to components/_buttons.scss
+// ============================================
+
+// Button component mixins (button-primary, button-secondary, etc.)
+// are now in src/styles/components/_buttons.scss
+
+// Only keep the base button-base mixin here as it's used by component mixins
+@mixin button-base(
+  $padding: v.$spacing-md v.$spacing-xl,
+  $font-size: v.$font-size-base,
+  $font-weight: v.$font-weight-semibold,
+  $border-radius: v.$border-radius-md,
+  $transition: all v.$transition-fast
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$spacing-sm;
+  padding: $padding;
+  border-radius: $border-radius;
+  font-size: $font-size;
+  font-weight: $font-weight;
+  border: none;
+  cursor: pointer;
+  transition: $transition;
+  font-family: v.$font-family-base;
+}
+
+// ============================================
+// CARD MIXINS - Removed, now in components/_cards.scss
+// ============================================
+
+// Card mixins have been moved to src/styles/components/_cards.scss
+// to avoid duplication and improve organization
+
+// ============================================
+// COMPONENT MIXINS - Moved to styles/components/
+// ============================================
+
+// Form mixins → src/styles/components/_forms.scss
+// Effect mixins → src/styles/components/_effects.scss
+// Utility mixins → src/styles/components/_utilities.scss
+
+// Keep ONLY base/primitive mixins below that are NOT in components/

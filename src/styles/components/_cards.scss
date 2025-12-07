@@ -1,9 +1,14 @@
 /**
  * Cards Mixins
  * Reusable card styles for consistent UI
+ * Based on real compiled CSS from components
  */
 
-// Base card mixin
+// ============================================
+// BASE CARD MIXINS
+// ============================================
+
+// Base card mixin - Foundation for all cards
 @mixin card-base($padding: var(--spacing-xl), $radius: var(--border-radius-lg)) {
   background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
@@ -14,8 +19,8 @@
 }
 
 // Card with hover elevation effect
-@mixin card-elevated() {
-  @include card-base();
+@mixin card-elevated($padding: var(--spacing-xl), $radius: var(--border-radius-lg)) {
+  @include card-base($padding, $radius);
 
   &:hover {
     transform: translateY(-2px);
@@ -23,37 +28,91 @@
   }
 }
 
-// Stat card (icon + content)
+// ============================================
+// STAT & METRIC CARDS
+// ============================================
+
+// Stat card - Dashboard & Appointments
+// Display: flex with icon + content, hover effect
 @mixin stat-card() {
-  @include card-elevated();
+  @include card-elevated(var(--spacing-xl), var(--border-radius-lg));
   display: flex;
   align-items: center;
   gap: var(--spacing-lg);
 }
 
-// Section card (with title border)
+// Metric card - Analytics (same as stat-card)
+@mixin metric-card() {
+  @include stat-card();
+}
+
+// ============================================
+// SECTION & CONTENT CARDS
+// ============================================
+
+// Section card - Dashboard sections (larger border radius, no hover)
 @mixin section-card() {
   @include card-base(var(--spacing-xl), var(--border-radius-xl));
 }
 
-// Metric card (for analytics)
-@mixin metric-card() {
-  @include card-elevated();
-}
-
-// Content card (main content wrapper)
+// Content card - Main content wrapper (Blog, Appointments)
 @mixin content-card() {
-  background-color: var(--bg-primary);
-  border-radius: var(--border-radius-xl);
-  padding: var(--spacing-2xl);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border-color);
+  @include card-base(var(--spacing-2xl), var(--border-radius-xl));
 }
 
-// Form section card
-@mixin form-section-card() {
+// Chart card - Analytics charts (larger border radius, no hover)
+@mixin chart-card() {
+  @include card-base(var(--spacing-xl), var(--border-radius-xl));
+}
+
+// ============================================
+// SPECIALIZED CARDS
+// ============================================
+
+// Appointment card - Grid layout for appointments
+@mixin appointment-card() {
+  @include card-elevated(var(--spacing-lg), var(--border-radius-lg));
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: 1rem;
+}
+
+// Permission card - WebConfig permissions (elevated with custom padding)
+@mixin permission-card() {
+  @include card-elevated(var(--spacing-lg), var(--border-radius-lg));
+}
+
+// Preview card - WebConfig preview panel
+@mixin preview-card() {
+  @include card-elevated(var(--spacing-xl), var(--border-radius-lg));
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+// Info card - WebConfig info/tips card
+@mixin info-card() {
+  @include card-base(var(--spacing-lg), var(--border-radius-lg));
+}
+
+// ============================================
+// STATE CARDS
+// ============================================
+
+// Empty state card (without border, just padding)
+@mixin empty-state-card() {
+  text-align: center;
+  padding: var(--spacing-3xl) var(--spacing-lg);
+}
+
+// Connection error content card
+@mixin connection-error-card() {
+  text-align: center;
+  max-width: 500px;
   background: white;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 3rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }

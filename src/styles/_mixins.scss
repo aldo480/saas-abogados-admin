@@ -1,8 +1,12 @@
 /**
  * Main Mixins File
- * Forward all component mixins here
+ * Forward all mixins from abstracts and components
  */
 
+// Forward abstracts mixins first (base mixins)
+@forward './abstracts/mixins';
+
+// Forward component mixins
 @forward './components/cards';
 @forward './components/buttons';
 @forward './components/layouts';

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import styles from "./Blog.module.css";
+import styles from "./Blog.module.scss";
 import { svg } from "../../hooks/useSvg";
 
 export default function Blog() {
