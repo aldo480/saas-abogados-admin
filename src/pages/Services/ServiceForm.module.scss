@@ -1,0 +1,152 @@
+@use "../../styles/mixins" as *;
+
+.container {
+  @include page-container();
+}
+
+.header {
+  @include page-header();
+  margin-bottom: var(--spacing-xl);
+}
+
+.backButton {
+  @include button-back();
+  margin-bottom: var(--spacing-sm);
+}
+
+.title {
+  @include page-title();
+}
+
+.subtitle {
+  @include page-subtitle();
+}
+
+.actions {
+  @include flex-row-gap(var(--spacing-sm), nowrap);
+}
+
+.cancelButton {
+  @include button-cancel();
+}
+
+.submitButton {
+  @include button-submit();
+}
+
+.form {
+  @include flex-column-gap(var(--spacing-xl));
+}
+
+.formSection {
+  @include card-base(var(--spacing-xl), var(--border-radius-lg));
+}
+
+.formGroup {
+  @include form-group();
+}
+
+.label {
+  @include label-base();
+}
+
+.required {
+  color: var(--color-error);
+}
+
+.input {
+  @include input-base();
+}
+
+.textarea {
+  @include textarea-base();
+  min-height: 120px;
+}
+
+.inputError {
+  @include input-error();
+}
+
+.errorMessage {
+  @include error-message();
+}
+
+.hint {
+  @include hint-text();
+}
+
+.previewSection {
+  @include card-base(var(--spacing-xl), var(--border-radius-lg));
+}
+
+.previewTitle {
+  @include section-title();
+  margin-bottom: var(--spacing-lg);
+}
+
+.servicePreview {
+  @include card-elevated();
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.previewIcon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-secondary);
+  border-radius: var(--border-radius-lg);
+
+  svg {
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-sm);
+  }
+}
+
+.previewContent {
+  flex: 1;
+}
+
+.previewServiceTitle {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.previewDescription {
+  @include body-text();
+  margin: 0;
+}
+
+.previewCta {
+  @include muted-text();
+  font-style: italic;
+  margin-top: var(--spacing-xs);
+}
+
+.emptyPreview {
+  @include muted-text();
+  text-align: center;
+  padding: var(--spacing-2xl);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .actions {
+    width: 100%;
+
+    button {
+      flex: 1;
+    }
+  }
+}

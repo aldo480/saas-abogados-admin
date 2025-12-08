@@ -2,9 +2,7 @@ import { useState, useEffect } from "react";
 import { api } from "../../../services/api";
 import type {
   WebConfig,
-  WebConfigResponse,
   CreateWebConfigDTO,
-  CheckSubdomainResponse,
 } from "../../../types/WebConfig/WebConfig.model";
 
 export const useWebConfig = () => {
@@ -38,10 +36,10 @@ export const useWebConfig = () => {
   const loadConfig = async () => {
     try {
       setLoading(true);
-      const response = await api.get<WebConfigResponse>("/web-config");
-      console.log("response.data", response.data);
-      if (response.data) {
-        setConfig(response.data);
+      const response = await api.webConfig.get();
+      console.log("response", response);
+      if (response) {
+        setConfig(response);
       }
     } catch (err: any) {
       // Si no existe configuración, no es un error
@@ -62,9 +60,7 @@ export const useWebConfig = () => {
 
     try {
       setCheckingSubdomain(true);
-      const response = await api.get<CheckSubdomainResponse>(
-        `/web-config/check/${subdomain}`
-      );
+      const response = await api.webConfig.checkSubdomain(subdomain);
       setSubdomainAvailable(response.available);
     } catch (err) {
       console.error("Error verificando subdominio:", err);
@@ -181,16 +177,13 @@ export const useWebConfig = () => {
       let response;
       if (config.id) {
         // Actualizar configuración existente
-        response = await api.put<WebConfigResponse>(
-          `/web-config/${config.id}`,
-          payload
-        );
+        response = await api.webConfig.update(config.id, payload);
       } else {
         // Crear nueva configuración
-        response = await api.post<WebConfigResponse>("/web-config", payload);
+        response = await api.webConfig.create(payload);
       }
 
-      setConfig(response.data);
+      setConfig(response);
       setSuccess("¡Configuración guardada exitosamente!");
 
       // Limpiar mensaje de éxito después de 3 segundos

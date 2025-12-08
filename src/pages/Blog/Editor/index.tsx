@@ -71,10 +71,8 @@ export default function BlogEditor() {
       return;
     }
 
-    // TODO: Aquí integrarás la llamada a la API para guardar en la base de datos
-    // console.log("Datos a guardar:", formData);
     try {
-      await api.createBlogPost("/blog/create", formData);
+      await api.blog.create(formData);
     } catch (error) {
       console.error("error al crear blog", error);
     }

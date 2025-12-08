@@ -35,7 +35,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setLoading(true);
     setConnectionError(false);
     try {
-      const response: AuthResponse = await api.checkAuth();
+      const response: AuthResponse = await api.auth.checkAuth();
 
       if (response.success && response.user) {
         setUser(response.user);
@@ -74,13 +74,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   // Iniciar el flujo de login con Google
   const login = () => {
-    api.initiateGoogleLogin();
+    api.auth.initiateGoogleLogin();
   };
 
   // Cerrar sesión
   const logout = async () => {
     try {
-      await api.logout();
+      await api.auth.logout();
       setUser(null);
     } catch (error) {
       console.error("Error al cerrar sesión:", error);

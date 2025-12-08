@@ -5,6 +5,8 @@ import BlogEditor from "./pages/Blog/Editor";
 import Appointments from "./pages/Appointments";
 import Analytics from "./pages/Analytics";
 import WebConfig from "./pages/WebConfig";
+import Services from "./pages/Services";
+import ServiceForm from "./pages/Services/ServiceForm";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Home from "./pages/home";
@@ -35,6 +37,11 @@ const navItems: NavItem[] = [
     path: "/dashboard/appointments",
     label: "Citas",
     icon: icon.calendario,
+  },
+  {
+    path: "/dashboard/services",
+    label: "Servicios",
+    icon: icon.balanza,
   },
   {
     path: "/dashboard/analytics",
@@ -86,6 +93,9 @@ function App() {
           <Route path="blog" element={<Blog />} />
           <Route path="blog/editor" element={<BlogEditor />} />
           <Route path="appointments" element={<Appointments />} />
+          <Route path="services" element={<Services />} />
+          <Route path="services/create" element={<ServiceForm />} />
+          <Route path="services/edit/:id" element={<ServiceForm />} />
           <Route path="analytics" element={<Analytics />} />
           <Route path="web-config" element={<WebConfig />} />
         </Route>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import { api } from '../../services/api';
 
 export const useCreateAppointment = (onSuccess?: () => void) => {
     const [formData, setFormData] = useState({
@@ -31,14 +31,14 @@ export const useCreateAppointment = (onSuccess?: () => void) => {
         setSuccess('');
 
         try {
-            const response = await axios.post(
-                `${import.meta.env.VITE_API_URL}/appointment/create`,
-                formData,
-                {
-                    withCredentials: true,
-                    timeout: 10000 // 10 segundos - evita carga indefinida
-                }
-            );
+            const response = await api.appointments.create({
+                title: formData.title,
+                description: formData.description,
+                date: formData.date,
+                duration: formData.duration,
+                clientId: formData.gmail,
+                lawyerId: 'current-lawyer-id' // TODO: obtener del contexto de autenticación
+            });
 
             setSuccess('✅ Cita creada exitosamente');
             setFormData({

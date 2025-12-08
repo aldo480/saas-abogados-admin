@@ -89,9 +89,9 @@
 
 // Botón de rechazo - Rojo sólido (Appointments)
 @mixin button-reject {
-  @include button-base(0.5rem, v.$font-size-base, v.$font-weight-semibold, 8px);
+  @include button-base(0.5rem, $font-size-base, $font-weight-semibold, 8px);
   background-color: #f44336;
-  color: v.$text-inverse;
+  color: $text-inverse;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 
   &:hover {
@@ -119,9 +119,9 @@
 
 // Botón submit - Para enviar formularios (Appointments)
 @mixin button-submit {
-  @include button-base(0.75rem 1.5rem, v.$font-size-base, v.$font-weight-semibold, 6px);
+  @include button-base(0.75rem 1.5rem, $font-size-base, $font-weight-semibold, 6px);
   background: #4CAF50;
-  color: v.$text-inverse;
+  color: $text-inverse;
   border: none;
 
   &:hover {
@@ -136,14 +136,14 @@
 // Botón CTA - Call to action grande (Login)
 @mixin button-cta {
   @include button-base(
-    v.$spacing-md v.$spacing-2xl,
-    v.$font-size-lg,
-    v.$font-weight-semibold,
-    v.$border-radius-lg
+    $spacing-md $spacing-2xl,
+    $font-size-lg,
+    $font-weight-semibold,
+    $border-radius-lg
   );
-  background: v.$bg-primary;
-  color: v.$text-primary;
-  box-shadow: v.$shadow-xl;
+  background: $bg-primary;
+  color: $text-primary;
+  box-shadow: $shadow-xl;
 
   &:hover {
     transform: translateY(-2px);
@@ -179,7 +179,7 @@
   background: none;
   border: none;
   color: #64748b;
-  font-size: v.$font-size-sm;
+  font-size: $font-size-sm;
   cursor: pointer;
   padding: 0;
   @include display-row-flex-start;
@@ -187,7 +187,7 @@
   transition: color 0.2s;
 
   &:hover {
-    color: v.$color-primary-light;
+    color: $color-primary-light;
   }
 }
 
@@ -196,11 +196,11 @@
   @include display-flex(row, center, center, nowrap, 0.5rem);
   padding: 0.875rem 2rem;
   @include gradient-bg(#667eea, #764ba2, 135deg);
-  color: v.$text-inverse;
+  color: $text-inverse;
   border: none;
   border-radius: 8px;
-  font-size: v.$font-size-base;
-  font-weight: v.$font-weight-semibold;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
   transition: all 0.3s ease;

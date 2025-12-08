@@ -1,10 +1,10 @@
 import styles from './Appointments.module.scss';
 import { svg } from '../../hooks/useSvg';
 import { useEffect, useState } from 'react';
-import axios from 'axios';
 import { AppointmentStatus } from '../../types/Appointment/Appointment.model';
 import type { AppointmentModel } from '../../types/Appointment/Appointment.model';
 import { useCreateAppointment } from './useAppointment';
+import { api } from '../../services/api';
 
 export default function Appointments() {
     const Icon = svg();
@@ -14,12 +14,10 @@ export default function Appointments() {
   // Función para refrescar las citas
   const refreshAppointments = async () => {
     try {
-      const response = await axios.get(`${import.meta.env.VITE_API_URL}/appointment/getAll`, {
-        withCredentials: true
-      });
-      console.log('appointment data:', response.data.data);
-      if (response.data.data) {
-        setAppointments(response.data.data);
+      const response = await api.appointments.getAll();
+      console.log('appointment data:', response.data);
+      if (response.data) {
+        setAppointments(response.data);
       }
     } catch (error) {
       console.error('Error fetching appointments:', error);
@@ -54,17 +52,14 @@ export default function Appointments() {
   const statusAppointment = async (status: AppointmentModel['status'], id: AppointmentModel['id']) => {
     try {
       console.log(status, id);
-      const response = await axios.put(`${import.meta.env.VITE_API_URL}/appointment/updateStatus/${id}`, 
-        { status },
-        { withCredentials: true }
-      );
+      const response = await api.appointments.updateStatus(id, status);
       console.log('Estado de cita actualizado:', response.data);
-      
+
       // ACTUALIZAR EL ESTADO LOCAL SIN RECARGAR
-      setAppointments(prevAppointments => 
-        prevAppointments.map(appointment => 
-          appointment.id === id 
-            ? { ...appointment, status } 
+      setAppointments(prevAppointments =>
+        prevAppointments.map(appointment =>
+          appointment.id === id
+            ? { ...appointment, status }
             : appointment
         )
       );
