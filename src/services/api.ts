@@ -272,8 +272,8 @@ export const api = {
      * Obtener la configuración web actual
      */
     async get(): Promise<WebConfig> {
-      const { data } = await axiosInstance.get<WebConfig>("/web-config");
-      return data;
+      const { data } = await axiosInstance.get<{ success: boolean; data: WebConfig }>("/web-config");
+      return data.data;
     },
 
     /**
@@ -290,11 +290,11 @@ export const api = {
      * Crear configuración web
      */
     async create(configData: CreateWebConfigDTO): Promise<WebConfig> {
-      const { data } = await axiosInstance.post<WebConfig>(
+      const { data } = await axiosInstance.post<{ success: boolean; data: WebConfig }>(
         "/web-config",
         configData
       );
-      return data;
+      return data.data;
     },
 
     /**
@@ -304,11 +304,11 @@ export const api = {
       id: string,
       configData: Partial<CreateWebConfigDTO>
     ): Promise<WebConfig> {
-      const { data } = await axiosInstance.put<WebConfig>(
+      const { data } = await axiosInstance.put<{ success: boolean; data: WebConfig }>(
         `/web-config/${id}`,
         configData
       );
-      return data;
+      return data.data;
     },
   },
 

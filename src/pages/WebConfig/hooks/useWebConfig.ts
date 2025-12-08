@@ -167,7 +167,6 @@ export const useWebConfig = () => {
     setSuccess(null);
 
     const verify = verifySubmit();
-    console.log("verify", verify);
 
     if (!verify) return;
 
@@ -181,14 +180,17 @@ export const useWebConfig = () => {
         isPublished: config.isPublished,
         permissions: config.permissions,
       };
+      console.log("payload", payload);
 
       let response;
       if (config.id) {
         // Actualizar configuración existente
         response = await api.webConfig.update(config.id, payload);
+        console.log("response config", response);
       } else {
         // Crear nueva configuración
         response = await api.webConfig.create(payload);
+        console.log("response config", response);
       }
 
       setConfig(response);
