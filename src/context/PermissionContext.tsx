@@ -102,22 +102,22 @@ export function PermissionProvider({
         required: permissions.enableWhatsapp,
         action: "/dashboard/web-config",
       },
-      {
-        id: "email",
-        title: "Email de contacto",
-        description: "Proporciona tu email de contacto",
-        completed:
-          !permissions.enableEmail ||
-          (permissions.enableEmail && !!config.email),
-        required: permissions.enableEmail,
-        action: "/dashboard/web-config",
-      },
+      // {
+      //   id: "email",
+      //   title: "Email de contacto",
+      //   description: "Proporciona tu email de contacto",
+      //   completed:
+      //     !permissions.enableEmail ||
+      //     (permissions.enableEmail && !!config.email),
+      //   required: permissions.enableEmail,
+      //   action: "/dashboard/web-config",
+      // },
       {
         id: "publish",
         title: "Publica tu sitio web",
         description: "Activa tu sitio web para que sea visible públicamente",
         completed: !!config.isPublished,
-        required: false,
+        required: true,
         action: "/dashboard/web-config",
       },
     ];
@@ -137,9 +137,10 @@ export function PermissionProvider({
   // Calcular porcentaje de completitud (solo items requeridos)
   const requiredItems = checklist.filter((item) => item.required);
   const completedRequiredItems = requiredItems.filter((item) => item.completed);
-  const completionPercentage = requiredItems.length > 0
-    ? Math.round((completedRequiredItems.length / requiredItems.length) * 100)
-    : 100;
+  const completionPercentage =
+    requiredItems.length > 0
+      ? Math.round((completedRequiredItems.length / requiredItems.length) * 100)
+      : 100;
 
   // Obtener items faltantes
   const getMissingRequirements = (): ChecklistItem[] => {
