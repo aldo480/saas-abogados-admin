@@ -13,6 +13,10 @@ export function GuideBanner() {
     getMissingRequirements,
   } = usePermissions();
 
+  console.log("GuideBanner - showGuideBanner:", showGuideBanner);
+  console.log("GuideBanner - isConfigComplete:", isConfigComplete);
+  console.log("GuideBanner - completionPercentage:", completionPercentage);
+
   if (!showGuideBanner || isConfigComplete) {
     return null;
   }
@@ -27,7 +31,7 @@ export function GuideBanner() {
   const handleAction = () => {
     if (nextAction?.action) {
       navigate(nextAction.action);
-      setShowGuideBanner(false);
+      // No ocultamos el banner, se ocultará automáticamente cuando isConfigComplete sea true
     }
   };
 

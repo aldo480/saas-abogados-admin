@@ -194,6 +194,9 @@ export const useWebConfig = () => {
       setConfig(response);
       setSuccess("¡Configuración guardada exitosamente!");
 
+      // Emitir evento para notificar a otros componentes (PermissionContext)
+      window.dispatchEvent(new CustomEvent("webConfigUpdated", { detail: response }));
+
       // Limpiar mensaje de éxito después de 3 segundos
       setTimeout(() => setSuccess(null), 3000);
     } catch (err: any) {
@@ -224,5 +227,6 @@ export const useWebConfig = () => {
     handlePublishToggle,
     handleSubmit,
     getWebUrl,
+    loadConfig, // Exponemos loadConfig para que otros componentes puedan refrescar
   };
 };

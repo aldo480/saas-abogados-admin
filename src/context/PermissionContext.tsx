@@ -43,8 +43,22 @@ export function PermissionProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const { config, loading } = useWebConfig();
+  const { config, loading, loadConfig } = useWebConfig();
   const [showGuideBanner, setShowGuideBanner] = useState(false);
+
+  // Escuchar cambios en la configuración web
+  useEffect(() => {
+    const handleConfigUpdate = () => {
+      console.log("🔄 PermissionContext detectó actualización de WebConfig");
+      loadConfig(); // Recargar la configuración
+    };
+
+    window.addEventListener("webConfigUpdated", handleConfigUpdate);
+
+    return () => {
+      window.removeEventListener("webConfigUpdated", handleConfigUpdate);
+    };
+  }, [loadConfig]);
 
   // Generar checklist basado en el estado actual de la configuración
   const generateChecklist = (): ChecklistItem[] => {
@@ -65,7 +79,7 @@ export function PermissionProvider({
         description: "Elige un nombre único para tu sitio web",
         completed: !!config.subdomain && config.subdomain.length >= 3,
         required: true,
-        action: "/web-config",
+        action: "/dashboard/web-config",
       },
       {
         id: "contact-method",
@@ -76,7 +90,7 @@ export function PermissionProvider({
           (permissions.enableWhatsapp && !!config.whatsapp) ||
           (permissions.enableEmail && !!config.email),
         required: true,
-        action: "/web-config",
+        action: "/dashboard/web-config",
       },
       {
         id: "whatsapp",
@@ -86,7 +100,7 @@ export function PermissionProvider({
           !permissions.enableWhatsapp ||
           (permissions.enableWhatsapp && !!config.whatsapp),
         required: permissions.enableWhatsapp,
-        action: "/web-config",
+        action: "/dashboard/web-config",
       },
       {
         id: "email",
@@ -96,7 +110,7 @@ export function PermissionProvider({
           !permissions.enableEmail ||
           (permissions.enableEmail && !!config.email),
         required: permissions.enableEmail,
-        action: "/web-config",
+        action: "/dashboard/web-config",
       },
       {
         id: "publish",
@@ -104,7 +118,7 @@ export function PermissionProvider({
         description: "Activa tu sitio web para que sea visible públicamente",
         completed: !!config.isPublished,
         required: false,
-        action: "/web-config",
+        action: "/dashboard/web-config",
       },
     ];
   };
@@ -116,10 +130,16 @@ export function PermissionProvider({
     .filter((item) => item.required)
     .every((item) => item.completed);
 
-  // Calcular porcentaje de completitud
-  const completionPercentage = Math.round(
-    (checklist.filter((item) => item.completed).length / checklist.length) * 100
-  );
+  console.log("PermissionContext - config:", config);
+  console.log("PermissionContext - checklist:", checklist);
+  console.log("PermissionContext - isConfigComplete:", isConfigComplete);
+
+  // Calcular porcentaje de completitud (solo items requeridos)
+  const requiredItems = checklist.filter((item) => item.required);
+  const completedRequiredItems = requiredItems.filter((item) => item.completed);
+  const completionPercentage = requiredItems.length > 0
+    ? Math.round((completedRequiredItems.length / requiredItems.length) * 100)
+    : 100;
 
   // Obtener items faltantes
   const getMissingRequirements = (): ChecklistItem[] => {
@@ -128,11 +148,12 @@ export function PermissionProvider({
 
   // Definir qué rutas requieren configuración completa
   const restrictedRoutes = [
-    "/clients",
-    "/appointments",
-    "/consultations",
-    "/services",
-    "/analytics",
+    "/dashboard/blog",
+    "/dashboard/clients",
+    "/dashboard/appointments",
+    "/dashboard/consultations",
+    "/dashboard/services",
+    "/dashboard/analytics",
   ];
 
   // Verificar si el usuario puede acceder a una ruta
@@ -164,11 +185,9 @@ export function PermissionProvider({
   // Mostrar banner automáticamente si la configuración no está completa
   useEffect(() => {
     if (!loading && !isConfigComplete) {
-      const hasSeenBanner = sessionStorage.getItem("hasSeenGuideBanner");
-      if (!hasSeenBanner) {
-        setShowGuideBanner(true);
-        sessionStorage.setItem("hasSeenGuideBanner", "true");
-      }
+      setShowGuideBanner(true);
+    } else if (isConfigComplete) {
+      setShowGuideBanner(false);
     }
   }, [loading, isConfigComplete]);
 
