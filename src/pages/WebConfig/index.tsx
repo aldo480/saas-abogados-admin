@@ -17,6 +17,14 @@ const WebConfigPage = () => {
   } = useWebConfig();
   console.log("config WebConfigPage", config);
 
+  // Asegurar que permissions siempre tenga un valor por defecto
+  const permissions = config.permissions || {
+    enableWhatsapp: true,
+    enableEmail: false,
+    enableAppointments: false,
+    enableConsultations: false,
+  };
+
   return (
     <div className={styles.webConfigContainer}>
       <div className={styles.header}>
@@ -144,7 +152,7 @@ const WebConfigPage = () => {
                     <label className={styles.toggle}>
                       <input
                         type="checkbox"
-                        checked={config.permissions.enableWhatsapp}
+                        checked={permissions.enableWhatsapp}
                         onChange={() =>
                           handlePermissionChange("enableWhatsapp")
                         }
@@ -166,7 +174,7 @@ const WebConfigPage = () => {
                     <label className={styles.toggle}>
                       <input
                         type="checkbox"
-                        checked={config.permissions.enableEmail}
+                        checked={permissions.enableEmail}
                         onChange={() => handlePermissionChange("enableEmail")}
                         disabled
                       />
@@ -189,7 +197,7 @@ const WebConfigPage = () => {
                     <label className={styles.toggle}>
                       <input
                         type="checkbox"
-                        checked={config.permissions.enableAppointments}
+                        checked={permissions.enableAppointments}
                         onChange={() =>
                           handlePermissionChange("enableAppointments")
                         }
@@ -214,7 +222,7 @@ const WebConfigPage = () => {
                     <label className={styles.toggle}>
                       <input
                         type="checkbox"
-                        checked={config.permissions.enableConsultations}
+                        checked={permissions.enableConsultations}
                         onChange={() =>
                           handlePermissionChange("enableConsultations")
                         }

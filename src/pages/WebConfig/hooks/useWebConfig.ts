@@ -134,8 +134,16 @@ export const useWebConfig = () => {
       return false;
     }
 
+    // Asegurar que permissions existe
+    const permissions = config.permissions || {
+      enableWhatsapp: true,
+      enableEmail: false,
+      enableAppointments: false,
+      enableConsultations: false,
+    };
+
     // Validar WhatsApp si está habilitado
-    if (config.permissions.enableWhatsapp && !config.whatsapp) {
+    if (permissions.enableWhatsapp && !config.whatsapp) {
       setError(
         "Debes proporcionar un número de WhatsApp si lo habilitas como método de contacto"
       );
@@ -143,7 +151,7 @@ export const useWebConfig = () => {
     }
 
     // Validar Email si está habilitado
-    if (config.permissions.enableEmail && !config.email) {
+    if (permissions.enableEmail && !config.email) {
       setError(
         "Debes proporcionar un email si lo habilitas como método de contacto"
       );

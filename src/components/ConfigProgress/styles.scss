@@ -1,0 +1,153 @@
+@use "../../styles/abstracts" as *;
+@use "../../styles/components/cards" as *;
+
+.config-progress {
+  @include card-base($spacing-xl, $border-radius-lg);
+
+  &__header {
+    @include display-space-between;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__title {
+    @include text-subtitle;
+    margin: 0;
+  }
+
+  &__badge {
+    @include text-base(
+      $font-size: $font-size-xs,
+      $font-weight: $font-weight-semibold
+    );
+    padding: $spacing-xs $spacing-md;
+    border-radius: $border-radius-full;
+
+    &--success {
+      background-color: rgba($color-success, 0.1);
+      color: $color-success;
+    }
+
+    &--warning {
+      background-color: rgba($color-warning, 0.1);
+      color: $color-warning;
+    }
+  }
+
+  &__bar-container {
+    margin-bottom: $spacing-xl;
+  }
+
+  &__bar-info {
+    @include display-space-between;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__bar-label {
+    @include text-small;
+    font-weight: $font-weight-medium;
+    color: $text-secondary;
+  }
+
+  &__bar-percentage {
+    @include text-small;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+  }
+
+  &__bar {
+    @include progress-bar(12px);
+  }
+
+  &__bar-fill {
+    @include progress-bar-fill($color-primary);
+  }
+
+  &__list {
+    @include display-flex(column, flex-start, stretch, nowrap, $spacing-md);
+  }
+
+  &__item {
+    @include checklist-item($spacing-md);
+    transition: all $transition-fast;
+
+    &:not(&--completed):hover {
+      background-color: $bg-secondary;
+      transform: translateX(4px);
+    }
+
+    &--completed {
+      opacity: 0.7;
+    }
+  }
+
+  &__icon {
+    @include checklist-icon(28px);
+
+    &--completed {
+      background-color: rgba($color-success, 0.1);
+      color: $color-success;
+    }
+
+    &--pending {
+      background-color: rgba($color-primary, 0.1);
+      color: $color-primary;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    @include display-flex(column, flex-start, stretch, nowrap, $spacing-xs);
+  }
+
+  &__item-header {
+    @include display-flex(row, flex-start, center, wrap, $spacing-sm);
+  }
+
+  &__item-title {
+    @include text-base(
+      $font-size: $font-size-base,
+      $font-weight: $font-weight-semibold,
+      $color: $text-primary
+    );
+  }
+
+  &__item-badge {
+    @include text-base(
+      $font-size: $font-size-xs,
+      $font-weight: $font-weight-semibold,
+      $color: $color-primary
+    );
+    background-color: rgba($color-primary, 0.1);
+    padding: 2px $spacing-sm;
+    border-radius: $border-radius-full;
+  }
+
+  &__item-description {
+    @include text-small;
+    color: $text-secondary;
+    margin: 0;
+  }
+
+  &__success {
+    @include display-flex(row, center, center, nowrap, $spacing-md);
+    margin-top: $spacing-lg;
+    padding: $spacing-lg;
+    background: linear-gradient(135deg, rgba($color-success, 0.05), rgba($color-success, 0.1));
+    border-radius: $border-radius-md;
+    color: $color-success;
+    font-weight: $font-weight-semibold;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  // Responsive
+  @include responsive-max(tablet) {
+    &__item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-sm;
+    }
+  }
+}

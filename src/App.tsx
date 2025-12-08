@@ -12,6 +12,9 @@ import Login from "./pages/Login";
 import Home from "./pages/home";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
+import { PermissionProvider } from "./context/PermissionContext";
+import { GuideBanner } from "./components/GuideBanner";
+import { RouteGuard } from "./components/RouteGuard";
 import type { NavItem } from "./components/DashboardLayout";
 import "./App.css";
 import { svg } from "./hooks/useSvg";
@@ -65,6 +68,7 @@ function DashboardWrapper() {
       brandName="Admin Abogados"
       showUserInfo={true}
     >
+      <GuideBanner />
       <Outlet />
     </DashboardLayout>
   );
@@ -73,37 +77,88 @@ function DashboardWrapper() {
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        {/* Ruta pública de login */}
-        <Route path="/login" element={<Login />} />
+      <PermissionProvider>
+        <Routes>
+          {/* Ruta pública de login */}
+          <Route path="/login" element={<Login />} />
 
-        {/* Redireccionar raíz a dashboard */}
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/home" element={<Home />} />
-        {/* Rutas protegidas del dashboard */}
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <DashboardWrapper />
-            </ProtectedRoute>
-          }
-        >
-          <Route index element={<Dashboard />} />
-          <Route path="blog" element={<Blog />} />
-          <Route path="blog/editor" element={<BlogEditor />} />
-          <Route path="appointments" element={<Appointments />} />
-          <Route path="services" element={<Services />} />
-          <Route path="services/create" element={<ServiceForm />} />
-          <Route path="services/edit/:id" element={<ServiceForm />} />
-          <Route path="analytics" element={<Analytics />} />
-          <Route path="web-config" element={<WebConfig />} />
-        </Route>
+          {/* Redireccionar raíz a dashboard */}
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/home" element={<Home />} />
+          {/* Rutas protegidas del dashboard */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <DashboardWrapper />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<Dashboard />} />
+            <Route
+              path="blog"
+              element={
+                <RouteGuard>
+                  <Blog />
+                </RouteGuard>
+              }
+            />
+            <Route
+              path="blog/editor"
+              element={
+                <RouteGuard>
+                  <BlogEditor />
+                </RouteGuard>
+              }
+            />
+            <Route
+              path="appointments"
+              element={
+                <RouteGuard>
+                  <Appointments />
+                </RouteGuard>
+              }
+            />
+            <Route
+              path="services"
+              element={
+                <RouteGuard>
+                  <Services />
+                </RouteGuard>
+              }
+            />
+            <Route
+              path="services/create"
+              element={
+                <RouteGuard>
+                  <ServiceForm />
+                </RouteGuard>
+              }
+            />
+            <Route
+              path="services/edit/:id"
+              element={
+                <RouteGuard>
+                  <ServiceForm />
+                </RouteGuard>
+              }
+            />
+            <Route
+              path="analytics"
+              element={
+                <RouteGuard>
+                  <Analytics />
+                </RouteGuard>
+              }
+            />
+            <Route path="web-config" element={<WebConfig />} />
+          </Route>
 
-        {/* Rutas de error */}
-        <Route path="/404" element={<NotFound />} />
-        <Route path="*" element={<Navigate to="/404" replace />} />
-      </Routes>
+          {/* Rutas de error */}
+          <Route path="/404" element={<NotFound />} />
+          <Route path="*" element={<Navigate to="/404" replace />} />
+        </Routes>
+      </PermissionProvider>
     </BrowserRouter>
   );
 }

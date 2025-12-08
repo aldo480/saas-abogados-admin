@@ -287,3 +287,177 @@
 // Utility mixins → src/styles/components/_utilities.scss
 
 // Keep ONLY base/primitive mixins below that are NOT in components/
+
+// ============================================
+// BANNER & MODAL MIXINS
+// ============================================
+
+/**
+ * Banner base - Para notificaciones y guías
+ */
+@mixin banner-base(
+  $padding: v.$spacing-lg v.$spacing-xl,
+  $border-radius: v.$border-radius-lg
+) {
+  display: flex;
+  align-items: flex-start;
+  gap: v.$spacing-md;
+  padding: $padding;
+  border-radius: $border-radius;
+  border: 1px solid v.$border-color;
+  background-color: v.$bg-primary;
+  box-shadow: v.$shadow-md;
+  position: relative;
+  overflow: hidden;
+}
+
+/**
+ * Banner con borde de color (info, warning, success, error)
+ */
+@mixin banner-colored($color: v.$color-info, $bg-opacity: 0.05) {
+  @include banner-base();
+  border-left: 4px solid $color;
+  background-color: rgba($color, $bg-opacity);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background-color: $color;
+  }
+}
+
+/**
+ * Banner sticky - Se queda fijo en la parte superior
+ */
+@mixin banner-sticky($z-index: v.$z-index-header + 10) {
+  @include banner-base();
+  position: sticky;
+  top: 0;
+  z-index: $z-index;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+}
+
+/**
+ * Modal overlay - Fondo oscuro detrás del modal
+ */
+@mixin modal-overlay($bg-color: rgba(0, 0, 0, 0.5), $z-index: v.$z-index-modal) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: $bg-color;
+  @include display-center;
+  z-index: $z-index;
+  backdrop-filter: blur(4px);
+  animation: fadeIn v.$transition-fast;
+}
+
+/**
+ * Modal content - Contenido del modal
+ */
+@mixin modal-content(
+  $max-width: 600px,
+  $padding: v.$spacing-2xl,
+  $border-radius: v.$border-radius-xl
+) {
+  background-color: v.$bg-primary;
+  border-radius: $border-radius;
+  padding: $padding;
+  max-width: $max-width;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: v.$shadow-xl;
+  position: relative;
+  animation: slideUp v.$transition-normal;
+}
+
+/**
+ * Progress bar - Barra de progreso horizontal
+ */
+@mixin progress-bar($height: 8px, $border-radius: v.$border-radius-full) {
+  width: 100%;
+  height: $height;
+  background-color: v.$bg-tertiary;
+  border-radius: $border-radius;
+  overflow: hidden;
+  position: relative;
+}
+
+/**
+ * Progress bar fill - Relleno de la barra de progreso
+ */
+@mixin progress-bar-fill($color: v.$color-primary) {
+  height: 100%;
+  background-color: $color;
+  border-radius: inherit;
+  transition: width v.$transition-normal;
+}
+
+/**
+ * Checklist item - Item de lista de verificación
+ */
+@mixin checklist-item($gap: v.$spacing-md) {
+  display: flex;
+  align-items: flex-start;
+  gap: $gap;
+  padding: v.$spacing-md;
+  border-radius: v.$border-radius-md;
+  transition: background-color v.$transition-fast;
+
+  &:hover {
+    background-color: v.$bg-secondary;
+  }
+}
+
+/**
+ * Checklist icon - Icono de checklist (completado/pendiente)
+ */
+@mixin checklist-icon($size: 24px) {
+  width: $size;
+  height: $size;
+  min-width: $size;
+  border-radius: v.$border-radius-full;
+  @include display-center;
+  font-size: $size * 0.6;
+  transition: all v.$transition-fast;
+}
+
+// Animaciones para modales y banners
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

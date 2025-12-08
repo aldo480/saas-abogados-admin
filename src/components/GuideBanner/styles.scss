@@ -1,0 +1,194 @@
+@use "../../styles/abstracts" as *;
+
+.guide-banner {
+  @include banner-colored($color-info, 0.03);
+  margin-bottom: $spacing-xl;
+  animation: slideDown $transition-normal;
+
+  &__content {
+    display: flex;
+    gap: $spacing-lg;
+    width: 100%;
+  }
+
+  &__icon {
+    @include checklist-icon(40px);
+    background-color: rgba($color-info, 0.1);
+    color: $color-info;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    flex: 1;
+    @include display-flex(column, flex-start, stretch, nowrap, $spacing-md);
+  }
+
+  &__header {
+    @include display-space-between(flex-start);
+    width: 100%;
+  }
+
+  &__title {
+    @include text-subtitle;
+    margin: 0;
+  }
+
+  &__close {
+    @include button-base(
+      $padding: $spacing-xs,
+      $border-radius: $border-radius-md
+    );
+    background: none;
+    color: $text-tertiary;
+    padding: $spacing-xs;
+    min-width: auto;
+
+    &:hover {
+      background-color: rgba($text-tertiary, 0.1);
+      color: $text-primary;
+    }
+  }
+
+  &__description {
+    @include text-body;
+    margin: 0;
+  }
+
+  &__progress {
+    @include display-flex(column, flex-start, stretch, nowrap, $spacing-sm);
+  }
+
+  &__progress-info {
+    @include display-space-between;
+  }
+
+  &__progress-label {
+    @include text-small;
+    font-weight: $font-weight-medium;
+  }
+
+  &__progress-percentage {
+    @include text-small;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+  }
+
+  &__progress-bar {
+    @include progress-bar(10px);
+  }
+
+  &__progress-fill {
+    @include progress-bar-fill($color-primary);
+  }
+
+  &__checklist {
+    @include display-flex(column, flex-start, stretch, nowrap, $spacing-xs);
+    margin-top: $spacing-sm;
+  }
+
+  &__checklist-item {
+    @include checklist-item($spacing-md);
+
+    &--completed {
+      opacity: 0.6;
+    }
+  }
+
+  &__checklist-icon {
+    @include checklist-icon(24px);
+
+    &--completed {
+      background-color: rgba($color-success, 0.1);
+      color: $color-success;
+    }
+
+    &--pending {
+      background-color: rgba($text-tertiary, 0.1);
+      color: $text-tertiary;
+    }
+  }
+
+  &__checklist-content {
+    @include display-flex(row, flex-start, center, wrap, $spacing-sm);
+    flex: 1;
+  }
+
+  &__checklist-title {
+    @include text-base(
+      $font-size: $font-size-sm,
+      $font-weight: $font-weight-medium,
+      $color: $text-primary
+    );
+  }
+
+  &__checklist-badge {
+    @include text-base(
+      $font-size: $font-size-xs,
+      $font-weight: $font-weight-semibold,
+      $color: $color-primary
+    );
+    background-color: rgba($color-primary, 0.1);
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-full;
+  }
+
+  &__actions {
+    @include display-flex(row, flex-start, center, wrap, $spacing-md);
+    margin-top: $spacing-sm;
+  }
+
+  &__button {
+    @include button-base(
+      $padding: $spacing-sm $spacing-lg,
+      $font-size: $font-size-sm
+    );
+
+    &--primary {
+      background-color: $color-primary;
+      color: $text-inverse;
+      box-shadow: $shadow-sm;
+
+      &:hover {
+        background-color: $color-primary-dark;
+        box-shadow: $shadow-md;
+        transform: translateY(-1px);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+
+    &--secondary {
+      background-color: $bg-primary;
+      color: $text-secondary;
+      border: 1px solid $border-color;
+
+      &:hover {
+        background-color: $bg-secondary;
+        border-color: $border-color-dark;
+      }
+    }
+  }
+
+  // Responsive
+  @include responsive-max(tablet) {
+    &__content {
+      flex-direction: column;
+      gap: $spacing-md;
+    }
+
+    &__icon {
+      align-self: flex-start;
+    }
+
+    &__actions {
+      flex-direction: column;
+      width: 100%;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}
