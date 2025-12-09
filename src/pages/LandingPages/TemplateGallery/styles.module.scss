@@ -1,0 +1,142 @@
+@use "../../../styles/mixins" as *;
+
+.container {
+  @include page-container();
+}
+
+.header {
+  @include page-header();
+  margin-bottom: var(--spacing-2xl);
+}
+
+.title {
+  @include page-title();
+}
+
+.subtitle {
+  @include page-subtitle();
+}
+
+.backButton {
+  @include button-secondary();
+  padding: var(--spacing-sm) var(--spacing-lg);
+}
+
+.loading,
+.error {
+  @include content-card();
+  text-align: center;
+  padding: var(--spacing-3xl);
+  color: var(--text-secondary);
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.templatesGrid {
+  @include responsive-grid(320px);
+  gap: var(--spacing-xl);
+}
+
+.templateCard {
+  @include card-elevated();
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.templateThumbnail {
+  width: 100%;
+  height: 200px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.templateInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.templateName {
+  @include section-title();
+  margin: 0;
+}
+
+.templateDescription {
+  @include body-text();
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.templateFields {
+  @include muted-text();
+  font-size: var(--font-size-xs);
+  margin-top: var(--spacing-xs);
+}
+
+.selectButton {
+  @include button-primary();
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+.emptyState {
+  @include empty-state();
+}
+
+.emptyIcon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.emptyState h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.emptyState p {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .templatesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .backButton {
+    width: 100%;
+  }
+}

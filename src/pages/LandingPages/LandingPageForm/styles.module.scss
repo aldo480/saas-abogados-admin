@@ -1,0 +1,159 @@
+@use "../../../styles/mixins" as *;
+
+.container {
+  @include page-container();
+}
+
+.header {
+  @include page-header();
+  margin-bottom: var(--spacing-xl);
+}
+
+.title {
+  @include page-title();
+}
+
+.subtitle {
+  @include page-subtitle();
+}
+
+.content {
+  @include content-card();
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: var(--spacing-3xl);
+  color: var(--text-secondary);
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.backButton {
+  @include button-secondary();
+  margin-top: var(--spacing-lg);
+}
+
+.errorMessage {
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--font-size-sm);
+}
+
+/* Configuración básica */
+.basicConfig {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.formGroup {
+  @include form-group();
+}
+
+.label {
+  @include label-base();
+}
+
+.required {
+  color: var(--color-error);
+}
+
+.slugWrapper {
+  @include url-input-wrapper();
+}
+
+.slugPrefix {
+  @include url-prefix();
+}
+
+.slugInput {
+  @include input-base();
+  border: none;
+  border-radius: 0;
+  flex: 1;
+
+  &:focus {
+    border: none;
+    box-shadow: none;
+  }
+}
+
+.hint {
+  @include hint-text();
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.checkbox {
+  @include checkbox-base();
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: var(--spacing-xl) 0;
+}
+
+/* Formulario dinámico */
+.dynamicFormWrapper {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.sectionTitle {
+  @include section-title();
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Botones de acción */
+.actions {
+  @include button-container();
+  justify-content: flex-end;
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid var(--border-color);
+}
+
+.cancelButton {
+  @include button-cancel();
+}
+
+.submitButton {
+  @include button-primary();
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .actions {
+    flex-direction: column-reverse;
+    gap: var(--spacing-sm);
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .basicConfig {
+    gap: var(--spacing-md);
+  }
+}

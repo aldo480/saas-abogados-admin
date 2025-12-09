@@ -7,6 +7,9 @@ import Analytics from "./pages/Analytics";
 import WebConfig from "./pages/WebConfig";
 import Services from "./pages/Services";
 import ServiceForm from "./pages/Services/ServiceForm";
+import LandingPages from "./pages/LandingPages";
+import TemplateGallery from "./pages/LandingPages/TemplateGallery";
+import LandingPageForm from "./pages/LandingPages/LandingPageForm";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Home from "./pages/home";
@@ -50,6 +53,11 @@ const navItems: NavItem[] = [
     path: "/dashboard/analytics",
     label: "Analíticas",
     icon: icon.analiticas,
+  },
+  {
+    path: "/dashboard/landing-pages",
+    label: "Landing Pages",
+    icon: icon.pagina,
   },
   {
     path: "/dashboard/web-config",
@@ -152,6 +160,40 @@ function App() {
               }
             />
             <Route path="web-config" element={<WebConfig />} />
+
+            {/* Landing Pages */}
+            <Route
+              path="landing-pages"
+              element={
+                <RouteGuard>
+                  <LandingPages />
+                </RouteGuard>
+              }
+            />
+            <Route
+              path="landing-pages/templates"
+              element={
+                <RouteGuard>
+                  <TemplateGallery />
+                </RouteGuard>
+              }
+            />
+            <Route
+              path="landing-pages/create"
+              element={
+                <RouteGuard>
+                  <LandingPageForm />
+                </RouteGuard>
+              }
+            />
+            <Route
+              path="landing-pages/edit/:id"
+              element={
+                <RouteGuard>
+                  <LandingPageForm />
+                </RouteGuard>
+              }
+            />
           </Route>
 
           {/* Rutas de error */}

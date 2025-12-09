@@ -1,0 +1,73 @@
+@use "../../../styles/mixins" as *;
+
+.fieldGroup {
+  @include form-group();
+}
+
+.label {
+  @include label-base();
+}
+
+.required {
+  color: var(--color-error);
+  margin-left: var(--spacing-xs);
+}
+
+.input {
+  @include input-base();
+}
+
+.arrayContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border-radius: var(--border-radius-md);
+}
+
+.arrayItem {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.arrayItemInput {
+  @include input-base();
+  flex: 1;
+}
+
+.removeButton {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-error);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-fast);
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.addButton {
+  @include button-secondary();
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.objectContainer {
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  background-color: var(--bg-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.objectFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}

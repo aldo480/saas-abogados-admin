@@ -14,8 +14,10 @@ const WebConfigPage = () => {
     handlePublishToggle,
     handleSubmit,
     getWebUrl,
+    originalSubdomain,
   } = useWebConfig();
   console.log("config WebConfigPage", config);
+  console.log("originalSubdomain", originalSubdomain);
 
   // Asegurar que permissions siempre tenga un valor por defecto
   const permissions = config.permissions || {
@@ -63,7 +65,6 @@ const WebConfigPage = () => {
                     onChange={handleInputChange}
                     placeholder="juan-perez"
                     className={styles.input}
-                    disabled={!!config.id}
                     required
                   />
                   {checkingSubdomain && (
@@ -71,14 +72,16 @@ const WebConfigPage = () => {
                       Verificando...
                     </span>
                   )}
-                  {!config.id && subdomainAvailable === true && (
+                  {!checkingSubdomain && subdomainAvailable === true && (
                     <span
                       className={`${styles.statusIndicator} ${styles.available}`}
                     >
-                      ✓ Disponible
+                      ✓ {config.subdomain === originalSubdomain && originalSubdomain
+                        ? "Tu subdominio actual"
+                        : "Disponible"}
                     </span>
                   )}
-                  {!config.id && subdomainAvailable === false && (
+                  {!checkingSubdomain && subdomainAvailable === false && (
                     <span
                       className={`${styles.statusIndicator} ${styles.unavailable}`}
                     >
@@ -86,9 +89,9 @@ const WebConfigPage = () => {
                     </span>
                   )}
                 </div>
-                {config.id && (
+                {originalSubdomain && config.subdomain !== originalSubdomain && (
                   <p className={styles.infoText}>
-                    No puedes cambiar el subdominio una vez creado
+                    ⚠️ Cambiar tu subdominio puede afectar enlaces compartidos previamente
                   </p>
                 )}
               </div>

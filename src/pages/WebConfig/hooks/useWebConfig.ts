@@ -26,6 +26,7 @@ export const useWebConfig = () => {
     null
   );
   const [checkingSubdomain, setCheckingSubdomain] = useState(false);
+  const [originalSubdomain, setOriginalSubdomain] = useState<string>(""); // Subdomain original de la DB
 
   // Cargar configuración existente
   useEffect(() => {
@@ -40,6 +41,7 @@ export const useWebConfig = () => {
       console.log("response", response);
       if (response) {
         setConfig(response);
+        setOriginalSubdomain(response.subdomain || ""); // Guardar el subdomain original
       }
     } catch (err: any) {
       // Si no existe configuración, no es un error
@@ -73,13 +75,21 @@ export const useWebConfig = () => {
   // Debounce para verificar subdominio
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (config.subdomain && !config.id) {
-        checkSubdomainAvailability(config.subdomain);
+      if (config.subdomain && config.subdomain.length >= 3) {
+        // Si es el subdomain original, marcarlo como disponible (es suyo)
+        if (config.subdomain === originalSubdomain && originalSubdomain !== "") {
+          setSubdomainAvailable(true); // Es su subdominio actual
+        } else {
+          // Si cambió el subdomain, verificar disponibilidad
+          checkSubdomainAvailability(config.subdomain);
+        }
+      } else {
+        setSubdomainAvailable(null);
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [config.subdomain, config.id]);
+  }, [config.subdomain, originalSubdomain]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -194,6 +204,7 @@ export const useWebConfig = () => {
       }
 
       setConfig(response);
+      setOriginalSubdomain(response.subdomain || ""); // Actualizar el subdomain original después de guardar
       setSuccess("¡Configuración guardada exitosamente!");
 
       // Emitir evento para notificar a otros componentes (PermissionContext)
@@ -230,5 +241,6 @@ export const useWebConfig = () => {
     handleSubmit,
     getWebUrl,
     loadConfig, // Exponemos loadConfig para que otros componentes puedan refrescar
+    originalSubdomain, // Exponemos el subdomain original para detectar cambios
   };
 };

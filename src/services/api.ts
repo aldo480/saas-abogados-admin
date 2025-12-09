@@ -16,6 +16,16 @@ import type {
   CreateWebConfigDTO,
   CheckSubdomainResponse,
 } from "../types/WebConfig/WebConfig.model";
+import type {
+  LandingPage,
+  LandingPageTemplate,
+  CreateLandingPageDTO,
+  UpdateLandingPageDTO,
+  LandingPageResponse,
+  LandingPagesResponse,
+  TemplateResponse,
+  TemplatesResponse,
+} from "../types/LandingPage/LandingPage.model";
 
 // Configuración de la API
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
@@ -307,6 +317,93 @@ export const api = {
       const { data } = await axiosInstance.put<{ success: boolean; data: WebConfig }>(
         `/web-config/${id}`,
         configData
+      );
+      return data.data;
+    },
+  },
+
+  // ==========================================
+  // LANDING PAGES
+  // ==========================================
+  landingPages: {
+    /**
+     * Obtener todos los templates disponibles
+     */
+    async getTemplates(): Promise<LandingPageTemplate[]> {
+      const { data } = await axiosInstance.get<TemplatesResponse>(
+        "/landing-pages/templates"
+      );
+      return data.data;
+    },
+
+    /**
+     * Obtener un template específico por slug
+     */
+    async getTemplateBySlug(slug: string): Promise<LandingPageTemplate> {
+      const { data } = await axiosInstance.get<TemplateResponse>(
+        `/landing-pages/templates/${slug}`
+      );
+      return data.data;
+    },
+
+    /**
+     * Obtener todas MIS landing pages
+     */
+    async getMyLandingPages(): Promise<LandingPage[]> {
+      const { data } = await axiosInstance.get<LandingPagesResponse>(
+        "/landing-pages"
+      );
+      return data.data;
+    },
+
+    /**
+     * Obtener una landing page específica por ID
+     */
+    async getById(id: string): Promise<LandingPage> {
+      const { data } = await axiosInstance.get<LandingPageResponse>(
+        `/landing-pages/${id}`
+      );
+      return data.data;
+    },
+
+    /**
+     * Crear una nueva landing page
+     */
+    async create(landingPageData: CreateLandingPageDTO): Promise<LandingPage> {
+      const { data } = await axiosInstance.post<LandingPageResponse>(
+        "/landing-pages",
+        landingPageData
+      );
+      return data.data;
+    },
+
+    /**
+     * Actualizar una landing page existente
+     */
+    async update(
+      id: string,
+      landingPageData: UpdateLandingPageDTO
+    ): Promise<LandingPage> {
+      const { data } = await axiosInstance.put<LandingPageResponse>(
+        `/landing-pages/${id}`,
+        landingPageData
+      );
+      return data.data;
+    },
+
+    /**
+     * Eliminar una landing page
+     */
+    async delete(id: string): Promise<void> {
+      await axiosInstance.delete(`/landing-pages/${id}`);
+    },
+
+    /**
+     * Obtener una landing page publicada por slug (público)
+     */
+    async getPublicBySlug(slug: string): Promise<LandingPage> {
+      const { data } = await axiosInstance.get<LandingPageResponse>(
+        `/landing-pages/public/${slug}`
       );
       return data.data;
     },

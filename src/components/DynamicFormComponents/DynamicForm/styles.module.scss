@@ -1,0 +1,13 @@
+@use "../../../styles/mixins" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.submitButton {
+  @include button-primary();
+  margin-top: var(--spacing-md);
+  align-self: flex-start;
+}

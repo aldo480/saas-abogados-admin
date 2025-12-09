@@ -1,0 +1,196 @@
+@use "../../styles/mixins" as *;
+
+.container {
+  @include page-container();
+}
+
+.header {
+  @include page-header();
+}
+
+.title {
+  @include page-title();
+}
+
+.subtitle {
+  @include page-subtitle();
+}
+
+.createButton {
+  @include button-primary();
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.buttonIcon {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.loading,
+.error {
+  @include content-card();
+  text-align: center;
+  padding: var(--spacing-3xl);
+  color: var(--text-secondary);
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.content {
+  @include content-card();
+}
+
+.landingPagesGrid {
+  @include responsive-grid(350px);
+  gap: var(--spacing-xl);
+}
+
+.landingCard {
+  @include card-elevated();
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.landingHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.landingTitle {
+  @include section-title();
+  margin: 0;
+  margin-bottom: var(--spacing-xs);
+}
+
+.landingSlug {
+  @include muted-text();
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.statusBadge {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+
+  &.published {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--color-success);
+  }
+
+  &.draft {
+    background-color: rgba(107, 114, 128, 0.1);
+    color: var(--text-secondary);
+  }
+}
+
+.landingMeta {
+  @include muted-text();
+  font-size: var(--font-size-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--border-color);
+}
+
+.landingActions {
+  @include flex-row-gap(var(--spacing-xs), wrap);
+  padding-top: var(--spacing-sm);
+}
+
+.editButton {
+  @include button-secondary();
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  flex: 1;
+}
+
+.previewButton {
+  @include button-primary();
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  flex: 1;
+}
+
+.deleteButton {
+  @include button-danger();
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.confirmDeleteButton {
+  @include button-danger();
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  background-color: var(--color-error);
+  color: var(--text-inverse);
+}
+
+.cancelButton {
+  @include button-cancel();
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+/* Empty state */
+.emptyState {
+  @include empty-state();
+}
+
+.emptyIcon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.emptyState h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.emptyState p {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xl);
+}
+
+.emptyButton {
+  @include button-primary();
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .landingPagesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .createButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .landingActions {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}
