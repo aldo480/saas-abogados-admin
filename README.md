@@ -7,12 +7,14 @@ Panel de administración para abogados profesionales. Gestiona tu sitio web, blo
 ## 📋 Índice de Documentación
 
 ### 🚀 Inicio Rápido
+
 - [Instalación y Setup](#instalación)
 - [Desarrollo Local](#desarrollo-local)
 - [Variables de Entorno](#variables-de-entorno)
 - [Comandos Disponibles](#comandos-disponibles)
 
 ### 📚 Guías Principales
+
 1. **[📖 Guía de Variables de Entorno](./ENV_README.md)**
    Configuración de variables para desarrollo y producción
 
@@ -66,8 +68,9 @@ El proyecto estará disponible en `http://localhost:5173`
 Si quieres desarrollar contra el backend de producción:
 
 1. Edita `.env.development`:
+
 ```bash
-VITE_API_URL=https://api.abogadoprime.com/api
+VITE_API_URL=https://api.app5pro.com/api
 ```
 
 2. El proxy de Vite manejará automáticamente las peticiones
@@ -83,7 +86,7 @@ Este proyecto usa un sistema de mixins SCSS para mantener consistencia y reducir
 ### Uso Básico
 
 ```scss
-@use '../../styles/mixins' as *;
+@use "../../styles/mixins" as *;
 
 .myComponent {
   @include card-elevated();
@@ -141,7 +144,7 @@ El proyecto usa autenticación OAuth con Google.
 
 ```javascript
 // El backend DEBE redirigir a:
-res.redirect('http://localhost:5173/auth/callback');
+res.redirect("http://localhost:5173/auth/callback");
 
 // NO a:
 // res.redirect('http://localhost:5173'); ❌
@@ -198,12 +201,12 @@ saas-abogados-admin/
 
 El proyecto utiliza diferentes archivos `.env` según el ambiente:
 
-| Archivo | Uso | Se commitea? |
-|---------|-----|--------------|
-| `.env.example` | Template | ✅ Sí |
-| `.env.development` | Desarrollo local | ⚠️ Opcional |
-| `.env.production` | Producción | ⚠️ Opcional |
-| `.env.local` | Sobrescribe localmente | ❌ No |
+| Archivo            | Uso                    | Se commitea? |
+| ------------------ | ---------------------- | ------------ |
+| `.env.example`     | Template               | ✅ Sí        |
+| `.env.development` | Desarrollo local       | ⚠️ Opcional  |
+| `.env.production`  | Producción             | ⚠️ Opcional  |
+| `.env.local`       | Sobrescribe localmente | ❌ No        |
 
 ### Variables Principales
 
@@ -262,7 +265,7 @@ npm run type-check      # Verifica tipos TypeScript
 3. Usar mixins para estilos:
 
 ```scss
-@use '../../styles/mixins' as *;
+@use "../../styles/mixins" as *;
 
 .container {
   @include page-container();
@@ -304,7 +307,7 @@ Ver: [BACKEND_CORS_CONFIG.md](./BACKEND_CORS_CONFIG.md)
 **Solución**: Verificar que el archivo SCSS use `@use` correctamente
 
 ```scss
-@use '../../styles/mixins' as *;
+@use "../../styles/mixins" as *;
 ```
 
 ---
@@ -381,16 +384,19 @@ Si necesitas ayuda:
 ## 🎯 Links Rápidos
 
 ### Documentación Esencial
+
 - [🎨 Patrones SCSS](./SCSS_COMPONENT_PATTERNS.md) ⭐ **Nuevo**
 - [📘 Mixins SCSS](./SCSS_MIXINS_GUIDE.md)
 - [🔐 Autenticación](./AUTH_FLOW_GUIDE.md)
 - [📖 Variables ENV](./ENV_README.md)
 
 ### Quick Starts
+
 - [⚡ SCSS Quick Start](./SCSS_QUICK_START.md)
 - [🚀 Getting Started](#instalación)
 
 ### Backend
+
 - [🌐 CORS Config](./BACKEND_CORS_CONFIG.md)
 - [🔐 OAuth Flow](./AUTH_FLOW_GUIDE.md)
 

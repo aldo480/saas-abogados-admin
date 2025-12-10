@@ -1,7 +1,10 @@
 import axios from "axios";
-import type { BlogPost } from "../types/BlogPost/Blogpost.model";
 import type {
-  Service,
+  BlogPostUpsertRequest,
+  BlogPostResponse,
+  BlogPostsResponse,
+} from "../types/BlogPost/Blogpost.model";
+import type {
   CreateServiceDTO,
   UpdateServiceDTO,
   ServiceResponse,
@@ -263,12 +266,32 @@ export const api = {
   // ==========================================
   blog: {
     /**
-     * Crear un nuevo artículo de blog
+     * Crear o actualizar un artículo de blog
      */
-    async create(blogPost: BlogPost): Promise<{ message: string }> {
-      const { data } = await axiosInstance.post<{ message: string }>(
-        "/blog/create",
+    async upsert(
+      blogPost: BlogPostUpsertRequest
+    ): Promise<BlogPostResponse> {
+      const { data } = await axiosInstance.post<BlogPostResponse>(
+        "/blog/upsert",
         blogPost
+      );
+      return data;
+    },
+
+    /**
+     * Obtener todos los posts del admin
+     */
+    async getAll(): Promise<BlogPostsResponse> {
+      const { data } = await axiosInstance.get<BlogPostsResponse>("/blog");
+      return data;
+    },
+
+    /**
+     * Obtener post específico por slug
+     */
+    async getBySlug(slug: string): Promise<BlogPostResponse> {
+      const { data } = await axiosInstance.get<BlogPostResponse>(
+        `/blog/${slug}`
       );
       return data;
     },

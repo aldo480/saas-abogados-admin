@@ -77,7 +77,10 @@ export const useWebConfig = () => {
     const timer = setTimeout(() => {
       if (config.subdomain && config.subdomain.length >= 3) {
         // Si es el subdomain original, marcarlo como disponible (es suyo)
-        if (config.subdomain === originalSubdomain && originalSubdomain !== "") {
+        if (
+          config.subdomain === originalSubdomain &&
+          originalSubdomain !== ""
+        ) {
           setSubdomainAvailable(true); // Es su subdominio actual
         } else {
           // Si cambió el subdomain, verificar disponibilidad
@@ -208,7 +211,9 @@ export const useWebConfig = () => {
       setSuccess("¡Configuración guardada exitosamente!");
 
       // Emitir evento para notificar a otros componentes (PermissionContext)
-      window.dispatchEvent(new CustomEvent("webConfigUpdated", { detail: response }));
+      window.dispatchEvent(
+        new CustomEvent("webConfigUpdated", { detail: response })
+      );
 
       // Limpiar mensaje de éxito después de 3 segundos
       setTimeout(() => setSuccess(null), 3000);
@@ -225,7 +230,7 @@ export const useWebConfig = () => {
   const getWebUrl = () => {
     if (!config.subdomain) return null;
     // TODO: Reemplazar con la URL real de producción
-    return `https://${config.subdomain}.abogadoprime.com`;
+    return `https://${config.subdomain}.app5pro.com`;
   };
 
   return {
