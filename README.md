@@ -18,22 +18,28 @@ Panel de administración para abogados profesionales. Gestiona tu sitio web, blo
 1. **[📖 Guía de Variables de Entorno](./ENV_README.md)**
    Configuración de variables para desarrollo y producción
 
-2. **[🎨 Patrones de Componentes SCSS](./SCSS_COMPONENT_PATTERNS.md)** ⭐ **¡NUEVO!**
+2. **[🚀 Guía de Deployment](./DEPLOYMENT.md)** ⭐ **¡NUEVO!**
+   Cómo preparar y deployar a producción (api.app5pro.com)
+
+2.1 **[⚡ Setup de Producción](./PRODUCTION_SETUP.md)** ⭐ **¡NUEVO!**
+   Optimizaciones con Terser y Code Splitting
+
+3. **[🎨 Patrones de Componentes SCSS](./SCSS_COMPONENT_PATTERNS.md)**
    Ejemplos visuales con estructura HTML + SCSS para cada componente
 
-3. **[📘 Guía de Mixins SCSS](./SCSS_MIXINS_GUIDE.md)**
+4. **[📘 Guía de Mixins SCSS](./SCSS_MIXINS_GUIDE.md)**
    Referencia completa de todos los mixins disponibles con ejemplos
 
-4. **[⚡ Quick Start SCSS](./SCSS_QUICK_START.md)**
+5. **[⚡ Quick Start SCSS](./SCSS_QUICK_START.md)**
    Guía rápida para usar el sistema de mixins
 
-5. **[📊 Resumen de Migración SCSS](./SCSS_MIGRATION_SUMMARY.md)**
+6. **[📊 Resumen de Migración SCSS](./SCSS_MIGRATION_SUMMARY.md)**
    Detalles de la migración de CSS a SCSS y mejoras
 
-6. **[🔐 Guía de Autenticación OAuth](./AUTH_FLOW_GUIDE.md)**
+7. **[🔐 Guía de Autenticación OAuth](./AUTH_FLOW_GUIDE.md)**
    Flujo completo de autenticación con Google OAuth
 
-7. **[🌐 Configuración CORS Backend](./BACKEND_CORS_CONFIG.md)**
+8. **[🌐 Configuración CORS Backend](./BACKEND_CORS_CONFIG.md)**
    Requisitos y configuración del backend para cookies y CORS
 
 ---
@@ -229,18 +235,37 @@ Ver guía completa: [ENV_README.md](./ENV_README.md)
 
 ```bash
 # Desarrollo
-npm run dev              # Inicia servidor de desarrollo
+npm run dev              # Inicia servidor de desarrollo con proxy
 
 # Build
-npm run build           # Build para producción
-npm run preview         # Preview del build
+npm run build:prod       # Build para producción (usa .env.production + terser)
+npm run build:dev        # Build para desarrollo (usa .env.development)
+
+# Preview
+npm run preview:prod     # Preview del build de producción
+npm run preview          # Preview del build de desarrollo
 
 # Linting
-npm run lint            # Ejecuta ESLint
-
-# Type checking
-npm run type-check      # Verifica tipos TypeScript
+npm run lint             # Ejecuta ESLint
 ```
+
+## 🚀 Deployment a Producción
+
+Para hacer deploy a producción:
+
+```bash
+# 1. Generar build de producción (optimizado con terser)
+npm run build:prod
+
+# 2. Probar el build localmente
+npm run preview:prod
+
+# 3. Subir la carpeta /dist a tu servidor
+```
+
+La aplicación estará configurada para usar `https://api.app5pro.com/api` como backend.
+
+Ver guía completa: [DEPLOYMENT.md](./DEPLOYMENT.md)
 
 ---
 
