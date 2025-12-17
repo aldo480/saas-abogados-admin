@@ -212,7 +212,7 @@ function App() {
             />
             {/* Support */}
             <Route
-              path="sopport"
+              path="support"
               element={
                 <RouteGuard>
                   <Support />
