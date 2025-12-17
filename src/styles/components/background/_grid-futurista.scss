@@ -1,0 +1,115 @@
+// ============================================
+// GRID FUTURISTA
+// Orden geométrico con profundidad
+// ============================================
+
+@use './variables' as *;
+
+@mixin grid-futurista(
+  $color-base: $bg-tech-secondary,
+  $color-grid: $bg-tech-accent,
+  $speed: $bg-speed-medium
+) {
+  position: relative;
+  overflow: hidden;
+  background: $color-base;
+
+  // Capa base: grid horizontal
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      linear-gradient(rgba($color-grid, $bg-opacity-subtle) 1px, transparent 1px);
+    background-size: 100% $bg-grid-size;
+    animation: grid-futurista-vertical $speed linear infinite;
+    z-index: $bg-z-layer-1;
+  }
+
+  // Capa secundaria: grid vertical
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      linear-gradient(90deg, rgba($color-grid, $bg-opacity-subtle) 1px, transparent 1px);
+    background-size: $bg-grid-size 100%;
+    animation: grid-futurista-horizontal $speed linear infinite;
+    z-index: $bg-z-layer-1;
+  }
+
+  // Capa de énfasis: líneas brillantes
+  .grid-futurista-highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba($color-grid, $bg-opacity-layer) 50%,
+      transparent 100%
+    );
+    box-shadow: 0 0 20px rgba($color-grid, 0.5);
+    animation: grid-futurista-scan $bg-speed-glacial linear infinite;
+    z-index: $bg-z-layer-2;
+  }
+
+  // Capa de profundidad: gradiente radial
+  .grid-futurista-depth {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(
+      circle at center,
+      transparent 0%,
+      rgba($color-base, 0.8) 70%
+    );
+    z-index: $bg-z-layer-3;
+  }
+}
+
+// Animación: grid vertical descendente
+@keyframes grid-futurista-vertical {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY($bg-grid-size);
+  }
+}
+
+// Animación: grid horizontal deslizante
+@keyframes grid-futurista-horizontal {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX($bg-grid-size);
+  }
+}
+
+// Animación: línea escaneadora
+@keyframes grid-futurista-scan {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,90 @@
+// ============================================
+// GRADIENTE VIVO
+// Minimalismo dominante con gradientes animados
+// ============================================
+
+@use './variables' as *;
+
+@mixin gradiente-vivo(
+  $color-base: $bg-tech-primary,
+  $color-accent: $bg-tech-accent,
+  $speed: $bg-speed-slow
+) {
+  position: relative;
+  overflow: hidden;
+  background: $color-base;
+
+  // Capa base: gradiente estático
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+      circle at 20% 50%,
+      rgba($color-accent, $bg-opacity-accent) 0%,
+      transparent 50%
+    );
+    z-index: $bg-z-layer-1;
+  }
+
+  // Capa animada: gradiente que respira
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+      circle at center,
+      rgba($color-accent, $bg-opacity-detail) 0%,
+      transparent 40%
+    );
+    animation: gradiente-vivo-flow $speed ease-in-out infinite;
+    z-index: $bg-z-layer-2;
+  }
+
+  // Capa de énfasis: pulso sutil
+  .gradiente-vivo-glow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(
+      circle at 80% 20%,
+      rgba($color-accent, $bg-opacity-subtle) 0%,
+      transparent 60%
+    );
+    filter: blur($bg-blur-heavy);
+    animation: gradiente-vivo-pulse $bg-speed-pulse ease-in-out infinite;
+    z-index: $bg-z-layer-3;
+  }
+}
+
+// Animación: movimiento lento de gradiente
+@keyframes gradiente-vivo-flow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: $bg-opacity-layer;
+  }
+  50% {
+    transform: translate(10%, 10%) scale(1.1);
+    opacity: $bg-opacity-detail;
+  }
+}
+
+// Animación: pulso de luz
+@keyframes gradiente-vivo-pulse {
+  0%, 100% {
+    opacity: $bg-opacity-subtle;
+    transform: scale(1);
+  }
+  50% {
+    opacity: $bg-opacity-accent;
+    transform: scale(1.05);
+  }
+}

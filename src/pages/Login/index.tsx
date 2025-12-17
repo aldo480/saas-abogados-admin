@@ -1,9 +1,8 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import styles from "./Login.module.css";
+import styles from "./Login.module.scss";
 import { svg } from "../../hooks/useSvg";
-import { motion } from "framer-motion";
 
 export default function Login() {
   const { login, isAuthenticated } = useAuth();
@@ -24,38 +23,22 @@ export default function Login() {
       <div className={styles.content}>
         <div className={styles.hero}>
           <div className={styles.badge}>
-            <icon.balanza width={"2rem"} height={"2rem"} />
-            <span>Para Abogados Profesionales</span>
+            {/* <icon.balanza width={"2rem"} height={"2rem"} /> */}
+            <span>CREA | PUBLICA | VENDE</span>
           </div>
 
-          <motion.h1
-            className={styles.title}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            Deja de perder clientes por tener herramientas{" "}
-            <span className={styles.highlight}>desconectadas</span>
-          </motion.h1>
+          <h1 className={styles.title}>
+            Deja de perder <span className={styles.highlight}>clientes</span>
+          </h1>
 
-          <motion.p
-            className={styles.subtitle}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            Sitio web + Gestión de citas + Analíticas. Todo sincronizado en un
-            solo lugar. Para profesionales independientes que toman en serio su
-            práctica.
-          </motion.p>
+          <p className={styles.subtitle}>
+            Crea tu cuenta gratis ahora y empieza a ganar dinero
+          </p>
 
-          <motion.button
+          <button
             className={styles.ctaButton}
             onClick={handleGoogleLogin}
             aria-label="Iniciar sesión con Google"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
           >
             <svg
               className={styles.googleIcon}
@@ -81,64 +64,45 @@ export default function Login() {
               />
             </svg>
             Comenzar con Google
-          </motion.button>
+          </button>
 
           <p className={styles.disclaimer}>
-            Gratis durante los primeros 30 días. Sin tarjeta de crédito
-            requerida.
+            No jugamos a ser grandes, jugamos a ser practicos
           </p>
         </div>
 
         <div className={styles.features}>
-          <motion.div
-            className={styles.feature}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
+          <div className={styles.feature}>
             <div className={styles.featureIcon}>
-              <icon.articulos width={"5rem"} height={"5rem"} fill="#fff" />
+              <icon.web width={"5rem"} height={"5rem"} fill="#fff" />
             </div>
-            <h3>Blog Profesional</h3>
+            <h3>Crea tu Web</h3>
             <p>
-              Publica artículos y comparte tu expertise con clientes potenciales
+              Crea una web sin saber programar y empieza a vender desde hoy.
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className={styles.feature}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <div className={styles.featureIcon}>
-              <icon.calendario2 width={"5rem"} height={"5rem"} fill="#fff" />
-            </div>
-            <h3>Gestión de Citas</h3>
-            <p>
-              Controla tu agenda y las reuniones con tus clientes de forma
-              eficiente
-            </p>
-          </motion.div>
-
-          <motion.div
-            className={styles.feature}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
+          <div className={styles.feature}>
             <div className={styles.featureIcon}>
               <icon.analiticas width={"5rem"} height={"5rem"} fill="#fff" />
             </div>
-            <h3>Analíticas</h3>
+            <h3>Aumenta tus ventas</h3>
             <p>
-              Monitorea el rendimiento de tu sitio web y toma decisiones
-              informadas
+              Crea landing pages profesionales para tus campañas publicitarias
+              sin complicaciones.
             </p>
-          </motion.div>
+          </div>
+
+          <div className={styles.feature}>
+            <div className={styles.featureIcon}>
+              <icon.pagina width={"5rem"} height={"5rem"} fill="#fff" />
+            </div>
+            <h3>Muestra tus servicios</h3>
+            <p>
+              Tus servicios estarán visibles para que vendas de forma constante,
+              incluso cuando no estés presente.
+            </p>
+          </div>
         </div>
       </div>
     </div>
