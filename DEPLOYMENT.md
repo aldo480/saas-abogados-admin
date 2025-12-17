@@ -5,11 +5,13 @@
 Este proyecto está configurado para trabajar con dos ambientes:
 
 ### Desarrollo Local
+
 - **API URL**: `http://localhost:3000/api`
 - **Archivo de configuración**: `.env` o `.env.development`
 - **Comando**: `npm run dev`
 
 ### Producción
+
 - **API URL**: `https://api.app5pro.com/api`
 - **Archivo de configuración**: `.env.production`
 - **Comando**: `npm run build`
@@ -30,7 +32,7 @@ Este proyecto está configurado para trabajar con dos ambientes:
 VITE_API_URL=https://api.app5pro.com/api
 
 # Nombre de la aplicación
-VITE_APP_NAME=Admin Abogados
+VITE_APP_NAME=App5Pro
 
 # Habilitar analytics
 VITE_ENABLE_ANALYTICS=true
@@ -39,12 +41,14 @@ VITE_ENABLE_ANALYTICS=true
 ## Scripts Disponibles
 
 ### Desarrollo
+
 ```bash
 # Iniciar servidor de desarrollo
 npm run dev
 ```
 
 ### Build
+
 ```bash
 # Build para producción (usa .env.production + terser)
 npm run build:prod
@@ -54,6 +58,7 @@ npm run build:dev
 ```
 
 ### Preview
+
 ```bash
 # Preview del build de producción
 npm run preview:prod
@@ -63,6 +68,7 @@ npm run preview
 ```
 
 ### Linting
+
 ```bash
 # Ejecutar linter
 npm run lint
@@ -77,6 +83,7 @@ npm run build:prod
 ```
 
 Este comando:
+
 - Compila TypeScript
 - Genera el build optimizado en la carpeta `/dist`
 - Usa las variables de `.env.production`
@@ -95,6 +102,7 @@ Esto iniciará un servidor local para probar el build de producción antes de de
 ### 3. Deployment a Servidor
 
 #### Opción A: Deploy Manual
+
 ```bash
 # 1. Generar build de producción
 npm run build:prod
@@ -108,6 +116,7 @@ rsync -avz --delete dist/ usuario@servidor:/ruta/del/proyecto/
 ```
 
 #### Opción B: Deploy con Vercel
+
 ```bash
 # Instalar Vercel CLI (si no lo tienes)
 npm i -g vercel
@@ -117,6 +126,7 @@ vercel --prod
 ```
 
 #### Opción C: Deploy con Netlify
+
 ```bash
 # Instalar Netlify CLI (si no lo tienes)
 npm i -g netlify-cli
@@ -126,6 +136,7 @@ netlify deploy --prod --dir=dist
 ```
 
 #### Opción D: Deploy con GitHub Pages
+
 ```bash
 # Agregar al package.json:
 # "homepage": "https://tu-usuario.github.io/tu-repo"
@@ -143,6 +154,7 @@ npm run deploy
 ## Configuración del Servidor Web
 
 ### Nginx
+
 ```nginx
 server {
     listen 80;
@@ -165,6 +177,7 @@ server {
 ```
 
 ### Apache (.htaccess)
+
 ```apache
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -179,21 +192,25 @@ server {
 ## Troubleshooting
 
 ### El build usa la URL incorrecta
+
 - Verifica que estés ejecutando `npm run build:prod` (usa `.env.production`)
 - Verifica el contenido de `.env.production`
 - Borra la carpeta `dist` y vuelve a hacer build
 
 ### CORS errors en producción
+
 - Asegúrate de que el backend (`api.app5pro.com`) tenga configurado CORS para aceptar requests desde tu dominio de frontend
 - Verifica que `withCredentials: true` esté configurado en el cliente axios
 
 ### Las cookies no se envían
+
 - Verifica que el backend esté configurado con:
   - `credentials: true` en CORS
   - `sameSite: 'none'` y `secure: true` en las cookies (para HTTPS)
 - El frontend debe tener `withCredentials: true` (ya configurado en `api.ts`)
 
 ### 404 en rutas de React Router
+
 - Configura tu servidor web para redirigir todas las rutas a `index.html`
 - Ver ejemplos de Nginx/Apache arriba
 

@@ -89,7 +89,7 @@ function DashboardWrapper() {
   return (
     <DashboardLayout
       navItems={navItems}
-      brandName="Admin Abogados"
+      brandName="App5Pro"
       showUserInfo={true}
     >
       <GuideBanner />

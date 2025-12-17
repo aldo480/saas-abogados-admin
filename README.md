@@ -1,4 +1,4 @@
-# 🏛️ Admin Abogados - Panel de Administración
+# 🏛️ App5Pro - Panel de Administración
 
 Panel de administración para abogados profesionales. Gestiona tu sitio web, blog, citas con clientes y analiza el rendimiento de tu despacho.
 
@@ -22,7 +22,7 @@ Panel de administración para abogados profesionales. Gestiona tu sitio web, blo
    Cómo preparar y deployar a producción (api.app5pro.com)
 
 2.1 **[⚡ Setup de Producción](./PRODUCTION_SETUP.md)** ⭐ **¡NUEVO!**
-   Optimizaciones con Terser y Code Splitting
+Optimizaciones con Terser y Code Splitting
 
 3. **[🎨 Patrones de Componentes SCSS](./SCSS_COMPONENT_PATTERNS.md)**
    Ejemplos visuales con estructura HTML + SCSS para cada componente
@@ -221,7 +221,7 @@ El proyecto utiliza diferentes archivos `.env` según el ambiente:
 VITE_API_URL=http://localhost:3000/api
 
 # Nombre de la app
-VITE_APP_NAME=Admin Abogados
+VITE_APP_NAME=App5Pro
 
 # Analytics
 VITE_ENABLE_ANALYTICS=false

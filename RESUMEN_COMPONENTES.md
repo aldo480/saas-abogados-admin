@@ -1,8 +1,9 @@
-# Resumen de Componentes - Admin Abogados
+# Resumen de Componentes - App5Pro
 
 ## 🎨 Sistema de Diseño
 
 ### Variables CSS Globales
+
 📁 **Ubicación:** `src/styles/variables.css`
 
 ```css
@@ -28,6 +29,7 @@
 **Propósito:** Layout completo para dashboards con sidebar
 
 **Características:**
+
 - ✅ Sidebar con navegación
 - ✅ Usuario + logout
 - ✅ Logo personalizable
@@ -35,11 +37,9 @@
 - ✅ Listo para exportar a librería
 
 **Uso:**
+
 ```tsx
-<DashboardLayout
-  navItems={items}
-  brandName="Mi App"
->
+<DashboardLayout navItems={items} brandName="Mi App">
   {children}
 </DashboardLayout>
 ```
@@ -62,6 +62,7 @@
 **Propósito:** Proteger rutas que requieren autenticación
 
 **Uso:**
+
 ```tsx
 <Route
   path="/dashboard"
@@ -74,6 +75,7 @@
 ```
 
 **Lógica:**
+
 - Si loading → Muestra "Cargando..."
 - Si no autenticado → Redirect a `/login`
 - Si autenticado → Renderiza children
@@ -89,6 +91,7 @@
 **Ruta:** `/login`
 
 **Diseño:**
+
 - 🎨 Gradiente morado de fondo
 - 🏷️ Badge "Para Abogados Profesionales"
 - 📝 Título + descripción
@@ -107,6 +110,7 @@
 **Ruta:** `/dashboard`
 
 **Secciones:**
+
 1. **Header:** Saludo personalizado + descripción
 2. **Quick Stats:** 3 cards con métricas
    - Artículos publicados
@@ -128,10 +132,12 @@
 **Ruta:** `/dashboard/blog`
 
 **Elementos:**
+
 - Header con título + botón "Nuevo Artículo"
 - Empty state con CTA
 
 **Futuro:**
+
 - Lista de artículos
 - Editor de artículos
 - Preview
@@ -148,6 +154,7 @@
 **Ruta:** `/dashboard/appointments`
 
 **Elementos:**
+
 - Header con título + botón "Nueva Cita"
 - 3 stat cards:
   - Citas de hoy
@@ -156,6 +163,7 @@
 - Empty state con CTA
 
 **Futuro:**
+
 - Calendario
 - Lista de citas
 - Formulario de cita
@@ -172,6 +180,7 @@
 **Ruta:** `/dashboard/analytics`
 
 **Elementos:**
+
 - Header con selector de fecha (3 botones)
 - 4 metric cards:
   - 👥 Visitantes
@@ -183,6 +192,7 @@
   - Páginas más visitadas
 
 **Futuro:**
+
 - Gráficos reales (Chart.js o Recharts)
 - Integración con Google Analytics
 - Exportar reportes
@@ -198,6 +208,7 @@
 **Ruta:** `/404` (o cualquier ruta no definida)
 
 **Elementos:**
+
 - Mensaje de error
 - Link para volver
 
@@ -212,6 +223,7 @@
 **Propósito:** Gestión global del estado de autenticación
 
 **Provee:**
+
 ```typescript
 {
   user: User | null,
@@ -234,12 +246,14 @@
 **Propósito:** Configuración de axios y métodos API
 
 **Métodos:**
+
 - `initiateGoogleLogin()` - Inicia OAuth
 - `checkAuth()` - Verifica sesión
 - `logout()` - Cierra sesión
 - `get/post/put/delete()` - CRUD genérico
 
 **Configuración:**
+
 - BaseURL: `VITE_API_URL`
 - Credentials: `withCredentials: true`
 - Interceptor: Auto-redirect en 401
@@ -257,6 +271,7 @@ Component/
 ```
 
 **Beneficios:**
+
 - ✅ No hay conflictos de nombres de clases
 - ✅ Estilos aislados por componente
 - ✅ Tree-shaking automático
@@ -283,17 +298,17 @@ Component/
 
 ## 📊 Estado Actual del Proyecto
 
-| Componente | Estado | Listo para Producción |
-|-----------|--------|----------------------|
-| Sistema de variables CSS | ✅ Completo | ✅ Sí |
-| DashboardLayout | ✅ Completo | ✅ Sí |
-| AuthContext | ✅ Completo | ✅ Sí |
-| ProtectedRoute | ✅ Completo | ✅ Sí |
-| Login/Home | ✅ Completo | ✅ Sí |
-| Dashboard | ✅ Skeleton | ⚠️ Falta lógica |
-| Blog | ✅ Skeleton | ⚠️ Falta lógica |
-| Appointments | ✅ Skeleton | ⚠️ Falta lógica |
-| Analytics | ✅ Skeleton | ⚠️ Falta lógica |
+| Componente               | Estado      | Listo para Producción |
+| ------------------------ | ----------- | --------------------- |
+| Sistema de variables CSS | ✅ Completo | ✅ Sí                 |
+| DashboardLayout          | ✅ Completo | ✅ Sí                 |
+| AuthContext              | ✅ Completo | ✅ Sí                 |
+| ProtectedRoute           | ✅ Completo | ✅ Sí                 |
+| Login/Home               | ✅ Completo | ✅ Sí                 |
+| Dashboard                | ✅ Skeleton | ⚠️ Falta lógica       |
+| Blog                     | ✅ Skeleton | ⚠️ Falta lógica       |
+| Appointments             | ✅ Skeleton | ⚠️ Falta lógica       |
+| Analytics                | ✅ Skeleton | ⚠️ Falta lógica       |
 
 ---
 
@@ -324,6 +339,7 @@ Component/
 ## 🔄 Flujo de Usuario
 
 ### Primera Visita
+
 ```
 1. Llega a /cualquier-ruta
    └─→ Si no autenticado → Redirect /login
@@ -342,6 +358,7 @@ Component/
 ```
 
 ### Usuario Recurrente
+
 ```
 1. Llega a /dashboard
    └─→ checkAuth() automático
@@ -360,6 +377,7 @@ Component/
 **Componente principal:** `DashboardLayout`
 
 **Archivos necesarios:**
+
 ```
 DashboardLayout/
 ├── index.tsx
@@ -371,6 +389,7 @@ styles/
 ```
 
 **Dependencias peer:**
+
 - react >=18.0.0
 - react-router-dom >=6.0.0
 
@@ -381,16 +400,19 @@ styles/
 ## 🛠️ Próximos Pasos
 
 ### Prioridad Alta
+
 1. ⚡ Implementar CRUD de artículos del blog
 2. ⚡ Implementar gestión de citas
 3. ⚡ Conectar analíticas reales
 
 ### Prioridad Media
+
 4. 🎨 Mejorar diseño responsive mobile
 5. 🎨 Animaciones y microinteracciones
 6. 🔔 Sistema de notificaciones
 
 ### Prioridad Baja
+
 7. 🌙 Tema oscuro
 8. 🌍 Internacionalización (i18n)
 9. 🧪 Tests unitarios y E2E
