@@ -1,4 +1,10 @@
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  Outlet,
+} from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import Blog from "./pages/Blog";
 import BlogEditor from "./pages/Blog/Editor";
@@ -10,6 +16,7 @@ import ServiceForm from "./pages/Services/ServiceForm";
 import LandingPages from "./pages/LandingPages";
 import TemplateGallery from "./pages/LandingPages/TemplateGallery";
 import LandingPageForm from "./pages/LandingPages/LandingPageForm";
+import Support from "./pages/Support";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Home from "./pages/home";
@@ -34,35 +41,44 @@ const navItems: NavItem[] = [
     label: "Dashboard",
     icon: icon.dashboard,
   },
+
   {
-    path: "/dashboard/blog",
-    label: "Blog",
-    icon: icon.escribir,
+    path: "/dashboard/landing-pages",
+    label: "Landing Pages",
+    icon: icon.pagina,
   },
-  {
-    path: "/dashboard/appointments",
-    label: "Citas",
-    icon: icon.calendario,
-  },
+
   {
     path: "/dashboard/services",
     label: "Servicios",
     icon: icon.balanza,
   },
   {
-    path: "/dashboard/analytics",
-    label: "Analíticas",
-    icon: icon.analiticas,
+    path: "/dashboard/blog",
+    label: "Blog",
+    icon: icon.escribir,
   },
-  {
-    path: "/dashboard/landing-pages",
-    label: "Landing Pages",
-    icon: icon.pagina,
-  },
+  // {
+  //   path: "/dashboard/appointments",
+  //   label: "Citas",
+  //   icon: icon.calendario,
+  // },
+
+  // {
+  //   path: "/dashboard/analytics",
+  //   label: "Analíticas",
+  //   icon: icon.analiticas,
+  // },
   {
     path: "/dashboard/web-config",
     label: "Mi Web",
     icon: icon.web,
+  },
+
+  {
+    path: "/dashboard/support",
+    label: "Support",
+    icon: icon.visitas,
   },
 ];
 
@@ -191,6 +207,15 @@ function App() {
               element={
                 <RouteGuard>
                   <LandingPageForm />
+                </RouteGuard>
+              }
+            />
+            {/* Support */}
+            <Route
+              path="sopport"
+              element={
+                <RouteGuard>
+                  <Support />
                 </RouteGuard>
               }
             />
