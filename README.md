@@ -7,31 +7,39 @@ Panel de administración para abogados profesionales. Gestiona tu sitio web, blo
 ## 📋 Índice de Documentación
 
 ### 🚀 Inicio Rápido
+
 - [Instalación y Setup](#instalación)
 - [Desarrollo Local](#desarrollo-local)
 - [Variables de Entorno](#variables-de-entorno)
 - [Comandos Disponibles](#comandos-disponibles)
 
 ### 📚 Guías Principales
+
 1. **[📖 Guía de Variables de Entorno](./ENV_README.md)**
    Configuración de variables para desarrollo y producción
 
-2. **[🎨 Patrones de Componentes SCSS](./SCSS_COMPONENT_PATTERNS.md)** ⭐ **¡NUEVO!**
+2. **[🚀 Guía de Deployment](./DEPLOYMENT.md)** ⭐ **¡NUEVO!**
+   Cómo preparar y deployar a producción (api.app5pro.com)
+
+2.1 **[⚡ Setup de Producción](./PRODUCTION_SETUP.md)** ⭐ **¡NUEVO!**
+   Optimizaciones con Terser y Code Splitting
+
+3. **[🎨 Patrones de Componentes SCSS](./SCSS_COMPONENT_PATTERNS.md)**
    Ejemplos visuales con estructura HTML + SCSS para cada componente
 
-3. **[📘 Guía de Mixins SCSS](./SCSS_MIXINS_GUIDE.md)**
+4. **[📘 Guía de Mixins SCSS](./SCSS_MIXINS_GUIDE.md)**
    Referencia completa de todos los mixins disponibles con ejemplos
 
-4. **[⚡ Quick Start SCSS](./SCSS_QUICK_START.md)**
+5. **[⚡ Quick Start SCSS](./SCSS_QUICK_START.md)**
    Guía rápida para usar el sistema de mixins
 
-5. **[📊 Resumen de Migración SCSS](./SCSS_MIGRATION_SUMMARY.md)**
+6. **[📊 Resumen de Migración SCSS](./SCSS_MIGRATION_SUMMARY.md)**
    Detalles de la migración de CSS a SCSS y mejoras
 
-6. **[🔐 Guía de Autenticación OAuth](./AUTH_FLOW_GUIDE.md)**
+7. **[🔐 Guía de Autenticación OAuth](./AUTH_FLOW_GUIDE.md)**
    Flujo completo de autenticación con Google OAuth
 
-7. **[🌐 Configuración CORS Backend](./BACKEND_CORS_CONFIG.md)**
+8. **[🌐 Configuración CORS Backend](./BACKEND_CORS_CONFIG.md)**
    Requisitos y configuración del backend para cookies y CORS
 
 ---
@@ -66,8 +74,9 @@ El proyecto estará disponible en `http://localhost:5173`
 Si quieres desarrollar contra el backend de producción:
 
 1. Edita `.env.development`:
+
 ```bash
-VITE_API_URL=https://api.abogadoprime.com/api
+VITE_API_URL=https://api.app5pro.com/api
 ```
 
 2. El proxy de Vite manejará automáticamente las peticiones
@@ -83,7 +92,7 @@ Este proyecto usa un sistema de mixins SCSS para mantener consistencia y reducir
 ### Uso Básico
 
 ```scss
-@use '../../styles/mixins' as *;
+@use "../../styles/mixins" as *;
 
 .myComponent {
   @include card-elevated();
@@ -141,7 +150,7 @@ El proyecto usa autenticación OAuth con Google.
 
 ```javascript
 // El backend DEBE redirigir a:
-res.redirect('http://localhost:5173/auth/callback');
+res.redirect("http://localhost:5173/auth/callback");
 
 // NO a:
 // res.redirect('http://localhost:5173'); ❌
@@ -198,12 +207,12 @@ saas-abogados-admin/
 
 El proyecto utiliza diferentes archivos `.env` según el ambiente:
 
-| Archivo | Uso | Se commitea? |
-|---------|-----|--------------|
-| `.env.example` | Template | ✅ Sí |
-| `.env.development` | Desarrollo local | ⚠️ Opcional |
-| `.env.production` | Producción | ⚠️ Opcional |
-| `.env.local` | Sobrescribe localmente | ❌ No |
+| Archivo            | Uso                    | Se commitea? |
+| ------------------ | ---------------------- | ------------ |
+| `.env.example`     | Template               | ✅ Sí        |
+| `.env.development` | Desarrollo local       | ⚠️ Opcional  |
+| `.env.production`  | Producción             | ⚠️ Opcional  |
+| `.env.local`       | Sobrescribe localmente | ❌ No        |
 
 ### Variables Principales
 
@@ -226,18 +235,37 @@ Ver guía completa: [ENV_README.md](./ENV_README.md)
 
 ```bash
 # Desarrollo
-npm run dev              # Inicia servidor de desarrollo
+npm run dev              # Inicia servidor de desarrollo con proxy
 
 # Build
-npm run build           # Build para producción
-npm run preview         # Preview del build
+npm run build:prod       # Build para producción (usa .env.production + terser)
+npm run build:dev        # Build para desarrollo (usa .env.development)
+
+# Preview
+npm run preview:prod     # Preview del build de producción
+npm run preview          # Preview del build de desarrollo
 
 # Linting
-npm run lint            # Ejecuta ESLint
-
-# Type checking
-npm run type-check      # Verifica tipos TypeScript
+npm run lint             # Ejecuta ESLint
 ```
+
+## 🚀 Deployment a Producción
+
+Para hacer deploy a producción:
+
+```bash
+# 1. Generar build de producción (optimizado con terser)
+npm run build:prod
+
+# 2. Probar el build localmente
+npm run preview:prod
+
+# 3. Subir la carpeta /dist a tu servidor
+```
+
+La aplicación estará configurada para usar `https://api.app5pro.com/api` como backend.
+
+Ver guía completa: [DEPLOYMENT.md](./DEPLOYMENT.md)
 
 ---
 
@@ -262,7 +290,7 @@ npm run type-check      # Verifica tipos TypeScript
 3. Usar mixins para estilos:
 
 ```scss
-@use '../../styles/mixins' as *;
+@use "../../styles/mixins" as *;
 
 .container {
   @include page-container();
@@ -304,7 +332,7 @@ Ver: [BACKEND_CORS_CONFIG.md](./BACKEND_CORS_CONFIG.md)
 **Solución**: Verificar que el archivo SCSS use `@use` correctamente
 
 ```scss
-@use '../../styles/mixins' as *;
+@use "../../styles/mixins" as *;
 ```
 
 ---
@@ -381,16 +409,19 @@ Si necesitas ayuda:
 ## 🎯 Links Rápidos
 
 ### Documentación Esencial
+
 - [🎨 Patrones SCSS](./SCSS_COMPONENT_PATTERNS.md) ⭐ **Nuevo**
 - [📘 Mixins SCSS](./SCSS_MIXINS_GUIDE.md)
 - [🔐 Autenticación](./AUTH_FLOW_GUIDE.md)
 - [📖 Variables ENV](./ENV_README.md)
 
 ### Quick Starts
+
 - [⚡ SCSS Quick Start](./SCSS_QUICK_START.md)
 - [🚀 Getting Started](#instalación)
 
 ### Backend
+
 - [🌐 CORS Config](./BACKEND_CORS_CONFIG.md)
 - [🔐 OAuth Flow](./AUTH_FLOW_GUIDE.md)
 

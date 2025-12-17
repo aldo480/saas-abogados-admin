@@ -46,7 +46,7 @@ export default function LandingPages() {
     // El usuario deberá ver su landing page en su sitio web público
     if (landingPage.websiteConfig?.subdomain) {
       const subdomain = landingPage.websiteConfig.subdomain;
-      const previewUrl = `https://${subdomain}.tudominio.com/${landingPage.slug}`;
+      const previewUrl = `https://${subdomain}.app5pro.com/page/${landingPage.slug}`;
       window.open(previewUrl, "_blank");
     } else {
       alert(
@@ -121,8 +121,7 @@ export default function LandingPages() {
 
                 <div className={styles.landingMeta}>
                   <span>
-                    Creada:{" "}
-                    {new Date(lp.createdAt).toLocaleDateString("es-ES")}
+                    Creada: {new Date(lp.createdAt).toLocaleDateString("es-ES")}
                   </span>
                   {lp.updatedAt !== lp.createdAt && (
                     <span>

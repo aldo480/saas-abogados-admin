@@ -1,0 +1,155 @@
+// ============================================
+// PARALLAX PROFUNDO
+// Dimensión y jerarquía con capas independientes
+// ============================================
+
+@use './variables' as *;
+
+@mixin parallax-profundo(
+  $color-base: $bg-carbon,
+  $color-accent: $bg-tech-accent,
+  $speed-base: $bg-speed-glacial
+) {
+  position: relative;
+  overflow: hidden;
+  background: $color-base;
+
+  // Capa más lejana: formas grandes y lentas
+  &::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    background:
+      radial-gradient(
+        circle at 80% 20%,
+        rgba($color-accent, $bg-opacity-subtle) 0%,
+        transparent 40%
+      ),
+      radial-gradient(
+        circle at 20% 80%,
+        rgba($color-accent, $bg-opacity-accent) 0%,
+        transparent 40%
+      );
+    filter: blur($bg-blur-heavy);
+    animation: parallax-profundo-layer-far $speed-base linear infinite;
+    z-index: $bg-z-layer-1;
+  }
+
+  // Capa media: movimiento moderado
+  &::after {
+    content: '';
+    position: absolute;
+    top: -5%;
+    left: -5%;
+    width: 110%;
+    height: 110%;
+    background:
+      radial-gradient(
+        circle at 30% 50%,
+        rgba($color-accent, $bg-opacity-detail) 0%,
+        transparent 50%
+      );
+    filter: blur($bg-blur-medium);
+    animation: parallax-profundo-layer-mid ($speed-base * 0.7) linear infinite;
+    z-index: $bg-z-layer-2;
+  }
+
+  // Capa cercana: detalles rápidos
+  .parallax-profundo-near {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(
+        circle at 60% 40%,
+        rgba($color-accent, $bg-opacity-accent) 0%,
+        transparent 30%
+      ),
+      radial-gradient(
+        circle at 40% 60%,
+        rgba($color-accent, $bg-opacity-subtle) 0%,
+        transparent 30%
+      );
+    filter: blur($bg-blur-soft);
+    animation: parallax-profundo-layer-near ($speed-base * 0.4) linear infinite;
+    z-index: $bg-z-layer-3;
+  }
+
+  // Capa de profundidad: gradiente oscuro en bordes
+  .parallax-profundo-vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 30%,
+      rgba($color-base, 0.6) 80%,
+      rgba($color-base, 0.9) 100%
+    );
+    z-index: $bg-z-layer-3;
+    pointer-events: none;
+  }
+
+  // Partículas flotantes para reforzar profundidad
+  .parallax-profundo-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 150px 150px, 250px 250px;
+    background-position: 0 0, 50px 50px;
+    animation: parallax-profundo-particles ($speed-base * 0.5) linear infinite;
+    z-index: $bg-z-layer-2;
+  }
+}
+
+// Animación: capa lejana (muy lenta)
+@keyframes parallax-profundo-layer-far {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(5%, 5%);
+  }
+}
+
+// Animación: capa media (moderada)
+@keyframes parallax-profundo-layer-mid {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-8%, 8%);
+  }
+}
+
+// Animación: capa cercana (más rápida)
+@keyframes parallax-profundo-layer-near {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(10%, -10%);
+  }
+}
+
+// Animación: partículas flotantes
+@keyframes parallax-profundo-particles {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-30px, -30px);
+  }
+}
