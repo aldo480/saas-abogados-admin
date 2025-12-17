@@ -30,7 +30,7 @@ interface DashboardLayoutProps {
 export default function DashboardLayout({
   children,
   navItems,
-  logo,
+  // logo,
   brandName = "Admin Panel",
   showUserInfo = true,
 }: DashboardLayoutProps) {
