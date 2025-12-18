@@ -18,8 +18,10 @@
     "@tiptap/starter-kit": "^3.10.2",
     "axios": "^1.13.2",
     "framer-motion": "^12.23.24",
+    "libphonenumber-js": "^1.12.31",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-phone-number-input": "^3.4.14",
     "react-router-dom": "^7.9.5"
   },
   "devDependencies": {

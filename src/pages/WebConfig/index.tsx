@@ -1,4 +1,6 @@
 import { useWebConfig } from "./hooks/useWebConfig";
+import PhoneInput from 'react-phone-number-input';
+import 'react-phone-number-input/style.css';
 import styles from "./WebConfig.module.scss";
 
 const WebConfigPage = () => {
@@ -15,6 +17,10 @@ const WebConfigPage = () => {
     handleSubmit,
     getWebUrl,
     originalSubdomain,
+    handlePhoneInputChange,
+    phoneValid,
+    phoneTouched,
+    handlePhoneBlur
   } = useWebConfig();
   console.log("config WebConfigPage", config);
   console.log("originalSubdomain", originalSubdomain);
@@ -104,15 +110,22 @@ const WebConfigPage = () => {
                   Número de WhatsApp donde tus clientes podrán contactarte
                   (formato internacional: +34612345678)
                 </p>
-                <input
-                  type="tel"
-                  id="whatsapp"
-                  name="whatsapp"
-                  value={config.whatsapp || ""}
-                  onChange={handleInputChange}
-                  placeholder="+34612345678"
-                  className={styles.input}
-                />
+                
+                <div className={`${styles.phoneInputContainer} ${
+                  phoneTouched && config.whatsapp 
+                    ? phoneValid 
+                      ? styles.inputValid 
+                      : styles.inputInvalid 
+                    : ''
+                }`}>
+                  <PhoneInput
+                    placeholder="Ingresa tu número"
+                    value={config.whatsapp || ""}
+                    onChange={handlePhoneInputChange}
+                    onBlur={handlePhoneBlur}
+                    defaultCountry="MX"
+                  />
+                </div>
               </div>
 
               <div className={styles.formGroup}>
@@ -248,7 +261,7 @@ const WebConfigPage = () => {
               <button
                 type="submit"
                 className={styles.submitButton}
-                disabled={loading}
+                disabled={loading || !phoneValid}
               >
                 {loading
                   ? "Guardando..."

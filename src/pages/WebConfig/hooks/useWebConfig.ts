@@ -4,6 +4,7 @@ import type {
   WebConfig,
   CreateWebConfigDTO,
 } from "../../../types/WebConfig/WebConfig.model";
+import { isValidPhoneNumber } from 'react-phone-number-input'; // ✅ Importa la validación
 
 export const useWebConfig = () => {
   const [config, setConfig] = useState<WebConfig>({
@@ -26,25 +27,40 @@ export const useWebConfig = () => {
     null
   );
   const [checkingSubdomain, setCheckingSubdomain] = useState(false);
-  const [originalSubdomain, setOriginalSubdomain] = useState<string>(""); // Subdomain original de la DB
+  const [originalSubdomain, setOriginalSubdomain] = useState<string>("");
+  
+  // ✅ NUEVO: Estado para validación del teléfono
+  const [phoneValid, setPhoneValid] = useState<boolean>(true);
+  const [phoneTouched, setPhoneTouched] = useState<boolean>(false);
 
   // Cargar configuración existente
   useEffect(() => {
     loadConfig();
-    console.log("config", config);
   }, []);
+
+  // ✅ NUEVO: Validar teléfono cuando cambia
+  useEffect(() => {
+    if (config.whatsapp) {
+      const isValid = isValidPhoneNumber(config.whatsapp);
+      setPhoneValid(isValid);
+    } else {
+      setPhoneValid(true); // Vacío no es inválido
+    }
+  }, [config.whatsapp]);
 
   const loadConfig = async () => {
     try {
       setLoading(true);
       const response = await api.webConfig.get();
-      console.log("response", response);
       if (response) {
         setConfig(response);
-        setOriginalSubdomain(response.subdomain || ""); // Guardar el subdomain original
+        setOriginalSubdomain(response.subdomain || "");
+        // ✅ Validar teléfono existente al cargar
+        if (response.whatsapp) {
+          setPhoneValid(isValidPhoneNumber(response.whatsapp));
+        }
       }
     } catch (err: any) {
-      // Si no existe configuración, no es un error
       if (err.response?.status !== 404) {
         console.error("Error cargando configuración:", err);
       }
@@ -53,7 +69,41 @@ export const useWebConfig = () => {
     }
   };
 
-  // Validar disponibilidad del subdominio
+  // ✅ NUEVO: Función mejorada para PhoneInput con touch tracking
+  const handlePhoneInputChange = (phoneValue: string | undefined) => {
+    const newValue = phoneValue || "";
+    
+    setConfig((prev) => ({
+      ...prev,
+      whatsapp: newValue,
+    }));
+    
+    // ✅ Validar en tiempo real
+    if (newValue) {
+      const isValid = isValidPhoneNumber(newValue);
+      setPhoneValid(isValid);
+    } else {
+      setPhoneValid(true);
+    }
+    
+    setError(null);
+  };
+
+  // ✅ NUEVO: Manejar blur para mostrar validación solo después de tocar
+  const handlePhoneBlur = () => {
+    setPhoneTouched(true);
+  };
+
+  // ✅ Función existente para inputs normales
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setConfig((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    setError(null);
+  };
+
   const checkSubdomainAvailability = async (subdomain: string) => {
     if (!subdomain || subdomain.length < 3) {
       setSubdomainAvailable(null);
@@ -76,11 +126,9 @@ export const useWebConfig = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       if (config.subdomain && config.subdomain.length >= 3) {
-        // Si es el subdomain original, marcarlo como disponible (es suyo)
         if (config.subdomain === originalSubdomain && originalSubdomain !== "") {
-          setSubdomainAvailable(true); // Es su subdominio actual
+          setSubdomainAvailable(true);
         } else {
-          // Si cambió el subdomain, verificar disponibilidad
           checkSubdomainAvailability(config.subdomain);
         }
       } else {
@@ -90,15 +138,6 @@ export const useWebConfig = () => {
 
     return () => clearTimeout(timer);
   }, [config.subdomain, originalSubdomain]);
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setConfig((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-    setError(null);
-  };
 
   const handlePermissionChange = (
     permission: keyof WebConfig["permissions"]
@@ -118,8 +157,8 @@ export const useWebConfig = () => {
       isPublished: !prev.isPublished,
     }));
   };
+
   const verifySubmit = () => {
-    // Validaciones
     if (!config.subdomain) {
       setError("El subdominio es requerido");
       return false;
@@ -130,7 +169,6 @@ export const useWebConfig = () => {
       return false;
     }
 
-    // Validar formato del subdominio (solo letras, números y guiones)
     const subdomainRegex = /^[a-z0-9-]+$/;
     if (!subdomainRegex.test(config.subdomain)) {
       setError(
@@ -144,7 +182,6 @@ export const useWebConfig = () => {
       return false;
     }
 
-    // Asegurar que permissions existe
     const permissions = config.permissions || {
       enableWhatsapp: true,
       enableEmail: false,
@@ -152,7 +189,14 @@ export const useWebConfig = () => {
       enableConsultations: false,
     };
 
-    // Validar WhatsApp si está habilitado
+    // ✅ Validación mejorada del teléfono
+    if (permissions.enableWhatsapp && config.whatsapp) {
+      if (!isValidPhoneNumber(config.whatsapp)) {
+        setError("El número de WhatsApp no es válido");
+        return false;
+      }
+    }
+
     if (permissions.enableWhatsapp && !config.whatsapp) {
       setError(
         "Debes proporcionar un número de WhatsApp si lo habilitas como método de contacto"
@@ -160,7 +204,6 @@ export const useWebConfig = () => {
       return false;
     }
 
-    // Validar Email si está habilitado
     if (permissions.enableEmail && !config.email) {
       setError(
         "Debes proporcionar un email si lo habilitas como método de contacto"
@@ -168,16 +211,15 @@ export const useWebConfig = () => {
       return false;
     }
 
-    // all ok
     return true;
   };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setSuccess(null);
 
     const verify = verifySubmit();
-
     if (!verify) return;
 
     try {
@@ -190,27 +232,20 @@ export const useWebConfig = () => {
         isPublished: config.isPublished,
         permissions: config.permissions,
       };
-      console.log("payload", payload);
 
       let response;
       if (config.id) {
-        // Actualizar configuración existente
         response = await api.webConfig.update(config.id, payload);
-        console.log("response config", response);
       } else {
-        // Crear nueva configuración
         response = await api.webConfig.create(payload);
-        console.log("response config", response);
       }
 
       setConfig(response);
-      setOriginalSubdomain(response.subdomain || ""); // Actualizar el subdomain original después de guardar
+      setOriginalSubdomain(response.subdomain || "");
       setSuccess("¡Configuración guardada exitosamente!");
 
-      // Emitir evento para notificar a otros componentes (PermissionContext)
       window.dispatchEvent(new CustomEvent("webConfigUpdated", { detail: response }));
 
-      // Limpiar mensaje de éxito después de 3 segundos
       setTimeout(() => setSuccess(null), 3000);
     } catch (err: any) {
       console.error("Error guardando configuración:", err);
@@ -224,7 +259,6 @@ export const useWebConfig = () => {
 
   const getWebUrl = () => {
     if (!config.subdomain) return null;
-    // TODO: Reemplazar con la URL real de producción
     return `https://${config.subdomain}.abogadoprime.com`;
   };
 
@@ -235,12 +269,16 @@ export const useWebConfig = () => {
     success,
     subdomainAvailable,
     checkingSubdomain,
+    phoneValid,              // ✅ NUEVO: Estado de validación del teléfono
+    phoneTouched,            // ✅ NUEVO: Si el teléfono fue tocado
     handleInputChange,
+    handlePhoneInputChange,
+    handlePhoneBlur,         // ✅ NUEVO: Función para blur
     handlePermissionChange,
     handlePublishToggle,
     handleSubmit,
     getWebUrl,
-    loadConfig, // Exponemos loadConfig para que otros componentes puedan refrescar
-    originalSubdomain, // Exponemos el subdomain original para detectar cambios
+    loadConfig,
+    originalSubdomain,
   };
 };
