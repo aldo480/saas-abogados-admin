@@ -7,47 +7,101 @@ assignees: ''
 
 ---
 
-## 🚨 Si algo no está claro, pregunta antes de tocar código. No asumas. No improvises
+## 🚨 REGLA CERO (OBLIGATORIA)
+Si algo no está claro, **pregunta antes de tocar código**.  
+No asumas. No improvises. No optimices.
 
-## 🎯 Objetivo 
-(Qué debe quedar logrado al cerrar esta issue. Resultado observable.)
+---
+
+## 🎯 Objetivo del Issue
+Resultado **observable y funcional** que debe existir al cerrar este issue.
+(No se describe cómo, solo qué debe quedar funcionando.)
+
+---
 
 ## 📍 Contexto
-(Dónde encaja esto en el sistema. Qué archivo/módulo toca. Por qué existe.)
+- Parte del sistema que toca:
+- Archivo(s) o módulo(s) involucrados:
+- Motivo del issue (por qué existe ahora y no después):
 
-## 🛠️ Tarea exacta
-(Lista numerada, paso a paso. Sin ambigüedades.)
-1. 
-2. 
-3. 
+---
+
+## 🧩 Tipo de Issue (OBLIGATORIO)
+Marca solo uno:
+
+- [ ] **Tipo A – Micro-avance** (€3–5)  
+- [ ] **Tipo B – Lógica básica** (€6–8)  
+- [ ] **Tipo C – Bloqueador** (€10–15)  
+
+👉 El tipo define **precio, expectativa y tiempo máximo**.
+
+---
+
+## 💰 Valor del Issue
+- **Precio base:** $___  
+- **Precio mínimo:** $___  
+- **Precio máximo:** $___  
+
+
+---
+
+## ⏱️ Fecha objetivo
+- **Fecha límite:** ___ / ___ / ___  
+
+---
+
+## 🛠️ Tarea exacta (PASO A PASO)
+Haz **solo** lo que está listado aquí.  
+Nada más.
+
+1.  
+2.  
+3.  
+
+---
 
 ## ✅ Criterios de aceptación
-(Cómo sabremos que está bien. Condiciones binarias: cumple / no cumple.)
-- [ ] 
-- [ ] 
-- [ ] 
+El issue se considera cerrado **solo si todo se cumple**:
 
-## 🚫 Fuera de alcance
-(Qué NO debe tocar aunque parezca lógico.)
+- [ ] Compila sin errores  
+- [ ] No rompe lo existente  
+- [ ] El flujo descrito funciona  
+
+Si un criterio no se cumple → **no se paga**.
+
+---
+
+## 🚫 Fuera de alcance (CRÍTICO)
+Queda **prohibido** tocar:
+
+- Refactors
+- Optimizaciones
+- Mejoras “para el futuro”
+- Cambios no solicitados
+
+👉 **Cualquier mejora fuera de alcance no sera pagado.**
+
+---
 
 ## 🧪 Cómo probarlo
-(Pasos exactos para validar que funciona.)
-1. 
-2. 
-3. 
+Pasos exactos para validar que funciona:
 
-## 📎 Referencias
-(Links, archivos, commits, ejemplos.)
-- 
+1.  
+2.  
+3.  
 
-Dificultad (D)
+Si no puede probarse fácilmente, el issue **no se cierra**.
 
-Valor base (€)
+---
 
-Fecha objetivo (T)
+## 🎁 Bonus semanal (informativo)
+Si durante la semana:
+- Todos los issues se entregaron a **tiempo**
+→ **+$2.5 de bonus semanal**
 
-Criterios de aceptación (AC)
+---
 
-Penalizaciones automáticas
-
-Bonificaciones automáticas
+## 🧠 Principio final
+Este issue busca **avance**, no perfección.  
+Funcional > bonito.  
+Presente > futuro.
