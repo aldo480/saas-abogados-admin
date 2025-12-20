@@ -1,9 +1,10 @@
 ---
-name: 📋 Tarea de Desarrollo
+name: "\U0001F4CB Tarea de Desarrollo"
 about: Template estructurado para tareas claras y sin ambigüedades
 title: ''
 labels: ''
 assignees: ''
+
 ---
 
 ## 🚨 Si algo no está claro, pregunta antes de tocar código. No asumas. No improvises
@@ -38,3 +39,15 @@ assignees: ''
 ## 📎 Referencias
 (Links, archivos, commits, ejemplos.)
 - 
+
+Dificultad (D)
+
+Valor base (€)
+
+Fecha objetivo (T)
+
+Criterios de aceptación (AC)
+
+Penalizaciones automáticas
+
+Bonificaciones automáticas

@@ -1,9 +1,10 @@
 ---
-name: 🚀 Release/Versión
+name: "\U0001F680 Release/Versión"
 about: Coordinar el lanzamiento de una nueva versión
-title: "Release v"
-labels: release
-assignees: ""
+title: Release v
+labels: ''
+assignees: ''
+
 ---
 
 ## 📦 Versión
