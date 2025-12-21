@@ -29,9 +29,9 @@ Resultado **observable y funcional** que debe existir al cerrar este issue.
 ## 🧩 Tipo de Issue (OBLIGATORIO)
 Marca solo uno:
 
-- [ ] **Tipo A – Micro-avance** (€3–5)  
-- [ ] **Tipo B – Lógica básica** (€6–8)  
-- [ ] **Tipo C – Bloqueador** (€10–15)  
+- [ ] **Tipo A – Size (XS, S)* (€3–5)  
+- [ ] **Tipo B – Size (M, L)** (€6–8)  
+- [ ] **Tipo C – Size (XL)** (€10–15)  
 
 👉 El tipo define **precio, expectativa y tiempo máximo**.
 
