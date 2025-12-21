@@ -58,9 +58,7 @@ const WebConfigPage = () => {
                 <p className={styles.helpText}>
                   Elige un nombre único para tu web. Tus clientes podrán
                   encontrarte en:{" "}
-                  <strong>
-                    {config.subdomain || "tu-nombre"}.abogadoprime.com
-                  </strong>
+                  <strong>{config.subdomain || "tu-nombre"}.app5pro.com</strong>
                 </p>
                 <div className={styles.inputWithStatus}>
                   <input
@@ -82,7 +80,9 @@ const WebConfigPage = () => {
                     <span
                       className={`${styles.statusIndicator} ${styles.available}`}
                     >
-                      ✓ {config.subdomain === originalSubdomain && originalSubdomain
+                      ✓{" "}
+                      {config.subdomain === originalSubdomain &&
+                      originalSubdomain
                         ? "Tu subdominio actual"
                         : "Disponible"}
                     </span>
@@ -95,11 +95,13 @@ const WebConfigPage = () => {
                     </span>
                   )}
                 </div>
-                {originalSubdomain && config.subdomain !== originalSubdomain && (
-                  <p className={styles.infoText}>
-                    ⚠️ Cambiar tu subdominio puede afectar enlaces compartidos previamente
-                  </p>
-                )}
+                {originalSubdomain &&
+                  config.subdomain !== originalSubdomain && (
+                    <p className={styles.infoText}>
+                      ⚠️ Cambiar tu subdominio puede afectar enlaces compartidos
+                      previamente
+                    </p>
+                  )}
               </div>
 
               <div className={styles.formGroup}>

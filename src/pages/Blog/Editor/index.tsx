@@ -1,25 +1,28 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import RichTextEditor from "./components/RichTextEditor";
-//import type { BlogPost } from "../../../services/api";
 import { api } from "../../../services/api";
 import styles from "./index.module.css";
 
 export default function BlogEditor() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    url: "",
+    slug: "",
     title: "",
+    description: "",
     content: "",
+    displayDate: "",
+    ctaText: "Leer más",
   });
 
   const [errors, setErrors] = useState({
-    url: "",
+    slug: "",
     title: "",
+    description: "",
     content: "",
   });
 
-  const handleUrlChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSlugChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let value = e.target.value;
     // Convertir a formato de URL amigable (slug)
     value = value
@@ -27,8 +30,8 @@ export default function BlogEditor() {
       .replace(/\s+/g, "-")
       .replace(/[^a-z0-9-]/g, "");
 
-    setFormData({ ...formData, url: value });
-    setErrors({ ...errors, url: "" });
+    setFormData({ ...formData, slug: value });
+    setErrors({ ...errors, slug: "" });
   };
 
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -36,32 +39,45 @@ export default function BlogEditor() {
     setErrors({ ...errors, title: "" });
   };
 
-  const handleContentChange = (html: string) => {
-    setFormData({ ...formData, content: html });
+  const handleContentChange = (content: string) => {
+    setFormData({ ...formData, content });
     setErrors({ ...errors, content: "" });
   };
 
   const validateForm = (): boolean => {
     const newErrors = {
-      url: "",
+      slug: "",
       title: "",
+      description: "",
       content: "",
     };
 
-    if (!formData.url.trim()) {
-      newErrors.url = "La URL es obligatoria";
+    if (!formData.slug.trim()) {
+      newErrors.slug = "El slug es obligatorio";
     }
 
     if (!formData.title.trim()) {
       newErrors.title = "El título es obligatorio";
     }
 
-    if (!formData.content.trim() || formData.content === "<p></p>") {
+    if (formData.title.length > 200) {
+      newErrors.title = "El título no puede superar los 200 caracteres";
+    }
+
+    if (!formData.description.trim()) {
+      newErrors.description = "La descripción es obligatoria";
+    }
+
+    if (formData.description.length > 500) {
+      newErrors.description = "La descripción no puede superar los 500 caracteres";
+    }
+
+    if (!formData.content || formData.content.trim() === "") {
       newErrors.content = "El contenido es obligatorio";
     }
 
     setErrors(newErrors);
-    return !newErrors.url && !newErrors.title && !newErrors.content;
+    return !newErrors.slug && !newErrors.title && !newErrors.description && !newErrors.content;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -72,7 +88,7 @@ export default function BlogEditor() {
     }
 
     try {
-      await api.blog.create(formData);
+      await api.blog.upsert(formData);
     } catch (error) {
       console.error("error al crear blog", error);
     }
@@ -81,7 +97,7 @@ export default function BlogEditor() {
   };
 
   const handleCancel = () => {
-    if (formData.title || formData.content || formData.url) {
+    if (formData.title || formData.content || formData.slug) {
       const confirmCancel = window.confirm(
         "¿Estás seguro de que quieres cancelar? Se perderán los cambios no guardados."
       );
@@ -142,18 +158,18 @@ export default function BlogEditor() {
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="url" className={styles.label}>
+            <label htmlFor="slug" className={styles.label}>
               URL del artículo <span className={styles.required}>*</span>
             </label>
             <div className={styles.urlInputWrapper}>
               <span className={styles.urlPrefix}>tu-sitio.com/blog/</span>
               <input
                 type="text"
-                id="url"
-                value={formData.url}
-                onChange={handleUrlChange}
+                id="slug"
+                value={formData.slug}
+                onChange={handleSlugChange}
                 className={`${styles.input} ${styles.urlInput} ${
-                  errors.url ? styles.inputError : ""
+                  errors.slug ? styles.inputError : ""
                 }`}
                 placeholder="introduccion-derecho-laboral-mexico"
               />
@@ -162,8 +178,8 @@ export default function BlogEditor() {
               La URL se genera automáticamente sin espacios, acentos ni
               caracteres especiales
             </p>
-            {errors.url && (
-              <span className={styles.errorMessage}>{errors.url}</span>
+            {errors.slug && (
+              <span className={styles.errorMessage}>{errors.slug}</span>
             )}
           </div>
         </div>

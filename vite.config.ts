@@ -4,6 +4,7 @@ import svgr from 'vite-plugin-svgr'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
+  const isProduction = mode === 'production'
 
   return {
     plugins: [
@@ -12,6 +13,23 @@ export default defineConfig(({ mode }) => {
         include: '**/*.svg',
       })
     ],
+    build: {
+      minify: isProduction ? 'terser' : 'esbuild',
+      terserOptions: isProduction ? {
+        compress: {
+          drop_console: true,
+          drop_debugger: true,
+        },
+      } : undefined,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            vendor: ['react', 'react-dom', 'react-router-dom'],
+            editor: ['@tiptap/react', '@tiptap/starter-kit'],
+          },
+        },
+      },
+    },
     server: {
       proxy: env.VITE_API_URL?.startsWith('https') ? {
         '/api': {

@@ -126,8 +126,12 @@ export const useWebConfig = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       if (config.subdomain && config.subdomain.length >= 3) {
-        if (config.subdomain === originalSubdomain && originalSubdomain !== "") {
-          setSubdomainAvailable(true);
+        // Si es el subdomain original, marcarlo como disponible (es suyo)
+        if (
+          config.subdomain === originalSubdomain &&
+          originalSubdomain !== ""
+        ) {
+          setSubdomainAvailable(true); // Es su subdominio actual
         } else {
           checkSubdomainAvailability(config.subdomain);
         }
@@ -243,8 +247,11 @@ export const useWebConfig = () => {
       setConfig(response);
       setOriginalSubdomain(response.subdomain || "");
       setSuccess("¡Configuración guardada exitosamente!");
-      console.log("Configuración guardada:", response);
-      window.dispatchEvent(new CustomEvent("webConfigUpdated", { detail: response }));
+
+      // Emitir evento para notificar a otros componentes (PermissionContext)
+      window.dispatchEvent(
+        new CustomEvent("webConfigUpdated", { detail: response })
+      );
 
       setTimeout(() => setSuccess(null), 3000);
     } catch (err: any) {
@@ -259,7 +266,8 @@ export const useWebConfig = () => {
 
   const getWebUrl = () => {
     if (!config.subdomain) return null;
-    return `https://${config.subdomain}.abogadoprime.com`;
+    // TODO: Reemplazar con la URL real de producción
+    return `https://${config.subdomain}.app5pro.com`;
   };
 
   return {

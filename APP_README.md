@@ -28,7 +28,7 @@ function DashboardWrapper() {
   return (
     <DashboardLayout
       navItems={navItems}
-      brandName="Admin Abogados"
+      brandName="App5Pro"
       showUserInfo={true}
     >
       <Outlet />
@@ -38,6 +38,7 @@ function DashboardWrapper() {
 ```
 
 **Props del DashboardLayout:**
+
 - `navItems`: Array de items de navegación
 - `brandName`: Nombre de la marca mostrado en el sidebar
 - `showUserInfo`: Mostrar información del usuario (true/false)
@@ -123,32 +124,37 @@ El componente `ProtectedRoute` envuelve todas las rutas del dashboard para:
 ## Redirecciones
 
 ### Redirección de Raíz
+
 ```tsx
 <Route path="/" element={<Navigate to="/dashboard" replace />} />
 ```
+
 La ruta raíz (`/`) redirige automáticamente a `/dashboard`.
 
 ### Redirección 404
+
 ```tsx
 <Route path="*" element={<Navigate to="/404" replace />} />
 ```
+
 Cualquier ruta no definida redirige a la página 404.
 
 ## Páginas Importadas
 
-| Componente | Ruta | Descripción |
-|------------|------|-------------|
-| `Login` | `/login` | Página de autenticación |
-| `Dashboard` | `/dashboard` | Dashboard principal |
-| `Blog` | `/dashboard/blog` | Lista de artículos |
-| `BlogEditor` | `/dashboard/blog/editor` | Editor de artículos (TipTap) |
-| `Appointments` | `/dashboard/appointments` | Gestión de citas |
-| `Analytics` | `/dashboard/analytics` | Panel de analíticas |
-| `NotFound` | `/404` | Página de error |
+| Componente     | Ruta                      | Descripción                  |
+| -------------- | ------------------------- | ---------------------------- |
+| `Login`        | `/login`                  | Página de autenticación      |
+| `Dashboard`    | `/dashboard`              | Dashboard principal          |
+| `Blog`         | `/dashboard/blog`         | Lista de artículos           |
+| `BlogEditor`   | `/dashboard/blog/editor`  | Editor de artículos (TipTap) |
+| `Appointments` | `/dashboard/appointments` | Gestión de citas             |
+| `Analytics`    | `/dashboard/analytics`    | Panel de analíticas          |
+| `NotFound`     | `/404`                    | Página de error              |
 
 ## Flujo de Navegación
 
 ### Usuario No Autenticado
+
 ```
 1. Usuario intenta acceder a /dashboard
 2. ProtectedRoute detecta que no está autenticado
@@ -158,6 +164,7 @@ Cualquier ruta no definida redirige a la página 404.
 ```
 
 ### Usuario Autenticado
+
 ```
 1. Usuario accede a /
 2. Redirige automáticamente a /dashboard
@@ -166,6 +173,7 @@ Cualquier ruta no definida redirige a la página 404.
 ```
 
 ### Navegación en el Dashboard
+
 ```
 1. Usuario hace clic en "Blog" del sidebar
 2. React Router navega a /dashboard/blog
@@ -176,6 +184,7 @@ Cualquier ruta no definida redirige a la página 404.
 ## Cómo Agregar una Nueva Ruta
 
 ### 1. Crear el componente de la página
+
 ```tsx
 // src/pages/MiNuevaPagina/index.tsx
 export default function MiNuevaPagina() {
@@ -184,16 +193,19 @@ export default function MiNuevaPagina() {
 ```
 
 ### 2. Importar en App.tsx
+
 ```tsx
 import MiNuevaPagina from "./pages/MiNuevaPagina";
 ```
 
 ### 3. Agregar la ruta
+
 ```tsx
 <Route path="mi-nueva-pagina" element={<MiNuevaPagina />} />
 ```
 
 ### 4. Agregar al menú de navegación (opcional)
+
 ```tsx
 const navItems: NavItem[] = [
   // ... items existentes

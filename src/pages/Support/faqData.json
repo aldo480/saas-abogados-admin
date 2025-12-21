@@ -1,0 +1,18 @@
+[
+  {
+    "question": "¿Cómo configuro mi página web?",
+    "answer": "Ve a la sección \"Mi Web\" en el menú lateral. Allí podrás elegir tu subdominio único (ejemplo: tu-nombre.app5pro.com), configurar tu WhatsApp y email de contacto, y elegir los métodos de contacto que deseas habilitar. Una vez guardado, puedes publicar tu web con un solo clic."
+  },
+  {
+    "question": "¿Cómo añado mis servicios?",
+    "answer": "En la sección \"Servicios\" haz clic en el botón \"Nuevo Servicio\". Completa el formulario con el título, descripción y un ícono para tu servicio. Los servicios que agregues aparecerán automáticamente en tu sitio web."
+  },
+  {
+    "question": "¿Cómo creo landing pages personalizadas?",
+    "answer": "Dirígete a \"Landing Pages\" y haz clic en \"Crear Landing Page\". Podrás elegir entre diferentes plantillas profesionales, personalizarlas con tu información y publicarlas. Son ideales para campañas específicas o promociones especiales."
+  },
+  {
+    "question": "¿Cómo puedo contactar con soporte?",
+    "answer": "En esta misma página de Soporte encontrarás un botón \"Contactar por WhatsApp\" que te conectará directamente con nuestro equipo. Estamos disponibles para ayudarte con cualquier duda o problema."
+  }
+]

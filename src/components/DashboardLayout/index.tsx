@@ -30,7 +30,7 @@ interface DashboardLayoutProps {
 export default function DashboardLayout({
   children,
   navItems,
-  logo,
+  // logo,
   brandName = "Admin Panel",
   showUserInfo = true,
 }: DashboardLayoutProps) {
@@ -60,7 +60,7 @@ export default function DashboardLayout({
   return (
     <div className={styles.layoutContainer}>
       {/* Botón hamburguesa solo para móvil */}
-      <button 
+      <button
         className={styles.menuToggle}
         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         aria-label="Abrir menú de navegación"
@@ -70,21 +70,22 @@ export default function DashboardLayout({
 
       {/* Overlay para móvil */}
       {isMobileMenuOpen && (
-        <div 
-          className={styles.mobileOverlay}
-          onClick={closeMobileMenu}
-        />
+        <div className={styles.mobileOverlay} onClick={closeMobileMenu} />
       )}
 
       {/* Sidebar */}
-      <aside className={`${styles.sidebar} ${isMobileMenuOpen ? styles.mobileOpen : ''}`}>
+      <aside
+        className={`${styles.sidebar} ${
+          isMobileMenuOpen ? styles.mobileOpen : ""
+        }`}
+      >
         {/* Header del Sidebar */}
         <div className={styles.sidebarHeader}>
-          {logo || (
+          {/* {logo || (
             <div className={styles.defaultLogo}>
               <span className={styles.logoIcon}>⚖️</span>
             </div>
-          )}
+          )} */}
           <h2 className={styles.brandName}>{brandName}</h2>
         </div>
 
@@ -100,7 +101,9 @@ export default function DashboardLayout({
                   }
                   onClick={handleNavClick}
                 >
-                  <span className={styles.navIcon}><item.icon fill="#fff" /></span>
+                  <span className={styles.navIcon}>
+                    <item.icon fill="#fff" />
+                  </span>
                   <span className={styles.navLabel}>{item.label}</span>
                 </NavLink>
               </li>

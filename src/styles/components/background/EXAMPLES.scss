@@ -1,0 +1,235 @@
+// ============================================
+// EJEMPLOS DE USO
+// Copia estos ejemplos para implementar los diseños
+// ============================================
+
+@use './variables' as *;
+@use './' as bg;
+
+// ============================================
+// 1. GRADIENTE VIVO - Landing Pages
+// ============================================
+
+.ejemplo-gradiente-vivo {
+  @include bg.gradiente-vivo(
+    $color-base: $bg-tech-primary,
+    $color-accent: $bg-tech-accent,
+    $speed: 25s
+  );
+  min-height: 100vh;
+}
+
+// HTML necesario:
+// <div class="ejemplo-gradiente-vivo">
+//   <div class="gradiente-vivo-glow"></div>
+//   <div class="content">Tu contenido aquí</div>
+// </div>
+
+// ============================================
+// 2. GRID FUTURISTA - Dashboards / Analytics
+// ============================================
+
+.ejemplo-grid-futurista {
+  @include bg.grid-futurista(
+    $color-base: $bg-tech-secondary,
+    $color-grid: $bg-cyan-accent,
+    $speed: 15s
+  );
+  min-height: 100vh;
+}
+
+// HTML necesario:
+// <div class="ejemplo-grid-futurista">
+//   <div class="grid-futurista-highlight"></div>
+//   <div class="grid-futurista-depth"></div>
+//   <div class="content">Tu contenido aquí</div>
+// </div>
+
+// ============================================
+// 3. PARTÍCULAS INTELIGENTES - Network / Data
+// ============================================
+
+.ejemplo-particulas {
+  @include bg.particulas-inteligentes(
+    $color-base: $bg-cyan-primary,
+    $color-particle: $bg-green-accent,
+    $speed: 20s
+  );
+  min-height: 100vh;
+}
+
+// HTML necesario:
+// <div class="ejemplo-particulas">
+//   <div class="particulas-inteligentes-node"></div>
+//   <div class="particulas-inteligentes-node-secondary"></div>
+//   <div class="content">Tu contenido aquí</div>
+// </div>
+
+// ============================================
+// 4. ONDAS ENERGÉTICAS - Pricing / Features
+// ============================================
+
+.ejemplo-ondas {
+  @include bg.ondas-energeticas(
+    $color-base: $bg-purple-primary,
+    $color-wave: $bg-purple-accent,
+    $speed: 14s
+  );
+  min-height: 100vh;
+}
+
+// HTML necesario:
+// <div class="ejemplo-ondas">
+//   <div class="ondas-energeticas-core"></div>
+//   <div class="ondas-energeticas-lines"></div>
+//   <div class="content">Tu contenido aquí</div>
+// </div>
+
+// ============================================
+// 5. PARALLAX PROFUNDO - Hero / Portfolio
+// ============================================
+
+.ejemplo-parallax {
+  @include bg.parallax-profundo(
+    $color-base: $bg-carbon,
+    $color-accent: $bg-tech-accent-light,
+    $speed-base: 35s
+  );
+  min-height: 100vh;
+}
+
+// HTML necesario:
+// <div class="ejemplo-parallax">
+//   <div class="parallax-profundo-near"></div>
+//   <div class="parallax-profundo-vignette"></div>
+//   <div class="parallax-profundo-particles"></div>
+//   <div class="content">Tu contenido aquí</div>
+// </div>
+
+// ============================================
+// COMBINACIONES PERSONALIZADAS
+// ============================================
+
+// Combinación: Grid + Gradiente (para dashboards premium)
+.ejemplo-combinado-dashboard {
+  @include bg.grid-futurista(
+    $color-base: #000000,
+    $color-grid: $bg-tech-accent,
+    $speed: 18s
+  );
+
+  // Añadir gradiente sutil por encima
+  &::before {
+    background: radial-gradient(
+      circle at 50% 0%,
+      rgba($bg-tech-accent, 0.15) 0%,
+      transparent 60%
+    );
+  }
+}
+
+// Combinación: Partículas + Ondas (para features tech)
+.ejemplo-combinado-tech {
+  @include bg.particulas-inteligentes(
+    $color-base: $bg-tech-primary,
+    $color-particle: $bg-cyan-accent,
+    $speed: 22s
+  );
+
+  // Añadir onda central
+  .onda-adicional {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+      circle at center,
+      transparent 40%,
+      rgba($bg-cyan-accent, 0.1) 41%,
+      rgba($bg-cyan-accent, 0.1) 42%,
+      transparent 43%
+    );
+    animation: onda-expand 20s ease-out infinite;
+    z-index: -8;
+  }
+}
+
+@keyframes onda-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+// ============================================
+// VARIANTES CON PALETAS ALTERNATIVAS
+// ============================================
+
+// Variante verde (fintech/growth)
+.ejemplo-fintech {
+  @include bg.ondas-energeticas(
+    $color-base: $bg-green-primary,
+    $color-wave: $bg-green-accent,
+    $speed: 16s
+  );
+}
+
+// Variante púrpura (innovation/premium)
+.ejemplo-premium {
+  @include bg.parallax-profundo(
+    $color-base: $bg-purple-primary,
+    $color-accent: $bg-purple-accent,
+    $speed-base: 30s
+  );
+}
+
+// Variante cian (data/cloud)
+.ejemplo-cloud {
+  @include bg.grid-futurista(
+    $color-base: $bg-cyan-primary,
+    $color-grid: $bg-cyan-accent-light,
+    $speed: 12s
+  );
+}
+
+// ============================================
+// RESPONSIVE ADJUSTMENTS
+// ============================================
+
+// Ajustes para mobile (reducir intensidad en pantallas pequeñas)
+@media (max-width: 768px) {
+  .ejemplo-gradiente-vivo,
+  .ejemplo-grid-futurista,
+  .ejemplo-particulas,
+  .ejemplo-ondas,
+  .ejemplo-parallax {
+    // Reducir opacidad de efectos en mobile
+    &::before,
+    &::after {
+      opacity: 0.6;
+    }
+
+    // Simplificar animaciones (mejor performance)
+    * {
+      animation-duration: 30s !important;
+    }
+  }
+}
+
+// Tablet optimizations
+@media (min-width: 769px) and (max-width: 1024px) {
+  .ejemplo-parallax {
+    .parallax-profundo-particles {
+      opacity: 0.5; // Reducir partículas en tablet
+    }
+  }
+}

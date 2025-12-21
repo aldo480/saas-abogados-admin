@@ -1,0 +1,260 @@
+@use "../../styles/mixins" as *;
+
+// ============================================
+// CONTAINER - Mobile First
+// ============================================
+.container {
+  @include page-container();
+  @include flex-column-gap(var(--spacing-lg));
+  padding: var(--spacing-md);
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+
+  @media (min-width: 768px) {
+    padding: var(--spacing-xl);
+  }
+
+  @media (min-width: 1024px) {
+    padding: var(--spacing-2xl);
+  }
+}
+
+// ============================================
+// HEADER
+// ============================================
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  align-items: flex-start;
+
+  @media (min-width: 768px) {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+.title {
+  @include page-title();
+}
+
+.subtitle {
+  @include page-subtitle();
+  max-width: 600px;
+}
+
+// ============================================
+// CONTENT - Mobile First Grid
+// ============================================
+.content {
+  @include flex-column-gap(var(--spacing-xl));
+
+  @media (min-width: 1024px) {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: flex-start;
+  }
+}
+
+// ============================================
+// FAQ SECTION
+// ============================================
+.faqSection {
+  @include flex-column-gap(var(--spacing-lg));
+}
+
+.sectionTitle {
+  @include section-title();
+}
+
+.faqList {
+  @include flex-column-gap(var(--spacing-md));
+}
+
+// ============================================
+// FAQ ITEM - Card Style
+// ============================================
+.faqItem {
+  @include card-base(var(--spacing-lg), var(--border-radius-lg));
+  transition: all var(--transition-fast);
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.faqItemOpen {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.faqQuestion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  text-align: left;
+  gap: var(--spacing-md);
+  padding: 0;
+  transition: color var(--transition-fast);
+
+  &:hover {
+    color: var(--color-primary);
+  }
+
+  @media (min-width: 768px) {
+    font-size: var(--font-size-lg);
+  }
+}
+
+.faqIcon {
+  @include flex-center();
+  min-width: 24px;
+  height: 24px;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-primary);
+  transition: transform var(--transition-fast);
+
+  .faqItemOpen & {
+    transform: rotate(180deg);
+  }
+}
+
+.faqAnswer {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--border-color);
+  animation: slideDown var(--transition-normal);
+
+  p {
+    @include body-text();
+    margin: 0;
+  }
+}
+
+// ============================================
+// CONTACT SECTION - Sticky on Desktop
+// ============================================
+.contactSection {
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    position: sticky;
+    top: var(--spacing-xl);
+  }
+}
+
+.contactCard {
+  @include card-elevated(var(--spacing-xl), var(--border-radius-xl));
+  @include flex-column-gap(var(--spacing-lg));
+  align-items: center;
+  text-align: center;
+}
+
+.contactIcon {
+  @include flex-center();
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: var(--border-radius-full);
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-lg);
+
+  svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  @media (min-width: 768px) {
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+
+    svg {
+      width: 40px;
+      height: 40px;
+    }
+  }
+}
+
+.contactTitle {
+  @include section-title();
+  margin: 0;
+}
+
+.contactText {
+  @include body-text();
+  margin: 0;
+  max-width: 400px;
+}
+
+// ============================================
+// WHATSAPP BUTTON
+// ============================================
+.whatsappButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 300px;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: linear-gradient(135deg, #128c7e, #075e54);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @media (min-width: 768px) {
+    padding: var(--spacing-lg) var(--spacing-2xl);
+    font-size: var(--font-size-lg);
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+// ============================================
+// ANIMATIONS
+// ============================================
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

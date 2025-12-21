@@ -17,16 +17,18 @@ Para que la autenticación funcione correctamente con cookies en **producción**
 
 ```javascript
 // Ejemplo para Express.js
-const cors = require('cors');
+const cors = require("cors");
 
-app.use(cors({
-  origin: [
-    'http://localhost:5173',  // Desarrollo local
-    'https://tu-dominio-frontend.com',  // Producción - REEMPLAZAR con tu dominio real
-  ],
-  credentials: true,  // ← CRÍTICO: Permite cookies
-  optionsSuccessStatus: 200
-}));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173", // Desarrollo local
+      "https://tu-dominio-frontend.com", // Producción - REEMPLAZAR con tu dominio real
+    ],
+    credentials: true, // ← CRÍTICO: Permite cookies
+    optionsSuccessStatus: 200,
+  })
+);
 ```
 
 ### Configuración de Cookies en el Backend:
@@ -35,14 +37,15 @@ Las cookies del backend deben tener estos atributos:
 
 ```javascript
 // Al crear la cookie de sesión:
-res.cookie('session', token, {
-  httpOnly: true,        // Previene acceso desde JavaScript
-  secure: true,          // Solo HTTPS (en producción)
-  sameSite: 'none',      // Permite cross-origin (desarrollo con proxy local)
-  maxAge: 24 * 60 * 60 * 1000,  // 24 horas
-  domain: process.env.NODE_ENV === 'production'
-    ? '.abogadoprime.com'  // En producción, compartir entre subdominios
-    : undefined            // En desarrollo local, dejar sin definir
+res.cookie("session", token, {
+  httpOnly: true, // Previene acceso desde JavaScript
+  secure: true, // Solo HTTPS (en producción)
+  sameSite: "none", // Permite cross-origin (desarrollo con proxy local)
+  maxAge: 24 * 60 * 60 * 1000, // 24 horas
+  domain:
+    process.env.NODE_ENV === "production"
+      ? ".app5pro.com" // En producción, compartir entre subdominios
+      : undefined, // En desarrollo local, dejar sin definir
 });
 ```
 
@@ -64,7 +67,7 @@ Access-Control-Allow-Headers: Content-Type, Authorization
 ```
 Usuario → Frontend (localhost:5173)
          → Vite Proxy (/api/*)
-         → Backend (api.abogadoprime.com)
+         → Backend (api.app5pro.com)
          → Cookie se establece en localhost
 ```
 
@@ -72,8 +75,8 @@ Usuario → Frontend (localhost:5173)
 
 ```
 Usuario → Frontend (tu-dominio.com)
-         → Backend (api.abogadoprime.com)
-         → Cookie se establece en api.abogadoprime.com
+         → Backend (api.app5pro.com)
+         → Cookie se establece en api.app5pro.com
 ```
 
 ## Solución de Problemas
@@ -81,6 +84,7 @@ Usuario → Frontend (tu-dominio.com)
 ### ❌ Si las cookies no funcionan:
 
 1. **Verifica en DevTools → Network → Headers** que el backend responda con:
+
    ```
    Set-Cookie: session=...; SameSite=None; Secure; HttpOnly
    ```
@@ -88,6 +92,7 @@ Usuario → Frontend (tu-dominio.com)
 2. **Verifica que el CORS incluya `credentials: true`**
 
 3. **Verifica que `Access-Control-Allow-Origin` NO sea `*`**
+
    - Con cookies, DEBE ser un dominio específico
 
 4. **En producción, verifica que HTTPS esté activo**
@@ -111,7 +116,7 @@ npm run preview
 Asegúrate de usar el archivo correcto:
 
 - **Desarrollo local → localhost:3000**: usa `.env.development`
-- **Desarrollo con backend remoto**: usa `.env.development` con `VITE_API_URL=https://api.abogadoprime.com/api`
+- **Desarrollo con backend remoto**: usa `.env.development` con `VITE_API_URL=https://api.app5pro.com/api`
 - **Producción**: las variables se configuran en tu plataforma de hosting
 
 ## Recursos
