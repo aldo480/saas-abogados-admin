@@ -243,7 +243,7 @@ export const useWebConfig = () => {
       setConfig(response);
       setOriginalSubdomain(response.subdomain || "");
       setSuccess("¡Configuración guardada exitosamente!");
-
+      console.log("Configuración guardada:", response);
       window.dispatchEvent(new CustomEvent("webConfigUpdated", { detail: response }));
 
       setTimeout(() => setSuccess(null), 3000);
