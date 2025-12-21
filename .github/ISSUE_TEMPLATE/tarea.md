@@ -38,9 +38,10 @@ Marca solo uno:
 ---
 
 ## 💰 Valor del Issue
+- **Precio máximo:** $___  
 - **Precio base:** $___  
 - **Precio mínimo:** $___  
-- **Precio máximo:** $___  
+
 
 
 ---
