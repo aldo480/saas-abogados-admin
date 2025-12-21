@@ -54,6 +54,7 @@ Detalles de la validación:
 
 Antes de solicitar el merge, confirma que:
 
+- [ ] No existen conflictos con la rama main
 - [ ] El código compila y funciona correctamente
 - [ ] No rompe funcionalidades existentes
 - [ ] Sigue las convenciones del proyecto
