@@ -33,6 +33,7 @@
 // Panel de configuración (izquierda)
 .configPanel {
   @include card-base(var(--spacing-xl), var(--border-radius-lg));
+  margin-top: 1rem;
 }
 
 .form {
@@ -208,7 +209,6 @@
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   }
 }
-
 // Mensajes
 .errorMessage {
   padding: var(--spacing-md);

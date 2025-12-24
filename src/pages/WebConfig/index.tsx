@@ -2,6 +2,7 @@ import { useWebConfig } from "./hooks/useWebConfig";
 import PhoneInput from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 import styles from "./WebConfig.module.scss";
+import FormIA from "../../components/FormIA";
 
 const WebConfigPage = () => {
   const {
@@ -351,6 +352,9 @@ const WebConfigPage = () => {
             </div>
           )}
         </div>
+      </div>
+      <div className={styles.configPanel}>
+      <FormIA />
       </div>
     </div>
   );
