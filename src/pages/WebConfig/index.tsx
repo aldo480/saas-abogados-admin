@@ -3,7 +3,7 @@ import PhoneInput from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 import styles from "./WebConfig.module.scss";
 import FormIA from "../../components/FormIA";
-
+import { useFormIA } from "../../components/FormIA/hooks/useFormIA";
 const WebConfigPage = () => {
   const {
     config,
@@ -23,6 +23,22 @@ const WebConfigPage = () => {
     phoneTouched,
     handlePhoneBlur
   } = useWebConfig();
+  const {
+    formData,
+    setFormData,
+    handleServicioNombreChange,
+    handleServicioDescripcionChange,
+    handleBeneficioChange,
+    handleLeyUniversalChange,
+    agregarServicio,
+    eliminarServicio,
+    handleSubmit2,
+    toggleFormularioVisible,
+    defaultIndustries,
+    necesidadesLabels,
+    formularioVisible,
+    servicioActual
+    } = useFormIA();
   console.log("config WebConfigPage", config);
   console.log("originalSubdomain", originalSubdomain);
 
@@ -354,7 +370,22 @@ const WebConfigPage = () => {
         </div>
       </div>
       <div className={styles.configPanel}>
-      <FormIA />
+      <FormIA 
+        formData={formData}
+        setFormData={setFormData}
+        handleServicioNombreChange={handleServicioNombreChange}
+        handleServicioDescripcionChange={handleServicioDescripcionChange}
+        handleBeneficioChange={handleBeneficioChange}
+        handleLeyUniversalChange={handleLeyUniversalChange}
+        agregarServicio={agregarServicio}
+        eliminarServicio={eliminarServicio}
+        handleSubmit2={handleSubmit2}
+        toggleFormularioVisible={toggleFormularioVisible}
+        defaultIndustries={defaultIndustries}
+        necesidadesLabels={necesidadesLabels}
+        formularioVisible={formularioVisible}
+        servicioActual={servicioActual}
+      />
       </div>
     </div>
   );

@@ -54,3 +54,22 @@ export interface CheckSubdomainResponse {
   available: boolean;
   subdomain: string;
 }
+// Tipos TypeScript
+export interface LeyUniversal {
+      supervivencia: boolean;
+      comerBeber: boolean;
+      libreMiedoDolorPeligro: boolean;
+      companiaSexual: boolean;
+      condicionesVidaConfortables: boolean;
+      serSuperiorGanar: boolean;
+      cuidadoProteccionSeresQueridos: boolean;
+      aprobacionSocial: boolean;
+}
+
+export interface Servicio {
+      id: string;
+      nombre: string;
+      descripcion: string;
+      beneficios: [string, string, string];
+      leyUniversal: LeyUniversal;
+}
