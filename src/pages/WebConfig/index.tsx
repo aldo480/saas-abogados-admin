@@ -368,8 +368,6 @@ const WebConfigPage = () => {
             </div>
           )}
         </div>
-      </div>
-      <div className={styles.configPanel}>
       <FormIA 
         formData={formData}
         setFormData={setFormData}

@@ -163,7 +163,6 @@ const FormIA = (props: FormIAProps) => {
                     handleServicioNombreChange(e.target.value)
                   }
                   placeholder="Ej: Consultoría personalizada, Producto premium..."
-                  required
                 />
               </div>
 
